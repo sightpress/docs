@@ -17,7 +17,7 @@ sets it up and someone asks for a suggestion.
 - You need an **API key** from one of the AI services SightPress works with: Anthropic (Claude), OpenAI (GPT),
   Mistral AI, or a service or your own server that works like OpenAI's. Each service's website explains how to get
   a key and what it costs. Check where the service processes data before you choose it: Mistral AI, for example,
-  processes it in the EU.
+  keeps it in the European Economic Area unless it needs to transfer it temporarily.
 
 ## Turn the assistant on
 

@@ -5,7 +5,7 @@ to sign in or reset a password, and codes for [important changes](confirm-import
 **off** on every website until whoever runs your SightPress installation sets them up, because they cost money and
 send phone numbers to another company.
 
-You need a text message account at **Twilio** or **Vonage** (other providers can come as modules), and the command
+You need a text message account at **Twilio** (other providers can come as modules), and the command
 line tool (see [Try the command line tool](try-the-command-line-tool.md)).
 
 ## 1. Choose who sends
@@ -15,7 +15,11 @@ Get these from your provider's dashboard:
 | Provider | Account | Key | Sender |
 | --- | --- | --- | --- |
 | Twilio | Account SID (starts with `AC`) | Auth token | A number such as `+447700900123`, or a name of 3 to 11 letters and digits, such as `Riverside` |
-| Vonage | API key | API secret, then `|`, then the signature secret | A number or a name |
+
+!!! warning "If you used Vonage"
+
+    From **0.6** on, SightPress has no Vonage provider. A website still set to Vonage sends no text messages, so codes
+    to sign in and to confirm important changes don't arrive by text. Set up another provider **before** you update.
 
 Names as senders are not allowed in every country. Check your provider's rules for the countries you send to.
 

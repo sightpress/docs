@@ -124,7 +124,7 @@ If none fits, [create a custom role](create-a-custom-role.md) with exactly the p
 
 ### Text messages and two-step confirmation
 
-Text messages are off until whoever runs the installation sets up a provider (Twilio or Vonage). Each message costs
+Text messages are off until whoever runs the installation sets up a provider (Twilio, or one a module adds). Each message costs
 money, so set a monthly budget.
 
 | Use | Good for | Think about |

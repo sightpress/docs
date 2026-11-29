@@ -79,7 +79,7 @@ See [Use the AI assistant](../how-to/use-the-ai-assistant.md).
 
 | Key | Default | What it is |
 | --- | --- | --- |
-| `sms.provider` | none | A text message provider every website may use: `twilio`, `vonage`, or a module's. Its key is `SMS_API_KEY`. |
+| `sms.provider` | none | A text message provider every website may use: `twilio`, or a module's. Its key is `SMS_API_KEY`. |
 | `sms.account` | none | That provider's account or key id. |
 | `sms.sender` | none | Who messages come from: a number such as `+447700900123`, or a name of 3 to 11 letters and digits. |
 | `sms.region` | none | The provider's region, for providers that have regions. |

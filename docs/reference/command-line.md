@@ -199,7 +199,7 @@ They refuse a website with the assistant turned off; turn it on with `site:modul
 
 | Command | What it does |
 | --- | --- |
-| `site:sms:set <slug> --provider=<id> [--account=] [--sender=] [--region=] [--budget=] [--key-stdin]` | Sets up the website's text message provider (`twilio` or `vonage`, or a module's). With `--key-stdin` it reads the key from standard input: `printf %s "$KEY" \| bin/sightpress site:sms:set …`. `--budget` is message parts a month (0 = no limit). |
+| `site:sms:set <slug> --provider=<id> [--account=] [--sender=] [--region=] [--budget=] [--key-stdin]` | Sets up the website's text message provider (`twilio`, or a module's). With `--key-stdin` it reads the key from standard input: `printf %s "$KEY" \| bin/sightpress site:sms:set …`. `--budget` is message parts a month (0 = no limit). |
 | `site:sms:remove <slug>` | Forgets the website's provider and key. |
 | `site:sms:enable <slug>` | Turns text messages on. Refused until a provider is set up. |
 | `site:sms:disable <slug>` | Turns text messages off. Numbers on accounts and the message log are kept. |
