@@ -2408,7 +2408,7 @@
 to sign in or reset a password, and codes for <a href="../confirm-important-changes/">important changes</a>. Text messages are
 <strong>off</strong> on every website until whoever runs your SightPress installation sets them up, because they cost money and
 send phone numbers to another company.</p>
-<p>You need a text message account at <strong>Twilio</strong> or <strong>Vonage</strong> (other providers can come as modules), and the command
+<p>You need a text message account at <strong>Twilio</strong> (other providers can come as modules), and the command
 line tool (see <a href="../try-the-command-line-tool/">Try the command line tool</a>).</p>
 <h2 id="1-choose-who-sends">1. Choose who sends<a class="headerlink" href="#1-choose-who-sends" title="Link to this section">&para;</a></h2>
 <p>Get these from your provider's dashboard:</p>
@@ -2428,14 +2428,13 @@ line tool (see <a href="../try-the-command-line-tool/">Try the command line tool
 <td>Auth token</td>
 <td>A number such as <code>+447700900123</code>, or a name of 3 to 11 letters and digits, such as <code>Riverside</code></td>
 </tr>
-<tr>
-<td>Vonage</td>
-<td>API key</td>
-<td>API secret, then <code>|</code>, then the signature secret</td>
-<td>A number or a name</td>
-</tr>
 </tbody>
 </table>
+<div class="admonition warning">
+<p class="admonition-title">If you used Vonage</p>
+<p>From <strong>0.6</strong> on, SightPress has no Vonage provider. A website still set to Vonage sends no text messages, so codes
+to sign in and to confirm important changes don't arrive by text. Set up another provider <strong>before</strong> you update.</p>
+</div>
 <p>Names as senders are not allowed in every country. Check your provider's rules for the countries you send to.</p>
 <h2 id="2-give-them-to-the-website">2. Give them to the website<a class="headerlink" href="#2-give-them-to-the-website" title="Link to this section">&para;</a></h2>
 <p>The key is read from the keyboard, never typed on the command line, so it doesn't end up in your shell history:</p>

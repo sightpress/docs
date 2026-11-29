@@ -3212,7 +3212,7 @@ audit log. See <a href="../../how-to/create-a-custom-role/">Create a custom role
 <tbody>
 <tr>
 <td><code>site:sms:set &lt;slug&gt; --provider=&lt;id&gt; [--account=] [--sender=] [--region=] [--budget=] [--key-stdin]</code></td>
-<td>Sets up the website's text message provider (<code>twilio</code> or <code>vonage</code>, or a module's). With <code>--key-stdin</code> it reads the key from standard input: <code>printf %s "$KEY" \| bin/sightpress site:sms:set …</code>. <code>--budget</code> is message parts a month (0 = no limit).</td>
+<td>Sets up the website's text message provider (<code>twilio</code>, or a module's). With <code>--key-stdin</code> it reads the key from standard input: <code>printf %s "$KEY" \| bin/sightpress site:sms:set …</code>. <code>--budget</code> is message parts a month (0 = no limit).</td>
 </tr>
 <tr>
 <td><code>site:sms:remove &lt;slug&gt;</code></td>
