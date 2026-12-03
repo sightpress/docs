@@ -207,16 +207,38 @@ A video in a sign language, such as British Sign Language (BSL), Irish Sign Lang
 | **Poster picture** | A picture shown before the video plays. |
 | **Transcript** | What is signed, as text. |
 
+## Table
+
+A table of data: a caption, a row of column headings, and rows of cells. Use it for data, such as opening hours or
+prices, not to place things side by side (that is what Columns is for).
+
+| Field | Limits |
+| --- | --- |
+| **Table caption** | Up to 300 characters. The table's name, always shown above it. Screen readers read it first. |
+| **The first cell of each row is the row's heading** | Tick it when each row is about one thing, such as a day of the week. |
+| **Columns** (required) | 1 to 12. Each has a heading of up to 200 characters and lines up its text at the start (default), in the centre or at the end. |
+| **Rows** (required) | 1 to 100, each with exactly one cell for each column. |
+| **Cell** | Up to 2,000 characters of formatting that stays in one line: bold, italics, links, abbreviations, code, line breaks and other languages. Paragraphs, lists and headings become lines of text; pictures and scripts are removed. An empty cell keeps its place. |
+
+- A wide table scrolls inside its own area, which you can reach with the keyboard (Tab, then the arrow keys). The page
+  itself never scrolls sideways, also on a phone or when zoomed in.
+- In the text version, the caption is a paragraph and the table is a Markdown pipe table. Site search finds the
+  caption, the headings and the cells.
+- Stops publishing: no caption; a column without a heading; a row without its heading, when row headings are on; a
+  link with no text.
+- Suggestion: link text that doesn't say where it goes; two columns with the same heading; a table with one column
+  (a list is easier to read).
+
 ## The look of a block
 
 Under **Look of block n**, each block can have its own look. A choice changes only that block.
 
 | Choice | Values | Offered on |
 | --- | --- | --- |
-| **Style** | Named looks, for example *Rounded corners* for a picture or *Card* for a form. Modules can add more. | Image, Contact form, List of pages, and module blocks |
+| **Style** | Named looks, for example *Rounded corners* for a picture or *Card* for a form. Modules can add more. | Image, Table (*Plain*, *Striped*, *Compact*), Contact form, List of pages, and module blocks |
 | **Text alignment** | Start (default), Centre, End. Start and End flip in right-to-left languages. | Heading, Text, Call to action |
 | **Background** | None (default), Surface, Muted, Accent, in the theme's colours. | Text, Columns, Contact form |
-| **Width** | Text width (default), Wide, Full width. | Text, Image, Columns, Gallery, Video |
+| **Width** | Text width (default), Wide, Full width. | Text, Image, Columns, Gallery, Video, Table |
 | **Space above and below** | Medium (default), None, Small, Large. | Every block |
 | **Form layout**, **Form size**, **Button position** | Labels above or beside the fields; small, medium or large; button at the start, the end or full width. | Contact form |
 
