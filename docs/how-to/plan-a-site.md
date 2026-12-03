@@ -224,7 +224,9 @@ SightPress doesn't do the following yet. If your website depends on one of them,
 
 - **A guide for a public server.** Getting started covers your own computer. Have someone experienced set up HTTPS,
   backups and updates.
-- **Several web servers.** Sign-in sessions are kept in files, so servers must share them, and share the upload folder.
+- **Several web servers.** Sign-ins are shared through the database or Redis (see
+  [Choose where sign-ins are kept](choose-where-sign-ins-are-kept.md)), but uploads kept on the server's disk aren't:
+  the servers must share the upload folder, or use cloud storage.
 - **Shops and payments, event booking, or a blog with an RSS feed.** Podcasts can publish episodes as pages, but
   SightPress doesn't produce a podcast feed.
 - **Tools to download or delete someone's personal data.** If privacy law applies to you, such as UK or EU GDPR, plan
