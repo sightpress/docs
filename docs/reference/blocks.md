@@ -233,8 +233,23 @@ The fields come from the block's JSON Schema (draft 2020-12). Give every field a
 `description` (its hint). Core enforces only these keywords, and refuses a schema with any other, so no rule is ever
 skipped without notice: `type`, `properties`, `required`, `additionalProperties`, `enum`, `minLength`, `maxLength`,
 `pattern`, `minimum`, `maximum`, `items`, `minItems`, `maxItems`, `format` and `contentMediaType: text/html` (rich
-text, cleaned on save). The formats are `link`, `email`, `media`, `media-image`, `media-video`, `media-audio`,
-`media-document` and `media-captions`.
+text, cleaned on save). The formats are `link`, `email`, `code` (text kept exactly as typed), `media`, `media-image`,
+`media-video`, `media-audio`, `media-document`, `media-captions` and `inline`.
+
+`inline` goes with `contentMediaType: text/html` and only with it: rich text that stays inside one line, such as a
+table cell. When it is saved, core keeps emphasis, links, abbreviations, code, line breaks, `lang` and text colours,
+and takes away paragraphs, lists, headings, quotes, pictures and table parts (their words stay, with a line break
+where a paragraph or list item ended). The editor shows it in a smaller text area.
+
+```json
+{
+  "type": "string",
+  "title": "Opening times",
+  "contentMediaType": "text/html",
+  "format": "inline",
+  "maxLength": 2000
+}
+```
 
 Core's own kinds are named `heading`, `rich_text`, `image`, `gallery`, `video`, `audio`, `file_download`,
 `call_to_action`, `columns` and `contact_form`.
