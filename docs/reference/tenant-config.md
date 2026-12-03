@@ -95,6 +95,16 @@ See [Use the AI assistant](../how-to/use-the-ai-assistant.md).
 See [Set up text messages](../how-to/set-up-text-messages.md) and
 [Confirm important changes](../how-to/confirm-important-changes.md).
 
+## Privacy
+
+| Key | Default | What it is |
+| --- | --- | --- |
+| `privacy.retention` | `[]` | How long each kind of personal data is kept: a number for another default, or `['default' => 24, 'min' => 12, 'max' => 84]` for what admins may choose too. Kinds: `audit_months`, `unverified_days`, `invitation_days`, `code_days`, `sms_days`, `assistant_months`. |
+| `privacy.erasure_grace_days` | `7` | Days before a deleted account is erased (0 to 30). |
+
+See [Choose how long data is kept](../how-to/choose-how-long-data-is-kept.md) and
+[Privacy and GDPR for operators](../privacy/for-operators.md).
+
 ## Environment variables
 
 | Variable | What it is |
@@ -106,6 +116,7 @@ See [Set up text messages](../how-to/set-up-text-messages.md) and
 | `ASSISTANT_API_KEY` | The key of `assistant.provider`. |
 | `SMS_API_KEY` | The key of `sms.provider`. |
 | `SESSION_REDIS_DSN` | The Redis server of `session.store` = `redis`: `redis://host:6379`, `rediss://user:password@host:6380/1` (with TLS) or `unix:///path/to/redis.sock`. Needs PHP's redis extension. |
+| `PRIVACY_ERASURE_KEY` | The key of the list of deleted accounts: at least 32 random characters, kept with the keys of your backups. Without it, it comes from `APP_SECRET`. |
 
 ## An example
 

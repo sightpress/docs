@@ -26,6 +26,11 @@ followed [Getting started](../getting-started.md), so SightPress is downloaded a
 - [See who visits your website](see-who-visits-your-website.md): the Analytics screen, its charts and tables, and
   what is and isn't counted.
 - [Confirm important changes](confirm-important-changes.md) with a code by text message (two-step confirmation).
+- [Answer a data request](answer-a-data-request.md): give people their data, correct it or delete it.
+- [Choose how long data is kept](choose-how-long-data-is-kept.md).
+- [Review your Privacy Policy](review-your-privacy-policy.md) when what the website keeps changes.
+- Privacy and GDPR: guides [for website owners](../privacy/for-site-owners.md) and
+  [for operators](../privacy/for-operators.md).
 
 ## Your account
 
@@ -34,6 +39,8 @@ followed [Getting started](../getting-started.md), so SightPress is downloaded a
 - [Get notifications by text](text-message-notifications.md), and stop them.
 - [Sign in with your phone](sign-in-with-your-phone.md), and reset your password with a code by text.
 - [Lost your phone](lost-your-phone.md): get your number removed and add the new one.
+- [Download your data](download-your-data.md), and see what a website keeps about you.
+- [Delete your account](delete-your-account.md).
 
 ## Running SightPress
 

@@ -193,8 +193,7 @@ A web agency, a federation of clubs or an organisation with several brands.
 
 ## Coming later
 
-Later versions of SightPress add more, such as tools to download or delete someone's personal data and a guide to
-putting SightPress on a public server.
+Later versions of SightPress add more, such as a guide to putting SightPress on a public server.
 The [Getting started](getting-started.md) guide and the [how-to guides](how-to/index.md) are updated as each feature
 arrives.
 

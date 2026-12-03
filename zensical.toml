@@ -48,6 +48,11 @@ nav = [
     { "Sign in with your phone" = "how-to/sign-in-with-your-phone.md" },
     { "Confirm important changes" = "how-to/confirm-important-changes.md" },
     { "Lost your phone" = "how-to/lost-your-phone.md" },
+    { "Download your data" = "how-to/download-your-data.md" },
+    { "Delete your account" = "how-to/delete-your-account.md" },
+    { "Answer a data request" = "how-to/answer-a-data-request.md" },
+    { "Choose how long data is kept" = "how-to/choose-how-long-data-is-kept.md" },
+    { "Review your Privacy Policy" = "how-to/review-your-privacy-policy.md" },
     { "Update SightPress" = "how-to/update-sightpress.md" },
     { "Keep your files in the cloud" = "how-to/keep-files-in-the-cloud.md" },
     { "Upload large files" = "how-to/upload-large-files.md" },
@@ -62,6 +67,10 @@ nav = [
     { "Open the file storage console" = "how-to/open-the-file-storage-console.md" },
     { "Try the command line tool" = "how-to/try-the-command-line-tool.md" },
     { "Codes we send you" = "how-to/codes-we-send-you.md" },
+  ] },
+  { "Privacy and GDPR" = [
+    { "For website owners" = "privacy/for-site-owners.md" },
+    { "For operators" = "privacy/for-operators.md" },
   ] },
   { "Tutorials" = [
     { "Create a theme" = "tutorials/create-a-theme.md" },

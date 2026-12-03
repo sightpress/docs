@@ -206,6 +206,18 @@ They refuse a website with the assistant turned off; turn it on with `site:modul
 
 See [Set up text messages](../how-to/set-up-text-messages.md).
 
+## Privacy
+
+| Command | What it does |
+| --- | --- |
+| `site:user:export <slug> <email> [--output=]` | Writes a ZIP file with everything the website keeps about an account. It holds personal data: keep it safe. |
+| `site:user:erase <slug> <email> [--now] [--cancel]` | Deletes an account after the waiting time, or at once with `--now`. `--cancel` stops one that waits. The only admin who can sign in is refused. |
+| `site:privacy:purge <slug>` | Deletes personal data older than the website keeps it, as `schedule:run` does once a day. |
+| `site:privacy:report <slug> [--format=text\|csv\|json]` | Prints the record of processing, and whether the Privacy Policy needs a review. |
+| `site:privacy:reapply-erasures <slug> [--from=<file>] [--include-uncertain]` | After restoring a backup, deletes again the accounts that were deleted since it was made. |
+
+See [Privacy and GDPR for operators](../privacy/for-operators.md).
+
 ## Branding
 
 | Command | What it does |

@@ -12,7 +12,9 @@ You need to be an **admin**.
 3. In **Role of people who sign up**, keep **Member** unless you have a reason to change it. Members can read
    members-only pages and nothing more. Only roles that are safe to give to people you don't know are listed: never
    editor or admin.
-4. Choose **Save sign-up settings**. You should see "The sign-up settings have been saved."
+4. To ask people to confirm their age, tick **Ask people to confirm their age** and choose the **Youngest age**. See
+   [Children](../privacy/for-site-owners.md#children).
+5. Choose **Save sign-up settings**. You should see "The sign-up settings have been saved."
 
 The sign-in page now shows "New here?" with a **Create an account** link.
 

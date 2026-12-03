@@ -133,7 +133,7 @@ money, so set a monthly budget.
 | [Sign in with your phone](sign-in-with-your-phone.md) | People who find a mobile number easier than an email address. | Only verified numbers work. |
 | [Confirm important changes](confirm-important-changes.md) | Any website where a wrong change would do harm, such as giving someone the admin role. | Everyone who makes such changes needs a mobile number. |
 
-A mobile number is personal data: say why you ask for it in your privacy notice. See
+A mobile number is personal data: say why you ask for it in your Privacy Policy. See
 [Set up text messages](set-up-text-messages.md).
 
 ### Languages
@@ -229,8 +229,6 @@ SightPress doesn't do the following yet. If your website depends on one of them,
   the servers must share the upload folder, or use cloud storage.
 - **Shops and payments, event booking, or a blog with an RSS feed.** Podcasts can publish episodes as pages, but
   SightPress doesn't produce a podcast feed.
-- **Tools to download or delete someone's personal data.** If privacy law applies to you, such as UK or EU GDPR, plan
-  how you will answer these requests.
 
 ## Where to go next
 
