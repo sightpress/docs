@@ -12,7 +12,9 @@ can write translations; an editor publishes them.
 1. Sign in to the admin panel, for example at <http://localhost:8080/admin>.
 2. Choose **Site settings** in the admin menu, then **Change the languages**. You should see the heading
    **Languages** and a table of the languages of the site, the main language first.
-3. Under **Add a language**, in **Language to add**, choose the language, for example **Spanish (es)**. You can type
+3. Under **Add a language**, in **Language to add**, choose the language, for example **Spanish (es)**. The list also
+   has regions, such as **Latin American Spanish (es-419)** or **Canadian French (fr-CA)**, for a website written for
+   one part of the world. You can type
    the first letters of its name to move through the list.
 4. Choose **Add language**. You should see the message "Added Spanish. Translate pages into it from each page’s
    editor." and Spanish in the table.
@@ -29,8 +31,10 @@ new language too:
 2. Each starter page gets a Spanish translation, as a **draft**. Nothing is published until you publish each
    translation (see below).
 
-When SightPress has no ready-made text in that language, the drafts are written in British English for you to
-translate, and a message says so.
+Ready-made pages exist in British English, European Portuguese and Spanish, and in French, German and Italian once
+those are reviewed. For a region, such as Brazilian Portuguese, you get the pages of its language. When SightPress has
+no ready-made text in that language, the drafts are written in British English for you to translate, and a message
+says so.
 
 ## Translate a page
 
@@ -67,11 +71,18 @@ in the menus, the sitemap or the language links that search engines read.
 2. You should see the page in Spanish. The menus use the Spanish titles, and the language switcher lists each
    language in its own words, such as "Español".
 3. Someone whose browser asks for a language when they open the home page is taken to the home page in that
-   language, or the closest one: for example Brazilian Portuguese to European Portuguese, and otherwise the main
-   language.
+   language, or the closest one: for example Brazilian Portuguese to European Portuguese, Mexican Spanish to Latin
+   American Spanish and then Spanish, and otherwise the main language.
 
 Pictures can have their description, caption and transcript in each language: open the picture in **Media** and
 fill in the fields for each language. When a language has none, the main language's text is used, never nothing.
+
+## The language of the admin panel
+
+The admin panel's own language doesn't depend on the website's languages. Each person chooses it with the
+**Language** list at the top of every admin screen, or in **My account**. When a language can be chosen in more than one
+region, the list groups the regions under their language, each written in its own words, such as
+**English** › **American English**. A screen reader reads each choice in its own language.
 
 ## Change the main language or remove a language
 

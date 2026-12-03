@@ -1,36 +1,94 @@
 # Translate SightPress
 
-The admin panel, the website screens (sign-in, search, error pages) and the emails can be translated. Each language
-is one file. You need to be fluent in the language; you don't need to be a developer.
+The admin panel, the website screens (sign-in, search, error pages) and the emails can be translated. You need to be
+fluent in the language; you don't need to be a developer.
 
-## What is translated today
+## Languages and regions
 
-- **British English** (`en-GB`): the source language, and the language used when a text has no translation.
-- **European Portuguese** (`pt-PT`) and **Spanish** (`es`): complete and reviewed.
+SightPress keeps the texts of a language in **one file with every text**, written the way the language's main country
+writes it, and a **small file for each region** with only the texts that are different there.
 
-Regional variants are separate languages: for example Brazilian Portuguese (`pt-BR`) is not European Portuguese, and
-Latin American Spanish (`es-419`) is not Spanish from Spain.
+| Language | Its file is written as in | Regions |
+| --- | --- | --- |
+| English (`en`) | the United Kingdom (the original texts) | `en-GB`, `en-US`, `en-CA`, `en-AU`, `en-NZ`, `en-IE` |
+| Portuguese (`pt`) | Portugal | `pt-PT`, `pt-BR` |
+| Spanish (`es`) | Spain | `es-ES`, `es-419` (Latin America), `es-MX`, `es-AR`, `es-US` |
+| French (`fr`) | France | `fr-FR`, `fr-BE`, `fr-CH`, `fr-CA` |
+| German (`de`) | Germany | `de-DE`, `de-AT`, `de-CH` |
+| Italian (`it`) | Italy | `it-IT`, `it-CH` |
 
-## Translate into a new language, or fix a translation
+For example, the Brazilian Portuguese file only has the words Brazil says differently, such as *arquivo* for
+*ficheiro*. Everything else comes from the Portuguese file. Mexico, Argentina and the other countries of Latin America
+first take the Latin American Spanish file, then the Spanish one. A region's file may be empty: the region of the main
+country always is.
 
-1. Download the source file,
-   [messages.en-GB.xlf](https://github.com/sightpress/core/blob/main/resources/translations/messages.en-GB.xlf), and an
-   existing translation as an example, such as
-   [messages.es.xlf](https://github.com/sightpress/core/blob/main/resources/translations/messages.es.xlf).
-2. Open it in a translation tool that reads XLIFF 2.0 files, such as Poedit, OmegaT or Virtaal, or in a text
-   editor. Each text is a `<source>`; write your translation in the `<target>` next to it.
-3. Keep the words in curly brackets, such as `{name}` or `{count}`, exactly as they are: SightPress puts a name or a
-   number there. Keep any HTML such as `<strong>` too.
-4. Use the words people use every day, as the English does. Short sentences are better than long ones.
-5. Send the file:
-    - by email to <contribute@sightpress.org>, saying which language it is; or
-    - as a pull request to the [core repository](https://github.com/sightpress/core), if you know GitHub. The file
-      goes in `resources/translations/messages.<code>.xlf`, for example `messages.fr.xlf`.
+People choose a region, never a bare language: the language list in the admin panel groups the regions under their
+language, such as **Español** › **Español de España**.
 
-## What happens next
+## Which ones you can choose
 
-- A second fluent speaker reviews every new language, and every new text, before it is released.
-- Right-to-left languages, such as Arabic and Hebrew, also get a visual check of every screen.
-- New texts that still need a review are marked `state="initial"` in the file. Reviewing them is a good first task.
+- **British English**, **European Portuguese** and **Spanish of Spain** are reviewed and can be chosen.
+- The other regions, and **French**, **German** and **Italian**, are drafts. They come with SightPress but can't be
+  chosen until a fluent speaker has reviewed them. Until then, people get the closest language they can choose, or
+  British English.
+
+## Review a language or a region
+
+This is the most useful help right now.
+
+1. Download the file of the language, such as
+   [messages.fr.xlf](https://github.com/sightpress/core/blob/main/resources/translations/messages.fr.xlf), or of the
+   region, such as
+   [messages.fr-CA.xlf](https://github.com/sightpress/core/blob/main/resources/translations/messages.fr-CA.xlf). The
+   original texts are in
+   [messages.en.xlf](https://github.com/sightpress/core/blob/main/resources/translations/messages.en.xlf).
+2. Open it in a translation tool that reads XLIFF 2.0 files, such as Poedit, OmegaT or Virtaal, or in a text editor.
+   Each text is a `<source>`, and its translation is the `<target>` next to it.
+3. Read each translation. Correct what needs correcting. When a translation is right, change `state="translated"` to
+   `state="final"` on the `<segment>` around it. That is how a review is recorded.
+4. Each language has a list of the words it uses for things in SightPress, the
+   [glossary](https://github.com/sightpress/core/tree/main/resources/translations/glossary). Keep to it, so the same
+   thing always has the same name.
+5. Send the file back (see [Send your work](#send-your-work)).
+
+You can also see the drafts in the admin panel while you review: ask whoever runs your SightPress to set
+`admin.draft_languages` to `true` in `config/tenant.php`, on a test installation, never on a live website. The
+drafts then appear in the language list.
+
+## What goes in a region's file
+
+Only what someone in that region would say differently: spelling (*color*, *organization*), words (*celular*,
+*courriel*), the form of address (Argentina's *vos*), example phone numbers and time zones. If a text reads well in the
+language's own file, leave it out of the region's file. SightPress refuses a region's file that repeats the
+language's text.
+
+## Rules for every translation
+
+- Keep the words in curly brackets, such as `{name}` or `{count}`, exactly as they are: SightPress puts a name or a
+  number there. Keep any HTML, such as `<strong>`, too.
+- Use ’ for an apostrophe in a text that has curly brackets, never '. A straight apostrophe before a curly bracket
+  makes SightPress show the brackets instead of the name.
+- A text with `{count, plural, one {…} other {…}}` changes with the number. Translate the words in each branch. You may
+  add the forms your language needs, such as `few` or `many`, but keep `other` and any `=0`.
+- Text messages (the codes sent by SMS) should only use letters from the SMS alphabet (GSM-7), so they stay short and
+  cheap: no ’, « » or no-break spaces in them.
+- Use the words people use every day, as the English does. Short sentences are better than long ones.
+
+## Translate into a new language
+
+1. Copy [messages.en.xlf](https://github.com/sightpress/core/blob/main/resources/translations/messages.en.xlf) and
+   name it after the language, for example `messages.nl.xlf`. Change `trgLang="en"` to `trgLang="nl"`.
+2. Write each translation in its `<target>`, with `state="translated"`.
+3. Make an empty file for the main country, for example `messages.nl-NL.xlf`, and one for each region that says
+   things differently.
+4. Send your work. A second fluent speaker reviews it before people can choose it. Right-to-left languages, such as
+   Arabic and Hebrew, also get a visual check of every screen.
+
+## Send your work
+
+- By email to <contribute@sightpress.org>, saying which language or region it is; or
+- as a pull request to the [core repository](https://github.com/sightpress/core), if you know GitHub. The files go in
+  `resources/translations/`. Run `bin/sightpress-translations translations:check --report` first: it says what is
+  missing and how much is reviewed (see the [translations reference](../reference/translations.md)).
 
 Translating the documentation is not possible yet: it is written in British English only.

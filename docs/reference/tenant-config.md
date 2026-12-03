@@ -25,6 +25,7 @@ Keys and passwords never go in this file. They come from environment variables (
 | Key | Default | What it is |
 | --- | --- | --- |
 | `admin.default_locale` | `en-GB` | The language of the admin panel when nobody chose one. |
+| `admin.draft_languages` | `false` | Also offer the interface languages and regions nobody has reviewed yet, for reviewers. Never on a live website. See the [translations reference](translations.md). |
 | `timezone` | `UTC` | The time zone of new websites, as a name such as `Europe/London`. |
 | `mail.from` | `no-reply@localhost` | The address emails come from. |
 | `mail.from_name` | `SightPress` | The name emails come from. |

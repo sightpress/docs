@@ -1,7 +1,7 @@
 # Update SightPress
 
 This guide shows you how to move an installation to a newer version of SightPress, keeping every website, page,
-account, menu and setting. It covers updates up to **0.5**.
+account, menu and setting. It covers updates up to **0.6**.
 
 !!! warning "Make a copy first"
 
@@ -140,9 +140,21 @@ sign-ins are now kept. After it:
   database, so a website behind several web servers keeps people signed in whichever server answers. People sign in
   again as usual, and nothing else is lost. To keep the files, or to use Redis, see
   [Choose where sign-ins are kept](choose-where-sign-ins-are-kept.md).
+- **People choose a region, not just a language.** People who had chosen Spanish now have **Spanish of Spain**, with
+  the same texts. Websites written in Spanish keep their language and their addresses.
+- **New languages and regions come as drafts**: American, Canadian, Australian, New Zealand and Irish English,
+  Brazilian Portuguese, the Spanish of Latin America, and French, German and Italian. They can be chosen once a fluent
+  speaker has reviewed them. See [Translate SightPress](translate-sightpress.md).
 
-`config/tenant.php` has a new optional setting, `session.store`, and `.env.example` names `SESSION_STORE` and
-`SESSION_REDIS_DSN`.
+`config/tenant.php` has new optional settings, `session.store` and `admin.draft_languages` (for reviewers), and
+`.env.example` names `SESSION_STORE` and `SESSION_REDIS_DSN`.
+
+### For module authors
+
+Translations are now one file per language and one per region (see the
+[translations reference](../reference/translations.md)). Your module keeps working as it is. To take part, rename
+`acme.en-GB.xlf` to `acme.en.xlf`, `acme.pt-PT.xlf` to `acme.pt.xlf` and so on, change each `trgLang` to match, add an
+empty `acme.en-GB.xlf` and `acme.pt-PT.xlf`, and run `vendor/bin/sightpress-translations translations:check`.
 
 ## If something goes wrong
 

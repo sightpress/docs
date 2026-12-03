@@ -119,6 +119,7 @@ bin/sightpress site:enable demo
 | `site:locale:add <slug> <locale>` | Adds a language to the website, for example `site:locale:add demo pt-PT`. Pages are then translated into it from each page's editor. |
 | `site:locale:default <slug> <locale>` | Makes one of the website's languages the main one, whose pages have addresses without a language part. Warns that addresses change. |
 | `site:locale:remove <slug> <locale> [--yes]` | Removes a language. Without `--yes` it only explains what would happen. Its translations are kept, unreachable, and come back if the language is added again. The main language can't be removed. |
+| `translations:check [<path>] [--report] [--final]` | Checks the interface translations: language files are complete, region files hold only what differs, and values, plurals and tags match. `--report` says how much of each file is reviewed. See the [translations reference](translations.md). |
 
 See [Add a language and translate a page](../how-to/add-a-language.md).
 
