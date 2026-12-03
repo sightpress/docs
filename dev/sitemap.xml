@@ -16,10 +16,16 @@
         <loc>https://docs.sightpress.org/dev/how-to/add-a-module/</loc>
       </url>
       <url>
+        <loc>https://docs.sightpress.org/dev/how-to/add-a-table/</loc>
+      </url>
+      <url>
         <loc>https://docs.sightpress.org/dev/how-to/add-captions-and-transcripts/</loc>
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/how-to/add-your-mobile-number/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/how-to/answer-a-data-request/</loc>
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/how-to/change-the-ports/</loc>
@@ -31,7 +37,13 @@
         <loc>https://docs.sightpress.org/dev/how-to/choose-a-page-layout/</loc>
       </url>
       <url>
+        <loc>https://docs.sightpress.org/dev/how-to/choose-how-long-data-is-kept/</loc>
+      </url>
+      <url>
         <loc>https://docs.sightpress.org/dev/how-to/choose-upload-limits/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/how-to/choose-where-sign-ins-are-kept/</loc>
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/how-to/codes-we-send-you/</loc>
@@ -44,6 +56,12 @@
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/how-to/create-a-site/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/how-to/delete-your-account/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/how-to/download-your-data/</loc>
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/how-to/fix-upload-size-limits/</loc>
@@ -97,6 +115,9 @@
         <loc>https://docs.sightpress.org/dev/how-to/review-the-interface/</loc>
       </url>
       <url>
+        <loc>https://docs.sightpress.org/dev/how-to/review-your-privacy-policy/</loc>
+      </url>
+      <url>
         <loc>https://docs.sightpress.org/dev/how-to/run-in-the-background/</loc>
       </url>
       <url>
@@ -145,6 +166,12 @@
         <loc>https://docs.sightpress.org/dev/how-to/write-and-publish-a-page/</loc>
       </url>
       <url>
+        <loc>https://docs.sightpress.org/dev/privacy/for-operators/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/privacy/for-site-owners/</loc>
+      </url>
+      <url>
         <loc>https://docs.sightpress.org/dev/reference/blocks/</loc>
       </url>
       <url>
@@ -164,6 +191,9 @@
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/reference/theme-contract/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/reference/translations/</loc>
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/tutorials/create-a-module/</loc>
