@@ -8,6 +8,7 @@ followed [Getting started](../getting-started.md), so SightPress is downloaded a
 - [Plan your website](plan-a-site.md): choose the right options and content for what you need.
 - [Create a website](create-a-site.md) with the command line tool, and give its first admin a setup code.
 - [Write and publish a page](write-and-publish-a-page.md), from a draft through review to the public website.
+- [Add a table](add-a-table.md) of data, such as opening hours or prices, and change its rows and columns.
 - [Schedule a page](schedule-a-page.md) to be published, or taken off the website, at a set time.
 - [Restore an older version of a page](restore-an-older-version.md), and see what changed, word by word.
 - [Move or rename a page without breaking links](move-or-rename-a-page.md), and look after the redirects.

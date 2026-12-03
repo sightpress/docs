@@ -196,6 +196,12 @@ are true for your organisation.
 | Public service or health information | Home, one page per service, How to apply, Forms, Accessibility, Contact | Heading, Text, File download, Sign language video |
 | Private club or staff website | Home, News, Guides, Documents, People, Contact | Text, File download |
 
+!!! tip "Tables (next release, 0.6)"
+
+    Opening hours, prices and timetables can go in a **Table** block, with a caption, column headings and, if you
+    want, row headings. Plan a short caption for each table and a heading for every column. Keep tables for data, up
+    to 12 columns and 100 rows; use Columns to put things side by side. See [Add a table](add-a-table.md).
+
 For every website, plan to:
 
 - write one clear purpose for each page, and put the most important thing first;

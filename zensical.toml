@@ -24,6 +24,7 @@ nav = [
     { "Plan your website" = "how-to/plan-a-site.md" },
     { "Create a website" = "how-to/create-a-site.md" },
     { "Write and publish a page" = "how-to/write-and-publish-a-page.md" },
+    { "Add a table" = "how-to/add-a-table.md" },
     { "Schedule a page" = "how-to/schedule-a-page.md" },
     { "Restore an older version" = "how-to/restore-an-older-version.md" },
     { "Move or rename a page" = "how-to/move-or-rename-a-page.md" },
