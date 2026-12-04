@@ -20,6 +20,7 @@ module.
 | `spacing` | No | The spacing scale. |
 | `radius` | No | Corner radii. |
 | `focus` | No | The focus outline. |
+| `hero` | No | Since 0.4: scrim-opacity, the opacity (0 to 1) of the scrim core draws between a picture and the text on it, in the colour scrim with text in on-scrim. |
 | `contrast` | No | Colour pairs core checks in every colour mode: text needs 4.5:1, interface colours 3:1 (WCAG 2.2 AA). |
 | `chart` | No | Which of the theme's colours the data series of a chart use, in order; without it they use chart-1 to chart-4. Core checks each series colour for 3:1 and chart-text for 4.5:1 on background and surface in every colour mode. |
 
@@ -33,6 +34,7 @@ Each group becomes CSS custom properties with this prefix.
 | `spacing` | `--space-` |
 | `radius` | `--radius-` |
 | `focus` | `--focus-` |
+| `hero` | `--hero-` |
 
 Charts use the colours `chart-1`, `chart-2`, `chart-3`, `chart-4`, `chart-grid`, `chart-text`.
 
@@ -65,7 +67,7 @@ Twig blocks: `title`, `head`, `brand`, `breadcrumbs`, `main`, `footer`, `scripts
 | `main_menu` | `list<array{label: string, url: string, current?: bool, children?: list<array<string, mixed>>}>` | No | Items of the main menu; current marks the page shown. |
 | `footer_menu` | `list<array{label: string, url: string, current?: bool, children?: list<array<string, mixed>>}>` | No | Items of the footer menu. |
 | `breadcrumbs` | `list<array{label: ?string, url: string}>` | No | Where the page is on the site, the last item the page itself; a null label is the home page. |
-| `languages` | `list<array{code: string, name: string, url: string, current: bool}>` | No | The page in each published language, each named in its own language, for the language switcher; empty when there is only one. |
+| `languages` | `list<array{code: string, name: string, url: string, current: bool}>` | No | The page in each published language, each named in its own language, for the language switcher; empty when there is only one, and always on a site with one language (site.multilingual is false): show the switcher only when it is not empty. |
 | `search_action` | `string` | No | Where the header's search form searches, while site search is on. |
 | `messages` | `list<string>` | No | Messages to show once, such as "Page saved". |
 | `form` | `array{errors: array<string, list<string>>}` | No | The form on the page, if any. |
@@ -80,6 +82,7 @@ Twig blocks: `content`.
 | --- | --- | --- | --- |
 | `title` | `string` | Yes | The page title, shown as the only <h1>. |
 | `lead` | `string` | No | A short summary shown under the title. |
+| `title_in_content` | `bool` | No | True when the content starts with the page's <h1> (a hero block, since 0.4): the layout then leaves out its own title and lead, and the band around them. |
 | `updated_at` | `DateTimeInterface` | No | When the page last changed (UTC), shown as "Last updated" with user_date in a <time datetime>. |
 
 ### layouts/home.html.twig
@@ -92,6 +95,7 @@ Twig blocks: `hero`, `content`.
 | --- | --- | --- | --- |
 | `title` | `string` | Yes | The page title, shown as the only <h1>. |
 | `lead` | `string` | No | A short summary shown under the title. |
+| `title_in_content` | `bool` | No | True when the content starts with the page's <h1> (a hero block, since 0.4): the layout then leaves out its own title and lead, and the band around them. |
 | `updated_at` | `DateTimeInterface` | No | When the page last changed (UTC), shown as "Last updated" with user_date in a <time datetime>. |
 
 ### layouts/search.html.twig
@@ -146,3 +150,14 @@ A search form in a <search> landmark named by its visible label (aria-labelledby
 | `text_direction` | function | `text_direction(string locale): string` | The writing direction of a language, "ltr" or "rtl", for the dir attribute. |
 | `user_datetime` | filter | `user_datetime(?DateTimeInterface value, string style = 'medium'): string` | A date and time in the viewer's language and time zone; an empty string for null. |
 | `user_date` | filter | `user_date(?DateTimeInterface value, string style = 'long'): string` | A date in the viewer's language and time zone; an empty string for null. |
+| `format_date` | filter | `format_date(?DateTimeInterface value, string style = 'long'): string` | A date in the format locale (the page's language; the person's admin language on account pages) and the viewer's time zone; styles full, long, medium, short; an empty string for null. |
+| `format_time` | filter | `format_time(?DateTimeInterface value, string style = 'short'): string` | A time of day in the format locale and the viewer's time zone (12- or 24-hour as the locale writes it); an empty string for null. |
+| `format_datetime` | filter | `format_datetime(?DateTimeInterface value, string dateStyle = 'medium', string timeStyle = 'short'): string` | A date and time in the format locale and the viewer's time zone; an empty string for null. |
+| `format_number` | filter | `format_number(int\|float\|null value, ?int fractionDigits = null): string` | A number with the format locale's separators (1,234.5 in en-GB, 1’234.5 in de-CH); an empty string for null. |
+| `format_percent` | filter | `format_percent(int\|float\|null ratio, int fractionDigits = 0): string` | A ratio as a percentage in the format locale (0.25 gives 25%); an empty string for null. |
+| `format_file_size` | filter | `format_file_size(?int bytes): string` | A file size in B, KB, MB or GB with the format locale's decimal separator; an empty string for null. |
+| `format_money` | filter | `format_money(?Money money): string` | An amount of money (SightPress\Module\Money\Money) in its own currency's format, the same in every language: never the page's locale; an empty string for null. |
+| `month_name` | function | `month_name(int month, string width = 'wide', bool standAlone = true): string` | The name of a month (1 for January) in the format locale; widths wide, abbreviated, narrow; standAlone false for the form used inside a date. |
+| `weekday_name` | function | `weekday_name(int isoDay, string width = 'wide', bool standAlone = true): string` | The name of a weekday (1 for Monday … 7 for Sunday) in the format locale. |
+| `first_day_of_week` | function | `first_day_of_week(): int` | The day weeks start on in the format locale: 1 for Monday (en-GB) … 7 for Sunday (en-US), for calendars. |
+| `date_example` | function | `date_example(bool withTime = false): DateExample` | An example date (and time) in the reader's format, as a parameter of t() for the hint of a date field; the field's value stays ISO 8601. |

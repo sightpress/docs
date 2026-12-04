@@ -133,23 +133,58 @@ are strings there. Change the `use` lines of your subscribers and remove any dep
 
 ## New in 0.6
 
-Follow the same steps, including updating the websites' databases (`site:migrate --all`): it adds the table where
-sign-ins are now kept. After it:
+Follow the same steps, including updating the websites' databases (`site:migrate --all`): it adds the tables for
+sign-ins, consent, deleted accounts and data downloads. After it:
 
 - **Everyone is signed out once.** Sign-ins used to be files on the web server; they are now kept in each website's
   database, so a website behind several web servers keeps people signed in whichever server answers. People sign in
   again as usual, and nothing else is lost. To keep the files, or to use Redis, see
   [Choose where sign-ins are kept](choose-where-sign-ins-are-kept.md).
+- **Personal data is deleted once it is older than the website keeps it**, once a day: old audit log entries,
+  accounts never confirmed, old invitations and codes, and the record of text messages sent. Nothing younger than the
+  suggested times is deleted. See [Choose how long data is kept](choose-how-long-data-is-kept.md).
+- **The dashboard says the Privacy Policy needs a review.** Your Privacy page doesn't change by itself: SightPress
+  writes a new text from what the website keeps, and you compare it and use it, or say the page is right. See
+  [Review your privacy policy](review-your-privacy-policy.md).
+- **People can download their data and delete their account** from *My account*. See
+  [Download your data](download-your-data.md), [Delete your account](delete-your-account.md) and
+  [Answer a data request](answer-a-data-request.md).
+- **Visitors who only read get no cookie**, also on pages with a contact form, and forms that ask for personal data say
+  what it is used for, with a link to the Privacy Policy.
+- **Text messages come from Twilio only.** If a website or `config/tenant.php` still names Vonage, set up Twilio
+  before you update: see [Set up text messages](set-up-text-messages.md).
+- **Thirteen new kinds of block**: Quote, List, Callout, Accordion, Questions and answers, Divider, Space, Hero, Buttons
+  in a row, Contact details, Links to social networks, Code and Table, and details such as the phone number that fill
+  themselves in. Existing pages don't change. See the [blocks reference](../reference/blocks.md).
+- **Dates and numbers follow the language**: the page's language on the website, your own admin language in the admin
+  and in emails. Prices always show their own currency.
+- **A website in one language shows nothing about languages**: no language list on its pages, no translation screens.
+  Addresses of a language you removed now lead to the same page in the website's language.
 - **People choose a region, not just a language.** People who had chosen Spanish now have **Spanish of Spain**, with
   the same texts. Websites written in Spanish keep their language and their addresses.
 - **New languages and regions come as drafts**: American, Canadian, Australian, New Zealand and Irish English,
   Brazilian Portuguese, the Spanish of Latin America, and French, German and Italian. They can be chosen once a fluent
   speaker has reviewed them. See [Translate SightPress](translate-sightpress.md).
 
-`config/tenant.php` has new optional settings, `session.store` and `admin.draft_languages` (for reviewers), and
-`.env.example` names `SESSION_STORE` and `SESSION_REDIS_DSN`.
+`config/tenant.php` has new optional settings: `session.store`, `privacy` (how long data is kept, and the waiting time
+before an account is deleted) and `admin.draft_languages` (for reviewers). `.env.example` names `SESSION_STORE` and
+`SESSION_REDIS_DSN`. Also add `PRIVACY_ERASURE_KEY` to `.env` (at least 32 random characters) and keep it with your
+backups' keys: after
+restoring a backup, run `bin/sightpress site:privacy:reapply-erasures <site>` for each website, so accounts deleted
+since the backup are deleted again. See the [tenant configuration reference](../reference/tenant-config.md).
 
 ### For module authors
+
+Modules made for 0.5 keep working: `sightpress/module-interface` 0.6 only adds. To take part in the new features,
+require `sightpress/module-interface:^0.6` and see the [module interface reference](../reference/module-interface.md):
+
+- **Personal data:** a module that keeps data about people registers a `PersonalDataProvider` with
+  `$registrar->privacy()->addProvider()`, so *Download your data*, *Delete your account*, the retention purge and the
+  Privacy Policy include it. Cookies, third parties and what needs consent are declared there too.
+- **Details in text:** `$registrar->placeholders()->add()` adds details editors can put in text.
+- **Code languages:** `$registrar->blockTypes()->addCodeLanguage()` adds a language to the Code block.
+- **Dates, numbers and money:** `LocaleFormats`, `MoneyFormatter` and `SiteLanguages` from the site's container format
+  them, and hide language choices, exactly as core does.
 
 Translations are now one file per language and one per region (see the
 [translations reference](../reference/translations.md)). Your module keeps working as it is. To take part, rename

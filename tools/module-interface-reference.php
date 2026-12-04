@@ -33,7 +33,8 @@ $summary = static function (string|false $doc): string {
     }
     $text = trim(preg_replace('/\s+/', ' ', implode(' ', $lines)) ?? '');
     $text = preg_replace('/\{@see\s+([^}]+)\}/', '`$1`', $text) ?? $text;
-    if (preg_match('/^(.+?[.!?])(\s|$)/u', $text, $match) === 1) {
+    // A sentence ends at a full stop, but not one of an abbreviation such as "Art. 6".
+    if (preg_match('/^(.+?(?<!\bArt)(?<!\be\.g)(?<!\bi\.e)[.!?])(\s|$)/u', $text, $match) === 1) {
         return $match[1];
     }
 
