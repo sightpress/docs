@@ -167,7 +167,7 @@ The copied file also turns on the test e-mail inbox, which catches every e-mail 
 
     ```text
     Getting the SQLite file /app/sites/demo.sqlite ready…
-    Ran 25 database migrations.
+    Ran 38 database migrations.
     Created the account of the first admin, Ada Lovelace (ada@example.org).
     Set up the roles admin, editor, contributor and member.
     Gave the first admin the admin role.
