@@ -3183,8 +3183,9 @@ has one admin: the person named when it was created (see <a href="../../how-to/c
 </tr>
 </tbody>
 </table>
-<p>Archiving pages, deleting pages, more themes and editing roles in the admin panel come in later versions; the
-permissions already exist so that roles are ready for them.</p>
+<p><strong>Archive pages</strong> and <strong>Delete pages</strong> also cover restoring pages and taking them out of the trash: see
+<a href="../../how-to/put-a-page-in-the-trash/">Put a page in the trash and get it back</a>. Admins change what each role allows
+on the <strong>Roles</strong> screen: see <a href="#custom-roles">Custom roles</a>.</p>
 <h2 id="pages-and-roles">Pages and roles<a class="headerlink" href="#pages-and-roles" title="Link to this section">&para;</a></h2>
 <p>Every page goes through the same steps before visitors can see it. Editors' own pages go through review too.</p>
 <table>
@@ -3227,6 +3228,30 @@ permissions already exist so that roles are ready for them.</p>
 <td>Draft</td>
 <td>Editors and admins</td>
 </tr>
+<tr>
+<td><strong>Archive</strong></td>
+<td>Published</td>
+<td>Archived</td>
+<td>Editors and admins</td>
+</tr>
+<tr>
+<td><strong>Restore as a draft</strong></td>
+<td>Archived</td>
+<td>Draft</td>
+<td>Editors and admins</td>
+</tr>
+<tr>
+<td><strong>Put in the trash</strong></td>
+<td>Any step</td>
+<td>In the trash</td>
+<td>Editors and admins</td>
+</tr>
+<tr>
+<td><strong>Take out of the trash</strong></td>
+<td>In the trash</td>
+<td>Draft</td>
+<td>Editors and admins</td>
+</tr>
 </tbody>
 </table>
 <p>Only published pages are on the public website. When a page is submitted, every editor and admin (except the person
@@ -3259,14 +3284,16 @@ that someone has can't be deleted. Step by step: <a href="../../how-to/create-a-
 <h2 id="for-developers">For developers<a class="headerlink" href="#for-developers" title="Link to this section">&para;</a></h2>
 <p>Permission names, for modules and the command line: <code>admin.access</code>, <code>page.create</code>, <code>page.edit.own</code>, <code>page.edit.any</code>,
 <code>page.submit</code>, <code>page.publish</code>, <code>page.archive</code>, <code>page.delete</code>, <code>media.upload</code>, <code>media.publish</code>, <code>menu.manage</code>,
-<code>user.invite</code>, <code>user.manage</code>, <code>role.manage</code>, <code>settings.manage</code>, <code>module.manage</code>, <code>theme.apply</code> and <code>audit.view</code>.</p>
+<code>user.invite</code>, <code>user.manage</code>, <code>role.manage</code>, <code>settings.manage</code>, <code>module.manage</code>, <code>theme.apply</code>, <code>audit.view</code>,
+<code>analytics.view</code>, <code>analytics.manage</code>, <code>assistant.use</code>, <code>assistant.manage</code>, <code>sms.manage</code>, <code>privacy.manage</code> and
+<code>security.manage</code>.</p>
 <ul>
 <li>A role that has any permission also has <code>admin.access</code>.</li>
 <li>A module adds permissions with <code>$registrar-&gt;permissions()-&gt;add(...)</code>. They are copied into every website and given
   to their default roles, and always to the admin role.</li>
 <li>The role people get when they register themselves (site setting <code>registration_role</code>, default <code>member</code>) may only
   hold permissions that are safe for strangers: <code>admin.access</code>, <code>page.create</code>, <code>page.edit.own</code>, <code>page.submit</code> and
-  <code>media.upload</code>. Self-registration arrives in a later version.</li>
+  <code>media.upload</code>, and <code>assistant.use</code>. See <a href="../../how-to/let-people-sign-up/">Let people sign up</a>.</li>
 </ul>
 
 
