@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.1](https://github.com/sightpress/docs/compare/0.6.0...0.6.1) (2026-12-05)
+
+
+### Documentation
+
+* bring the home page, What you can build, the how-to index and roles to 0.6 ([#58](https://github.com/sightpress/docs/issues/58)) ([27c4326](https://github.com/sightpress/docs/commit/27c4326056afd98ffd272de4e9e5770888d07a03))
+* the number of migrations site:create runs in 0.6 ([#56](https://github.com/sightpress/docs/issues/56)) ([0333700](https://github.com/sightpress/docs/commit/0333700301ff90b3b08aa87e696d6384a3b1bc1b))
+
 ## [0.6.0](https://github.com/sightpress/docs/compare/0.5.0...0.6.0) (2026-12-05)
 
 
