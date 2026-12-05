@@ -31,8 +31,7 @@ new language too:
 2. Each starter page gets a Spanish translation, as a **draft**. Nothing is published until you publish each
    translation (see below).
 
-Ready-made pages exist in British English, European Portuguese and Spanish, and in French, German and Italian once
-those are reviewed. For a region, such as Brazilian Portuguese, you get the pages of its language. When SightPress has
+Ready-made pages exist in English, Portuguese, Spanish, French, German and Italian. For a region, such as Brazilian Portuguese, you get the pages of its language. When SightPress has
 no ready-made text in that language, the drafts are written in British English for you to translate, and a message
 says so.
 

@@ -27,14 +27,21 @@ language, such as **Español** › **Español de España**.
 
 ## Which ones you can choose
 
-- **British English**, **European Portuguese** and **Spanish of Spain** are reviewed and can be chosen.
-- The other regions, and **French**, **German** and **Italian**, are drafts. They come with SightPress but can't be
-  chosen until a fluent speaker has reviewed them. Until then, people get the closest language they can choose, or
-  British English.
+Every language and region that comes with SightPress has been reviewed by a fluent speaker and can be chosen:
+
+- **English**: British, American, Canadian, Australian, New Zealand and Irish.
+- **Portuguese**: European and Brazilian.
+- **Spanish**: of Spain, of Latin America, Mexican, Argentine and of the United States.
+- **French**: of France, Belgium, Switzerland and Canada.
+- **German**: of Germany, Austria and Switzerland.
+- **Italian**: of Italy and Switzerland.
+
+A language or region added later comes as a draft first. It comes with SightPress but can't be chosen until a fluent
+speaker has reviewed it. Until then, people get the closest language they can choose, or British English.
 
 ## Review a language or a region
 
-This is the most useful help right now.
+When texts change or new ones are added, they need a review again.
 
 1. Download the file of the language, such as
    [messages.fr.xlf](https://github.com/sightpress/core/blob/main/resources/translations/messages.fr.xlf), or of the

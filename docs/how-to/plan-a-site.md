@@ -139,8 +139,8 @@ A mobile number is personal data: say why you ask for it in your Privacy Policy.
 ### Languages
 
 Choose one main language, then add others only when someone can keep them up to date. A page without a translation is
-better than an old one. The admin panel is available in British English, Spanish and European Portuguese, and a website
-can publish in other languages. See [Add a language](add-a-language.md).
+better than an old one. The admin panel is available in English, Portuguese, Spanish, French, German and Italian, each
+with its regions, and a website can publish in other languages. See [Add a language](add-a-language.md).
 
 ### Look and layout
 

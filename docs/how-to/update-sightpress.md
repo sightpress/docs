@@ -162,9 +162,9 @@ sign-ins, consent, deleted accounts and data downloads. After it:
   Addresses of a language you removed now lead to the same page in the website's language.
 - **People choose a region, not just a language.** People who had chosen Spanish now have **Spanish of Spain**, with
   the same texts. Websites written in Spanish keep their language and their addresses.
-- **New languages and regions come as drafts**: American, Canadian, Australian, New Zealand and Irish English,
-  Brazilian Portuguese, the Spanish of Latin America, and French, German and Italian. They can be chosen once a fluent
-  speaker has reviewed them. See [Translate SightPress](translate-sightpress.md).
+- **New languages and regions**: American, Canadian, Australian, New Zealand and Irish English, Brazilian
+  Portuguese, the Spanish of Latin America, Mexico, Argentina and the United States, and French, German and Italian
+  with their regions. Each was reviewed by a fluent speaker. See [Translate SightPress](translate-sightpress.md).
 
 `config/tenant.php` has new optional settings: `session.store`, `privacy` (how long data is kept, and the waiting time
 before an account is deleted) and `admin.draft_languages` (for reviewers). `.env.example` names `SESSION_STORE` and
