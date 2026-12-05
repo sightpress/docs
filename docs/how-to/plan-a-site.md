@@ -8,8 +8,9 @@ and this guide says which ones.
 
 !!! note "Which version this guide describes"
 
-    This guide describes version 0.5. If you run 0.4, update first: it has no modules from others, custom roles,
-    email or domain policies, text messages or two-step confirmation. See [Update SightPress](update-sightpress.md).
+    This guide describes version 0.6. If you run 0.5, update first: it has no privacy tools (downloads of a person's
+    data, account deletion, a generated Privacy Policy), no shared sign-ins for several servers, none of the new
+    blocks, and fewer admin languages. See [Update SightPress](update-sightpress.md).
 
 ## Step 1: Answer these questions
 
@@ -27,6 +28,7 @@ Write down your answers. Each one points to a choice in the next steps.
 | Do you want visitor figures, an AI assistant or features from other modules? | Decides which optional features to turn on. |
 | Should only people from your organisation join? | Decides the email policy and whether colleagues can register themselves. |
 | Will people want texts, or to sign in with their phone? | Decides whether to set up text messages, and their cost. |
+| What personal data will you keep, and for how long? | Decides your privacy settings and what your Privacy Policy says. |
 
 ## Step 2: Start from the closest kind of website
 
@@ -139,8 +141,33 @@ A mobile number is personal data: say why you ask for it in your Privacy Policy.
 ### Languages
 
 Choose one main language, then add others only when someone can keep them up to date. A page without a translation is
-better than an old one. The admin panel is available in English, Portuguese, Spanish, French, German and Italian, each
-with its regions, and a website can publish in other languages. See [Add a language](add-a-language.md).
+better than an old one. A website with one language shows nothing about languages, and you can add one later. See
+[Add a language](add-a-language.md) and [Run a website in one language](run-a-site-in-one-language.md).
+
+The admin panel is available in English, Portuguese, Spanish, French, German and Italian, each with its regions, and
+each person chooses their own: see [Choose your language and region](choose-your-language-and-region.md). A website can
+publish in other languages too. Dates and numbers follow the language of the page, and prices always show their own
+currency: see [How dates and numbers follow the language](dates-and-numbers.md).
+
+### Privacy and personal data
+
+SightPress keeps as little as it can, and visitors who only read get no cookie. Plan:
+
+- **How long to keep data.** Under **Site settings**, **Privacy**, choose how long the audit log, accounts never
+  confirmed and other records are kept. The suggested times suit most websites. See
+  [Choose how long data is kept](choose-how-long-data-is-kept.md).
+- **Your Privacy Policy.** SightPress writes it from what the website keeps and the features that are on. Read it,
+  add what only you know, and review it when the dashboard says a feature changed it. See
+  [Review your privacy policy](review-your-privacy-policy.md).
+- **Who answers data requests.** People can [download their data](download-your-data.md) and
+  [delete their account](delete-your-account.md) themselves. Decide who helps when they ask you instead: see
+  [Answer a data request](answer-a-data-request.md).
+
+### More than one web server
+
+If the website runs on several web servers, whoever runs the installation keeps sign-ins in the database (the
+default) or in Redis, so people stay signed in whichever server answers. See
+[Choose where sign-ins are kept](choose-where-sign-ins-are-kept.md).
 
 ### Look and layout
 
@@ -189,18 +216,20 @@ are true for your organisation.
 | --- | --- | --- |
 | Personal website | Home, About me, Projects, CV, Contact | Text, Image, File download |
 | Portfolio | Home, Work, one page per project, About, Commissions | Gallery, Columns, Video, Contact form |
-| Small business | Home, What we offer, Prices, About us, Find us, Contact | Call to action, Gallery, Contact form |
+| Small business | Home, What we offer, Prices, About us, Find us, Contact | Hero, Table for prices, Contact details, Contact form |
 | Charity or community group | Home, What we do, Get involved, Donate or volunteer, Annual reports, Contact | Call to action, Video, File download, List of pages |
 | Podcast or media project | Home, Episodes, one page per episode, Guests, About | Audio with a transcript, File download |
-| School, library or museum | Home, Visit us, Opening hours, What's on, Accessibility, Policies, Contact | Video, Audio, File download, Video or map from another site |
-| Public service or health information | Home, one page per service, How to apply, Forms, Accessibility, Contact | Heading, Text, File download, Sign language video |
+| School, library or museum | Home, Visit us, Opening hours, What's on, Accessibility, Policies, Contact | Table for opening hours, Questions and answers, Video, Video or map from another site |
+| Public service or health information | Home, one page per service, How to apply, Forms, Accessibility, Contact | Questions and answers, Callout, File download, Sign language video |
 | Private club or staff website | Home, News, Guides, Documents, People, Contact | Text, File download |
 
-!!! tip "Tables (next release, 0.6)"
+!!! tip "Tables, questions and details that stay right"
 
-    Opening hours, prices and timetables can go in a **Table** block, with a caption, column headings and, if you
-    want, row headings. Plan a short caption for each table and a heading for every column. Keep tables for data, up
-    to 12 columns and 100 rows; use Columns to put things side by side. See [Add a table](add-a-table.md).
+    Opening hours, prices and timetables can go in a **Table** block: plan a short caption for each table and a
+    heading for every column, and keep tables for data. See [Add a table](add-a-table.md). Frequently asked questions
+    go in a **Questions and answers** block ([guide](add-questions-and-answers.md)), and guides for users can show
+    [code examples](add-a-code-example.md). Write your phone number, email and address once in **Site settings** and
+    [insert them as details](insert-site-details.md), so every page stays right when they change.
 
 For every website, plan to:
 
@@ -222,6 +251,7 @@ For every website, plan to:
 - [ ] You have tried the main tasks with a keyboard alone, and with a screen reader if you can.
 - [ ] `site:seo:check` reports no duplicate titles.
 - [ ] Whoever runs the installation has a copy of the `sites` folder, the databases and `APP_SECRET`.
+- [ ] The Privacy Policy has been read, completed and published, and someone knows how to answer a data request.
 - [ ] Someone is responsible for updates, and has read [Update SightPress](update-sightpress.md).
 
 ## What to plan around today
@@ -230,9 +260,8 @@ SightPress doesn't do the following yet. If your website depends on one of them,
 
 - **A guide for a public server.** Getting started covers your own computer. Have someone experienced set up HTTPS,
   backups and updates.
-- **Several web servers.** Sign-ins are shared through the database or Redis (see
-  [Choose where sign-ins are kept](choose-where-sign-ins-are-kept.md)), but uploads kept on the server's disk aren't:
-  the servers must share the upload folder, or use cloud storage.
+- **Uploads on several web servers.** Sign-ins are shared, but files kept on a server's disk aren't: the servers must
+  share the upload folder, or use cloud storage.
 - **Shops and payments, event booking, or a blog with an RSS feed.** Podcasts can publish episodes as pages, but
   SightPress doesn't produce a podcast feed.
 

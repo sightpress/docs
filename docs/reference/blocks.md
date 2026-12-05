@@ -344,7 +344,7 @@ Two or three buttons side by side, such as "Book a visit" and "Opening hours".
 
 ## Contact details
 
-The website's name, address, phone number and email address, from **Settings → Site details**, with opening hours.
+The website's name, address, phone number and email address, from **Site settings** (*Who runs the site*), with opening hours.
 Change the settings once, and every page follows.
 
 | Field | Limits |
@@ -357,7 +357,7 @@ Change the settings once, and every page follows.
 
 ## Links to social networks
 
-Links to the website's profiles on other sites, from **Settings → Site details** (*Profiles on other sites*), with
+Links to the website's profiles on other sites, from **Site settings** (*Profiles on other sites*), with
 their icons.
 
 | Field | Limits |
@@ -428,7 +428,7 @@ The braces and the name are replaced when the page is shown. What each detail sa
 
 | Detail | What it shows |
 | --- | --- |
-| `site.name`, `site.legal_name`, `site.description`, `site.email`, `site.phone`, `site.address`, `site.url` | What **Settings → Site details** says. |
+| `site.name`, `site.legal_name`, `site.description`, `site.email`, `site.phone`, `site.address`, `site.url` | What **Site settings** says under **Who runs the site**. |
 | `year` | The year it is. |
 | `page.title`, `page.updated` | The page's title, and the day it last changed. |
 | `user.first_name`, `user.display_name` | The name of the person reading. Only on pages for members only. |

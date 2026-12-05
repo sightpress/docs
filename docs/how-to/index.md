@@ -9,11 +9,17 @@ followed [Getting started](../getting-started.md), so SightPress is downloaded a
 - [Create a website](create-a-site.md) with the command line tool, and give its first admin a setup code.
 - [Write and publish a page](write-and-publish-a-page.md), from a draft through review to the public website.
 - [Add a table](add-a-table.md) of data, such as opening hours or prices, and change its rows and columns.
+- [Add questions and answers](add-questions-and-answers.md), or parts of a page that open and close.
+- [Add a code example](add-a-code-example.md), in one or several programming languages.
+- [Insert site details in your text](insert-site-details.md), such as your phone number, so they stay right.
 - [Schedule a page](schedule-a-page.md) to be published, or taken off the website, at a set time.
 - [Restore an older version of a page](restore-an-older-version.md), and see what changed, word by word.
 - [Move or rename a page without breaking links](move-or-rename-a-page.md), and look after the redirects.
 - [Put a page in the trash and get it back](put-a-page-in-the-trash.md), archive it, copy it or delete it for good.
 - [Add a language and translate a page](add-a-language.md).
+- [Run a website in one language](run-a-site-in-one-language.md), and go back to one language.
+- [Choose your language and region](choose-your-language-and-region.md) for the admin panel and your emails.
+- [How dates and numbers follow the language](dates-and-numbers.md), and why prices show their own currency.
 - [Make a website or a page members-only](make-a-site-members-only.md).
 - [Let people sign up](let-people-sign-up.md) for an account, confirmed with an emailed code.
 - [Create a custom role](create-a-custom-role.md), choose what it may do and give it to people.

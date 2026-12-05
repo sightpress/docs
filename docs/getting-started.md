@@ -6,10 +6,14 @@ waiting for downloads.
 
 !!! note "What you can try today"
 
-    You can create a website with ready-made pages, write, schedule and publish pages, translate them into other
-    languages, upload pictures and other files, invite people or let them sign up, make pages members-only, search
-    the website, read its visitor statistics, turn features on or off, change its theme, colours and page layouts, add
-    captions and transcripts, keep files in the cloud, and set up an optional AI assistant with your own key. Running SightPress on a public server is not covered yet.
+    You can create a website with ready-made pages, write, schedule and publish pages with blocks such as tables,
+    questions and answers, code examples and a hero, put details such as your phone number in the text, translate
+    pages into other languages, upload pictures and other files, invite people or let them sign up, make pages
+    members-only, search the website, read its visitor statistics, turn features on or off, change its theme, colours
+    and page layouts, add captions and transcripts, keep files in the cloud, and set up an optional AI assistant with
+    your own key. People can download their data and delete their account, the Privacy Policy is written from what
+    the website keeps, and the admin panel speaks English, Portuguese, Spanish, French, German and Italian, each with
+    its regions. Running SightPress on a public server is not covered yet.
 
 ## What you need
 
@@ -243,6 +247,18 @@ your account are kept.
     [Create a website](how-to/create-a-site.md#give-someone-a-new-setup-code).
 
 ## What to do next
+
+To try what came with version 0.6:
+
+- **Your data:** in the admin panel, choose **My account**, then [download your data](how-to/download-your-data.md)
+  or [delete your account](how-to/delete-your-account.md). As the admin, see
+  [Choose how long data is kept](how-to/choose-how-long-data-is-kept.md) and
+  [Review your privacy policy](how-to/review-your-privacy-policy.md).
+- **New blocks:** [add a table](how-to/add-a-table.md), [questions and answers](how-to/add-questions-and-answers.md) or
+  [a code example](how-to/add-a-code-example.md) to a page, and
+  [insert site details](how-to/insert-site-details.md) such as your phone number in its text.
+- **Languages:** [choose your language and region](how-to/choose-your-language-and-region.md) for the admin panel,
+  and see [how dates and numbers follow the language](how-to/dates-and-numbers.md).
 
 The [how-to guides](how-to/index.md) show you how to write and publish pages, add a language and translate a page,
 schedule, move or restore pages, make a site members-only, let people sign up, turn features on or off, search the
