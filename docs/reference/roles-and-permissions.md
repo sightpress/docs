@@ -49,8 +49,9 @@ has one admin: the person named when it was created (see [Create a website](../h
 | Manage privacy | Choose how long data is kept, review the Privacy Policy, and answer people's data requests ([how](../how-to/answer-a-data-request.md)). | yes | no | no | no |
 | Manage security | Turn two-step confirmation on or off for the site ([how](../how-to/confirm-important-changes.md)). | yes | no | no | no |
 
-Archiving pages, deleting pages, more themes and editing roles in the admin panel come in later versions; the
-permissions already exist so that roles are ready for them.
+**Archive pages** and **Delete pages** also cover restoring pages and taking them out of the trash: see
+[Put a page in the trash and get it back](../how-to/put-a-page-in-the-trash.md). Admins change what each role allows
+on the **Roles** screen: see [Custom roles](#custom-roles).
 
 ## Pages and roles
 
@@ -63,6 +64,10 @@ Every page goes through the same steps before visitors can see it. Editors' own 
 | **Approve** | Waiting for review | Approved | Editors and admins |
 | **Publish** | Approved | Published | Editors and admins |
 | **Unpublish** | Published | Draft | Editors and admins |
+| **Archive** | Published | Archived | Editors and admins |
+| **Restore as a draft** | Archived | Draft | Editors and admins |
+| **Put in the trash** | Any step | In the trash | Editors and admins |
+| **Take out of the trash** | In the trash | Draft | Editors and admins |
 
 Only published pages are on the public website. When a page is submitted, every editor and admin (except the person
 who submitted it) gets an e-mail about it. Contributors see their own pages and published pages in the admin panel,
@@ -101,11 +106,13 @@ that someone has can't be deleted. Step by step: [Create a custom role](../how-t
 
 Permission names, for modules and the command line: `admin.access`, `page.create`, `page.edit.own`, `page.edit.any`,
 `page.submit`, `page.publish`, `page.archive`, `page.delete`, `media.upload`, `media.publish`, `menu.manage`,
-`user.invite`, `user.manage`, `role.manage`, `settings.manage`, `module.manage`, `theme.apply` and `audit.view`.
+`user.invite`, `user.manage`, `role.manage`, `settings.manage`, `module.manage`, `theme.apply`, `audit.view`,
+`analytics.view`, `analytics.manage`, `assistant.use`, `assistant.manage`, `sms.manage`, `privacy.manage` and
+`security.manage`.
 
 - A role that has any permission also has `admin.access`.
 - A module adds permissions with `$registrar->permissions()->add(...)`. They are copied into every website and given
   to their default roles, and always to the admin role.
 - The role people get when they register themselves (site setting `registration_role`, default `member`) may only
   hold permissions that are safe for strangers: `admin.access`, `page.create`, `page.edit.own`, `page.submit` and
-  `media.upload`. Self-registration arrives in a later version.
+  `media.upload`, and `assistant.use`. See [Let people sign up](../how-to/let-people-sign-up.md).

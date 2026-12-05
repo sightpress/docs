@@ -32,6 +32,7 @@ followed [Getting started](../getting-started.md), so SightPress is downloaded a
 - [Search your website](search-your-website.md) from any page, and leave a page out of the search.
 - [See who visits your website](see-who-visits-your-website.md): the Analytics screen, its charts and tables, and
   what is and isn't counted.
+- [Use the AI assistant](use-the-ai-assistant.md) for suggestions you check before using, and set it up for a website.
 - [Confirm important changes](confirm-important-changes.md) with a code by text message (two-step confirmation).
 - [Answer a data request](answer-a-data-request.md): give people their data, correct it or delete it.
 - [Choose how long data is kept](choose-how-long-data-is-kept.md).
@@ -53,7 +54,6 @@ followed [Getting started](../getting-started.md), so SightPress is downloaded a
 
 - [Update SightPress](update-sightpress.md) to a newer version, keeping every website.
 - [Set up text messages](set-up-text-messages.md): a provider, the limits that protect you, and the budget.
-
 - [Keep your files in the cloud](keep-files-in-the-cloud.md): AWS, Cloudflare or another service, with a CDN.
 - [Upload large files](upload-large-files.md): send big files in parts, and pause, resume or cancel.
 - [Import files from a folder](import-files.md) on the server, of any size.
@@ -93,6 +93,9 @@ You don't need to be a developer for any of these. Everyone who takes part follo
 - [Search and AI visibility](../reference/search-and-ai.md): how pages appear in search engines and AI search.
 - [Command line reference](../reference/command-line.md): every command of `bin/sightpress`.
 - [Theme contract](../reference/theme-contract.md): what a theme can rely on and must provide.
+- [Module interface](../reference/module-interface.md): what a module can add to SightPress, and how.
+- [Tenant configuration](../reference/tenant-config.md): the settings in `config/tenant.php` that apply to every website.
+- [Translations](../reference/translations.md): how interface text is translated, in files per language and region.
 
 ## Coming later
 

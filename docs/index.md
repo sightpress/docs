@@ -10,9 +10,13 @@ Guidelines (WCAG) 2.2 at level AA. Every task works with a keyboard alone and wi
 
 ## Status
 
-This is the first version of SightPress (0.1). You can create websites from the command line, and each website has
-ready-made pages, an admin panel to write and publish pages through review, a media library, menus, invitations,
-site settings and an audit log. Every page is ready for search engines and AI readers.
+SightPress is at version 0.6, an early version on the way to 1.0. You can already run many websites from one
+installation, write pages with 26 kinds of blocks, publish them through review, and look after files, people, menus
+and settings. Websites can be in several languages, with site search, analytics and an optional AI assistant. Version
+0.6 adds privacy tools (people can download their data or delete their account, and old personal data is deleted by
+itself), new blocks such as tables, questions and answers and code examples, and an admin panel in English,
+Portuguese, Spanish, French, German and Italian, with dates and numbers that follow each region. Every page is ready
+for search engines and AI readers.
 
 ## Where to go next
 

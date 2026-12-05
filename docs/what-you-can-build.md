@@ -8,7 +8,7 @@ This page explains what SightPress can do today, then gives you ideas for websit
 
 ## What you can do today
 
-SightPress is still at an early stage, and this page follows the newest documentation. It describes version 0.5.
+SightPress is still at an early stage, and this page follows the newest documentation. It describes version 0.6.
 SightPress already gives you the following.
 
 ### Run many websites from one installation
@@ -19,7 +19,7 @@ See [Create a website](how-to/create-a-site.md).
 
 ### Write pages with blocks
 
-A page is a list of **blocks**, such as a heading, some text or a picture. There are thirteen kinds:
+A page is a list of **blocks**, such as a heading, some text or a picture. There are 26 kinds:
 
 | Block | What it is for |
 | --- | --- |
@@ -36,9 +36,23 @@ A page is a list of **blocks**, such as a heading, some text or a picture. There
 | Video or map from another site | A YouTube or Vimeo video, or an OpenStreetMap map. Nothing loads from the other site until the reader asks. |
 | List of pages | The pages under a page, or the latest changed pages, as a list or as cards. It keeps itself up to date. |
 | Sign language video | A video in a sign language, such as British Sign Language, with captions. |
+| Table | Data such as opening hours or prices, with a caption and column headings. |
+| Quote | Someone's words, with who said them and where they come from. |
+| List | A bulleted or numbered list, or a checklist. |
+| Callout | A box that stands out: information, a tip, a warning or something that went well. |
+| Accordion | Parts of a page that open and close under their titles. |
+| Questions and answers | Frequently asked questions, each answer opening under its question. |
+| Divider | A line between two parts of a page. |
+| Space | Empty space between two blocks. |
+| Hero | A large opening for a page, with a heading, a short lead, buttons and a picture. |
+| Buttons in a row | Two or three buttons side by side. |
+| Contact details | The website's address, phone number, email address and opening hours, from the site settings. |
+| Links to social networks | Links to the website's profiles on other sites, with their icons. |
+| Code | A snippet of code, in one language or in up to ten, which readers choose between with tabs. |
 
 Each block can also have its own look, such as a background, a width or the space around it. SightPress makes sure
-text stays readable on every background.
+text stays readable on every background. You can also put details such as your phone number in the text of a page,
+and they stay right when you change them: see [Insert site details](how-to/insert-site-details.md).
 
 Every block is described in [Blocks](reference/blocks.md).
 
@@ -49,6 +63,13 @@ Every block is described in [Blocks](reference/blocks.md).
   is fixed. Smaller problems, such as a link that says "click here", come up as suggestions.
 - **Review before publishing.** Contributors write pages and send them for review. Editors and admins approve and
   publish them. See [Write and publish a page](how-to/write-and-publish-a-page.md).
+- **Publish at a set time.** Schedule a page to go live, or to come off the website, later. See
+  [Schedule a page](how-to/schedule-a-page.md).
+- **Older versions and safe changes.** See what changed in a page word by word and bring back an older version, move
+  or rename a page without breaking links, and get pages back from the trash. See
+  [Restore an older version](how-to/restore-an-older-version.md),
+  [Move or rename a page](how-to/move-or-rename-a-page.md) and
+  [Put a page in the trash](how-to/put-a-page-in-the-trash.md).
 - **Roles for your team.** Admins, editors, contributors and members each see and do only what they need. See
   [Roles and permissions](reference/roles-and-permissions.md).
 - **Your own roles.** Make a role with exactly the permissions someone needs, such as "Events editor". See
@@ -60,9 +81,13 @@ Every block is described in [Blocks](reference/blocks.md).
 ### Look after your files and people
 
 - **A media library** for pictures, videos, sound recordings, captions files and documents. Visitors only see the
-  files you publish.
+  files you publish. See [Add captions and transcripts](how-to/add-captions-and-transcripts.md).
 - **Invitations.** Invite people by e-mail. They get a 6-digit code, never a link. See
   [Codes we send you](how-to/codes-we-send-you.md).
+- **Sign-ups.** Let people create their own account, confirmed with a code. See
+  [Let people sign up](how-to/let-people-sign-up.md).
+- **Members-only pages.** Keep a page, or a whole website, for people who sign in. See
+  [Make a website or a page members-only](how-to/make-a-site-members-only.md).
 - **Menus.** A main menu and a footer menu, which you change in the admin panel.
 - **Site settings.** The website's name, profile, logo and other details.
 - **Keep websites to your organisation.** Allow only your organisation's email addresses, and let colleagues register
@@ -71,6 +96,16 @@ Every block is described in [Blocks](reference/blocks.md).
 - **Text messages.** Once whoever runs SightPress sets up a text message provider, people can get notifications by
   text and [sign in with their phone](how-to/sign-in-with-your-phone.md). See
   [Set up text messages](how-to/set-up-text-messages.md).
+
+### Respect people's privacy
+
+- **Download your data.** Anyone with an account can download what a website keeps about them. See
+  [Download your data](how-to/download-your-data.md).
+- **Delete your account.** People can delete their own account. See
+  [Delete your account](how-to/delete-your-account.md).
+- **Old data goes by itself.** SightPress deletes old personal data on its own, and admins choose how long some kinds
+  are kept. See [Choose how long data is kept](how-to/choose-how-long-data-is-kept.md) and
+  [Review your privacy policy](how-to/review-your-privacy-policy.md).
 
 ### Be found in search engines and AI search
 
@@ -86,8 +121,11 @@ also do many tasks with the [command line tool](reference/command-line.md).
 
 ### Reach more people and understand your visitors
 
-- **Several languages.** Publish a website in more than one language. See
+- **Several languages.** Publish a website in more than one language, or keep it to one. See
   [Add a language and translate a page](how-to/add-a-language.md).
+- **An admin panel in your language.** Use the admin panel in English, Portuguese, Spanish, French, German or Italian,
+  with dates and numbers that follow your region. See
+  [Choose your language and region](how-to/choose-your-language-and-region.md).
 - **Site search.** Visitors can search your pages. See [Search your website](how-to/search-your-website.md).
 - **Analytics.** See how many people visit and what they read. See
   [See who visits your website](how-to/see-who-visits-your-website.md).
@@ -101,7 +139,7 @@ also do many tasks with the [command line tool](reference/command-line.md).
 - **Large files.** Send big files in parts, and pause or resume them. See
   [Upload large files](how-to/upload-large-files.md).
 - **Cloud storage and a CDN.** Keep a website's files with an S3-compatible service, and deliver public
-  files from near each visitor.
+  files from near each visitor. See [Keep your files in the cloud](how-to/keep-files-in-the-cloud.md).
 
 ### Add features with modules
 
