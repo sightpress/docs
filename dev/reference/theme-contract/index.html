@@ -2912,6 +2912,11 @@ module.</p>
 <td>The focus outline.</td>
 </tr>
 <tr>
+<td><code>hero</code></td>
+<td>No</td>
+<td>Since 0.4: scrim-opacity, the opacity (0 to 1) of the scrim core draws between a picture and the text on it, in the colour scrim with text in on-scrim.</td>
+</tr>
+<tr>
 <td><code>contrast</code></td>
 <td>No</td>
 <td>Colour pairs core checks in every colour mode: text needs 4.5:1, interface colours 3:1 (WCAG 2.2 AA).</td>
@@ -2948,6 +2953,10 @@ module.</p>
 <tr>
 <td><code>focus</code></td>
 <td><code>--focus-</code></td>
+</tr>
+<tr>
+<td><code>hero</code></td>
+<td><code>--hero-</code></td>
 </tr>
 </tbody>
 </table>
@@ -3067,7 +3076,7 @@ module.</p>
 <td><code>languages</code></td>
 <td><code>list&lt;array{code: string, name: string, url: string, current: bool}&gt;</code></td>
 <td>No</td>
-<td>The page in each published language, each named in its own language, for the language switcher; empty when there is only one.</td>
+<td>The page in each published language, each named in its own language, for the language switcher; empty when there is only one, and always on a site with one language (site.multilingual is false): show the switcher only when it is not empty.</td>
 </tr>
 <tr>
 <td><code>search_action</code></td>
@@ -3115,6 +3124,12 @@ module.</p>
 <td>A short summary shown under the title.</td>
 </tr>
 <tr>
+<td><code>title_in_content</code></td>
+<td><code>bool</code></td>
+<td>No</td>
+<td>True when the content starts with the page's <h1> (a hero block, since 0.4): the layout then leaves out its own title and lead, and the band around them.</td>
+</tr>
+<tr>
 <td><code>updated_at</code></td>
 <td><code>DateTimeInterface</code></td>
 <td>No</td>
@@ -3146,6 +3161,12 @@ module.</p>
 <td><code>string</code></td>
 <td>No</td>
 <td>A short summary shown under the title.</td>
+</tr>
+<tr>
+<td><code>title_in_content</code></td>
+<td><code>bool</code></td>
+<td>No</td>
+<td>True when the content starts with the page's <h1> (a hero block, since 0.4): the layout then leaves out its own title and lead, and the band around them.</td>
 </tr>
 <tr>
 <td><code>updated_at</code></td>
@@ -3358,6 +3379,72 @@ module.</p>
 <td>filter</td>
 <td><code>user_date(?DateTimeInterface value, string style = 'long'): string</code></td>
 <td>A date in the viewer's language and time zone; an empty string for null.</td>
+</tr>
+<tr>
+<td><code>format_date</code></td>
+<td>filter</td>
+<td><code>format_date(?DateTimeInterface value, string style = 'long'): string</code></td>
+<td>A date in the format locale (the page's language; the person's admin language on account pages) and the viewer's time zone; styles full, long, medium, short; an empty string for null.</td>
+</tr>
+<tr>
+<td><code>format_time</code></td>
+<td>filter</td>
+<td><code>format_time(?DateTimeInterface value, string style = 'short'): string</code></td>
+<td>A time of day in the format locale and the viewer's time zone (12- or 24-hour as the locale writes it); an empty string for null.</td>
+</tr>
+<tr>
+<td><code>format_datetime</code></td>
+<td>filter</td>
+<td><code>format_datetime(?DateTimeInterface value, string dateStyle = 'medium', string timeStyle = 'short'): string</code></td>
+<td>A date and time in the format locale and the viewer's time zone; an empty string for null.</td>
+</tr>
+<tr>
+<td><code>format_number</code></td>
+<td>filter</td>
+<td><code>format_number(int\|float\|null value, ?int fractionDigits = null): string</code></td>
+<td>A number with the format locale's separators (1,234.5 in en-GB, 1’234.5 in de-CH); an empty string for null.</td>
+</tr>
+<tr>
+<td><code>format_percent</code></td>
+<td>filter</td>
+<td><code>format_percent(int\|float\|null ratio, int fractionDigits = 0): string</code></td>
+<td>A ratio as a percentage in the format locale (0.25 gives 25%); an empty string for null.</td>
+</tr>
+<tr>
+<td><code>format_file_size</code></td>
+<td>filter</td>
+<td><code>format_file_size(?int bytes): string</code></td>
+<td>A file size in B, KB, MB or GB with the format locale's decimal separator; an empty string for null.</td>
+</tr>
+<tr>
+<td><code>format_money</code></td>
+<td>filter</td>
+<td><code>format_money(?Money money): string</code></td>
+<td>An amount of money (SightPress\Module\Money\Money) in its own currency's format, the same in every language: never the page's locale; an empty string for null.</td>
+</tr>
+<tr>
+<td><code>month_name</code></td>
+<td>function</td>
+<td><code>month_name(int month, string width = 'wide', bool standAlone = true): string</code></td>
+<td>The name of a month (1 for January) in the format locale; widths wide, abbreviated, narrow; standAlone false for the form used inside a date.</td>
+</tr>
+<tr>
+<td><code>weekday_name</code></td>
+<td>function</td>
+<td><code>weekday_name(int isoDay, string width = 'wide', bool standAlone = true): string</code></td>
+<td>The name of a weekday (1 for Monday … 7 for Sunday) in the format locale.</td>
+</tr>
+<tr>
+<td><code>first_day_of_week</code></td>
+<td>function</td>
+<td><code>first_day_of_week(): int</code></td>
+<td>The day weeks start on in the format locale: 1 for Monday (en-GB) … 7 for Sunday (en-US), for calendars.</td>
+</tr>
+<tr>
+<td><code>date_example</code></td>
+<td>function</td>
+<td><code>date_example(bool withTime = false): DateExample</code></td>
+<td>An example date (and time) in the reader's format, as a parameter of t() for the hint of a date field; the field's value stays ISO 8601.</td>
 </tr>
 </tbody>
 </table>
