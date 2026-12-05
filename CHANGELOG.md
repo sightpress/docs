@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.6.0](https://github.com/sightpress/docs/compare/0.5.0...0.6.0) (2026-12-05)
+
+
+### Documentation
+
+* add a table, and tables in Plan your website (BL-7.3) ([#51](https://github.com/sightpress/docs/issues/51)) ([9d59e2e](https://github.com/sightpress/docs/commit/9d59e2ea70ae2eb814883dd11b5a2917bf7013c9))
+* choose where sign-ins are kept (H-9) ([#44](https://github.com/sightpress/docs/issues/44)) ([5b45173](https://github.com/sightpress/docs/commit/5b4517325f7e290c2db44c930e0775d19f2b1cee))
+* every language and region is reviewed and can be chosen ([#54](https://github.com/sightpress/docs/issues/54)) ([a8216ac](https://github.com/sightpress/docs/commit/a8216ac8d1af45ec0ee36d64487f2c7514474b90))
+* how-tos for questions and answers, code examples, site details, languages and formats, and 0.6 in Getting started and Plan your website ([#55](https://github.com/sightpress/docs/issues/55)) ([052f738](https://github.com/sightpress/docs/commit/052f7389f87ce2643d1cfb4f09c72157fcccadf6))
+* privacy and GDPR guides for website owners and operators, and how-tos (GD-8) ([#47](https://github.com/sightpress/docs/issues/47)) ([a99bc14](https://github.com/sightpress/docs/commit/a99bc1412fb039f62d944d8be098867830e475bc))
+* text messages come from Twilio, and where Mistral AI keeps data ([#45](https://github.com/sightpress/docs/issues/45)) ([6f54fff](https://github.com/sightpress/docs/commit/6f54fff59e811712366d98c8011705fc263e329b))
+* the 0.6 blocks and details in text, the module interface 0.6 reference, and New in 0.6 (Q-3) ([#53](https://github.com/sightpress/docs/issues/53)) ([7ec125d](https://github.com/sightpress/docs/commit/7ec125dec76896d77a5fa79ff61ace042b8c38ea))
+* the inline format for rich text that stays in one line, and the code format (BL-7.1) ([#49](https://github.com/sightpress/docs/issues/49)) ([528a0b3](https://github.com/sightpress/docs/commit/528a0b3f152b078821de4bb9bcaad11c581fab70))
+* the table block in the block reference (BL-7.2) ([#50](https://github.com/sightpress/docs/issues/50)) ([735e519](https://github.com/sightpress/docs/commit/735e51984f060c7e110e7567e58226327aaf93ac))
+* translations in a file per language and one per region, and how to review them (I-8) ([#48](https://github.com/sightpress/docs/issues/48)) ([a218d07](https://github.com/sightpress/docs/commit/a218d0797cc9468235bfae66aa3d2e283e76b794))
+
+
+### Miscellaneous
+
+* release 0.6.0 with core and skeleton ([cfb1129](https://github.com/sightpress/docs/commit/cfb11292dc9bd239ec9f6eee79f9064d68c38f15))
+
 ## [0.5.0](https://github.com/sightpress/docs/compare/0.4.0...0.5.0) (2026-11-27)
 
 
