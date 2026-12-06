@@ -9,6 +9,9 @@ followed [Getting started](../getting-started.md), so SightPress is downloaded a
 - [Create a website](create-a-site.md) with the command line tool, and give its first admin a setup code.
 - [Write and publish a page](write-and-publish-a-page.md), from a draft through review to the public website.
 - [Add a table](add-a-table.md) of data, such as opening hours or prices, and change its rows and columns.
+- Write a whole page as one document: [as Markdown](edit-a-page-as-markdown.md), [as HTML](edit-a-page-as-html.md) or
+  [as text only](edit-a-page-as-text.md) (no formatting). Admins can
+  [turn page editors on or off](turn-page-editors-on-or-off.md).
 - [Add questions and answers](add-questions-and-answers.md), or parts of a page that open and close.
 - [Add a code example](add-a-code-example.md), in one or several programming languages.
 - [Insert site details in your text](insert-site-details.md), such as your phone number, so they stay right.
