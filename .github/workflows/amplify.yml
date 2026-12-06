@@ -48,11 +48,28 @@ jobs:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
 
+      # Every version except the one "latest" points to repeats the same pages, so search engines are told to skip
+      # them (links are still followed) and robots.txt points at the latest version's sitemap only.
+      - name: Keep dev and older versions out of search indexes
+        run: |
+          cp source/amplify/custom-headers.yml headers.yml
+          latest=$(jq -r '.[] | select(.aliases | index("latest")) | .version' site/versions.json)
+          if [ -z "$latest" ]; then
+            echo 'No version is aliased "latest" yet; leaving every version indexable.'
+            exit 0
+          fi
+          jq -r --arg latest "$latest" '.[] | select(.version != $latest) | .version' site/versions.json |
+            while read -r version; do
+              printf "  - pattern: '%s/**'\n    headers:\n      - key: X-Robots-Tag\n        value: noindex, follow\n" \
+                "$version" >> headers.yml
+            done
+          printf 'User-agent: *\nAllow: /\n\nSitemap: https://docs.sightpress.org/%s/sitemap.xml\n' "$latest" > site/robots.txt
+
       - name: Apply the redirect rules and headers
         run: |
           aws amplify update-app --app-id "$APP_ID" \
             --custom-rules file://source/amplify/custom-rules.json \
-            --custom-headers file://source/amplify/custom-headers.yml > /dev/null
+            --custom-headers file://headers.yml > /dev/null
 
       - name: Package the site
         run: |

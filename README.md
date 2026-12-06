@@ -30,7 +30,9 @@ Every pull request builds the site with `zensical build --strict`, so a broken l
 check. Each push to `main` publishes the docs as the `dev` version. When a release pull request from release-please is
 merged, that release is published as `<major>.<minor>` with the `latest` alias. mike writes every version to the
 `gh-pages` branch, and the Amplify workflow then deploys that branch to AWS Amplify Hosting at
-<https://docs.sightpress.org>. The redirect rules and response headers it applies live in `amplify/`. Commit
+<https://docs.sightpress.org>. The redirect rules and response headers it applies live in `amplify/`. Only the version `latest` points to is
+indexed by search engines: the workflow adds an `X-Robots-Tag: noindex, follow` header for `dev` and every older
+version, and writes a `robots.txt` that points at the latest version's sitemap. Commit
 messages follow [Conventional Commits](https://www.conventionalcommits.org/).
 
 `main` is protected by the ruleset in `.github/rulesets/main.json`. Changes reach it only through a pull request that
