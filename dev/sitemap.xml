@@ -76,6 +76,15 @@
         <loc>https://docs.sightpress.org/dev/how-to/download-your-data/</loc>
       </url>
       <url>
+        <loc>https://docs.sightpress.org/dev/how-to/edit-a-page-as-html/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/how-to/edit-a-page-as-markdown/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/how-to/edit-a-page-as-text/</loc>
+      </url>
+      <url>
         <loc>https://docs.sightpress.org/dev/how-to/fix-upload-size-limits/</loc>
       </url>
       <url>
@@ -170,6 +179,9 @@
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/how-to/turn-features-on-or-off/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/how-to/turn-page-editors-on-or-off/</loc>
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/how-to/update-sightpress/</loc>
