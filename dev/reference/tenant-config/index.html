@@ -17,7 +17,7 @@
         <link rel="prev" href="../module-interface/">
       
       
-        <link rel="next" href="../translations/">
+        <link rel="next" href="../performance/">
       
       
         
@@ -328,6 +328,10 @@
       
         
           
+        
+      
+        
+      
         
       
         
@@ -1322,6 +1326,60 @@
     
   
   See who visits your website
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/keep-your-site-fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keep your website fast
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/clear-the-page-cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Clear the page cache
 
     
   </span>
@@ -2515,6 +2573,8 @@
       
         
       
+        
+      
     
     
     
@@ -2798,6 +2858,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#page-and-read-caches" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Page and read caches
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#language-time-and-email" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2912,6 +2983,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Performance guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../translations/" class="md-nav__link">
         
   
@@ -2985,6 +3083,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Where things are
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#page-and-read-caches" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Page and read caches
       </span>
     </span>
   </a>
@@ -3168,6 +3277,39 @@ a value it can't use stops it with a message that names the key and says what it
 </tr>
 </tbody>
 </table>
+<h2 id="page-and-read-caches">Page and read caches<a class="headerlink" href="#page-and-read-caches" title="Link to this section">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cache.enabled</code></td>
+<td><code>true</code></td>
+<td>The page cache: public pages kept ready after their first visit and updated the moment anything they show changes. The read cache (settings, menus, permissions) is always on.</td>
+</tr>
+<tr>
+<td><code>cache.store</code></td>
+<td>the same as <code>session.store</code></td>
+<td>Where both caches are kept: <code>files</code> (on this web server only), <code>database</code> (pages in files on each server, what changed in each website's database, so every server sees a change) or <code>redis</code> (a Redis server, set with <code>CACHE_REDIS_DSN</code> or else <code>SESSION_REDIS_DSN</code>; needs PHP's redis extension).</td>
+</tr>
+<tr>
+<td><code>cache.ttl</code></td>
+<td><code>3600</code></td>
+<td>Seconds a page is kept at most, 60 to 45,000. Pages are also made again at once whenever they change.</td>
+</tr>
+<tr>
+<td><code>cache.shared_max_age</code></td>
+<td><code>0</code></td>
+<td>Seconds a CDN in front of the websites may keep a page, 0 (none) to 3,600.</td>
+</tr>
+</tbody>
+</table>
+<p>See the <a href="../performance/">performance guide</a> and <a href="../../how-to/clear-the-page-cache/">Clear the page cache</a>.</p>
 <h2 id="language-time-and-email">Language, time and email<a class="headerlink" href="#language-time-and-email" title="Link to this section">&para;</a></h2>
 <table>
 <thead>
@@ -3471,6 +3613,10 @@ a value it can't use stops it with a message that names the key and says what it
 <td>The key of <code>sms.provider</code>.</td>
 </tr>
 <tr>
+<td><code>CACHE_REDIS_DSN</code></td>
+<td>The Redis server of <code>cache.store</code> = <code>redis</code>, written like <code>SESSION_REDIS_DSN</code>. Without it the cache uses the sessions' Redis server.</td>
+</tr>
+<tr>
 <td><code>SESSION_REDIS_DSN</code></td>
 <td>The Redis server of <code>session.store</code> = <code>redis</code>: <code>redis://host:6379</code>, <code>rediss://user:password@host:6380/1</code> (with TLS) or <code>unix:///path/to/redis.sock</code>. Needs PHP's redis extension.</td>
 </tr>
@@ -3547,13 +3693,13 @@ a value it can't use stops it with a message that names the key and says what it
         
         
           
-          <a href="../translations/" class="md-footer__link md-footer__link--next" aria-label="Next: Translations">
+          <a href="../performance/" class="md-footer__link md-footer__link--next" aria-label="Next: Performance guide">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Translations
+                Performance guide
               </div>
             </div>
             <div class="md-footer__button md-icon">

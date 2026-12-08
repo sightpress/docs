@@ -55,6 +55,9 @@
         <loc>https://docs.sightpress.org/dev/how-to/choose-your-language-and-region/</loc>
       </url>
       <url>
+        <loc>https://docs.sightpress.org/dev/how-to/clear-the-page-cache/</loc>
+      </url>
+      <url>
         <loc>https://docs.sightpress.org/dev/how-to/codes-we-send-you/</loc>
       </url>
       <url>
@@ -101,6 +104,9 @@
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/how-to/keep-websites-to-your-organisation/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/how-to/keep-your-site-fast/</loc>
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/how-to/let-people-sign-up/</loc>
@@ -209,6 +215,9 @@
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/reference/module-interface/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/reference/performance/</loc>
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/reference/roles-and-permissions/</loc>

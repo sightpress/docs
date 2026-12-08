@@ -444,6 +444,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1322,6 +1326,60 @@
     
   
   See who visits your website
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/keep-your-site-fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keep your website fast
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/clear-the-page-cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Clear the page cache
 
     
   </span>
@@ -2515,6 +2573,8 @@
       
         
       
+        
+      
     
     
     
@@ -2793,6 +2853,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Look after websites
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caches" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Caches
       </span>
     </span>
   </a>
@@ -3139,6 +3210,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Performance guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../translations/" class="md-nav__link">
         
   
@@ -3295,6 +3393,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Look after websites
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caches" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Caches
       </span>
     </span>
   </a>
@@ -3700,6 +3809,25 @@ works whatever two-step confirmation says. See <a href="../../how-to/lost-your-p
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>bin/sightpress<span class="w"> </span>site:db:change<span class="w"> </span>demo<span class="w"> </span>--db<span class="o">=</span>postgresql://user:password@db.internal:5432/demo
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>bin/sightpress<span class="w"> </span>site:enable<span class="w"> </span>demo
 </code></pre></div>
+<h2 id="caches">Caches<a class="headerlink" href="#caches" title="Link to this section">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>site:cache:clear &lt;slug&gt;</code></td>
+<td>Clears a website's page cache and read cache, on every web server that shares them, and records it in the website's audit log. Only needed after a change made outside SightPress: pages update by themselves when they change. Prints <code>Cleared the page cache of &lt;website&gt;. Each page is made again the next time someone visits it.</code> See <a href="../../how-to/clear-the-page-cache/">Clear the page cache</a>.</td>
+</tr>
+<tr>
+<td><code>cache:clear</code></td>
+<td>Empties the installation's own cache folder (<code>cache_dir</code>), for example after installing a theme. See <a href="#cacheclear">cache:clear</a>.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="languages">Languages<a class="headerlink" href="#languages" title="Link to this section">&para;</a></h2>
 <table>
 <thead>

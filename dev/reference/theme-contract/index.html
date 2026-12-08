@@ -444,6 +444,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1322,6 +1326,60 @@
     
   
   See who visits your website
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/keep-your-site-fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keep your website fast
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/clear-the-page-cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Clear the page cache
 
     
   </span>
@@ -2515,6 +2573,8 @@
       
         
       
+        
+      
     
     
     
@@ -2910,6 +2970,33 @@
     
   
   Tenant configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Performance guide
 
     
   </span>
@@ -3621,6 +3708,12 @@ module.</p>
 <td>function</td>
 <td><code>asset(string path): string</code></td>
 <td>URL of a file in the theme's assets/ folder, with its version in the name so it can be cached. The generated design tokens are at asset('tokens.css').</td>
+</tr>
+<tr>
+<td><code>image_attributes</code></td>
+<td>function</td>
+<td><code>image_attributes(array image, array options = {}): string</code></td>
+<td>The attributes of an <img>: src, srcset, sizes, width, height, alt, loading, decoding and fetchpriority. <code>image</code> has url (or src) and optionally width, height, srcset, alt; options: loading (lazy by default, eager near the top, priority for the page's main picture only), sizes, alt. Since 0.7; see the <a href="performance.md#pictures-image_attributes">performance guide</a>.</td>
 </tr>
 <tr>
 <td><code>t</code></td>
