@@ -20,6 +20,17 @@ Keys and passwords never go in this file. They come from environment variables (
 | `session.path` | `var/sessions` | The folder for sign-ins when `session.store` is `files`. |
 | `session.idle_timeout` | `7200` | Seconds without a request after which someone is signed out (at least 60). |
 
+## Page and read caches
+
+| Key | Default | What it is |
+| --- | --- | --- |
+| `cache.enabled` | `true` | The page cache: public pages kept ready after their first visit and updated the moment anything they show changes. The read cache (settings, menus, permissions) is always on. |
+| `cache.store` | the same as `session.store` | Where both caches are kept: `files` (on this web server only), `database` (pages in files on each server, what changed in each website's database, so every server sees a change) or `redis` (a Redis server, set with `CACHE_REDIS_DSN` or else `SESSION_REDIS_DSN`; needs PHP's redis extension). |
+| `cache.ttl` | `3600` | Seconds a page is kept at most, 60 to 45,000. Pages are also made again at once whenever they change. |
+| `cache.shared_max_age` | `0` | Seconds a CDN in front of the websites may keep a page, 0 (none) to 3,600. |
+
+See the [performance guide](performance.md) and [Clear the page cache](../how-to/clear-the-page-cache.md).
+
 ## Language, time and email
 
 | Key | Default | What it is |
@@ -116,6 +127,7 @@ See [Choose how long data is kept](../how-to/choose-how-long-data-is-kept.md) an
 | `MAILER_DSN` | How emails are sent, for example `smtp://mail.example.org:25`. Without it no email is sent. |
 | `ASSISTANT_API_KEY` | The key of `assistant.provider`. |
 | `SMS_API_KEY` | The key of `sms.provider`. |
+| `CACHE_REDIS_DSN` | The Redis server of `cache.store` = `redis`, written like `SESSION_REDIS_DSN`. Without it the cache uses the sessions' Redis server. |
 | `SESSION_REDIS_DSN` | The Redis server of `session.store` = `redis`: `redis://host:6379`, `rediss://user:password@host:6380/1` (with TLS) or `unix:///path/to/redis.sock`. Needs PHP's redis extension. |
 | `PRIVACY_ERASURE_KEY` | The key of the list of deleted accounts: at least 32 random characters, kept with the keys of your backups. Without it, it comes from `APP_SECRET`. |
 

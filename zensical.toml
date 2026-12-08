@@ -52,6 +52,8 @@ nav = [
     { "Add captions and transcripts" = "how-to/add-captions-and-transcripts.md" },
     { "Search your website" = "how-to/search-your-website.md" },
     { "See who visits your website" = "how-to/see-who-visits-your-website.md" },
+    { "Keep your website fast" = "how-to/keep-your-site-fast.md" },
+    { "Clear the page cache" = "how-to/clear-the-page-cache.md" },
     { "Use the AI assistant" = "how-to/use-the-ai-assistant.md" },
     { "Set up text messages" = "how-to/set-up-text-messages.md" },
     { "Add your mobile number" = "how-to/add-your-mobile-number.md" },
@@ -102,6 +104,7 @@ nav = [
     { "Theme contract" = "reference/theme-contract.md" },
     { "Module interface" = "reference/module-interface.md" },
     { "Tenant configuration" = "reference/tenant-config.md" },
+    { "Performance guide" = "reference/performance.md" },
     { "Translations" = "reference/translations.md" },
   ] },
 ]

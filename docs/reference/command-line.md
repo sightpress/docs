@@ -112,6 +112,13 @@ bin/sightpress site:db:change demo --db=postgresql://user:password@db.internal:5
 bin/sightpress site:enable demo
 ```
 
+## Caches
+
+| Command | What it does |
+| --- | --- |
+| `site:cache:clear <slug>` | Clears a website's page cache and read cache, on every web server that shares them, and records it in the website's audit log. Only needed after a change made outside SightPress: pages update by themselves when they change. Prints `Cleared the page cache of <website>. Each page is made again the next time someone visits it.` See [Clear the page cache](../how-to/clear-the-page-cache.md). |
+| `cache:clear` | Empties the installation's own cache folder (`cache_dir`), for example after installing a theme. See [cache:clear](#cacheclear). |
+
 ## Languages
 
 | Command | What it does |

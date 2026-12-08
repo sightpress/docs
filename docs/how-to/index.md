@@ -35,6 +35,8 @@ followed [Getting started](../getting-started.md), so SightPress is downloaded a
 - [Search your website](search-your-website.md) from any page, and leave a page out of the search.
 - [See who visits your website](see-who-visits-your-website.md): the Analytics screen, its charts and tables, and
   what is and isn't counted.
+- [Keep your website fast](keep-your-site-fast.md): pictures, long pages and videos. Changes show at once; to
+  [clear the page cache](clear-the-page-cache.md) is rarely needed.
 - [Use the AI assistant](use-the-ai-assistant.md) for suggestions you check before using, and set it up for a website.
 - [Confirm important changes](confirm-important-changes.md) with a code by text message (two-step confirmation).
 - [Answer a data request](answer-a-data-request.md): give people their data, correct it or delete it.

@@ -142,6 +142,7 @@ A search form in a <search> landmark named by its visible label (aria-labelledby
 | Name | Kind | Use | What it does |
 | --- | --- | --- | --- |
 | `asset` | function | `asset(string path): string` | URL of a file in the theme's assets/ folder, with its version in the name so it can be cached. The generated design tokens are at asset('tokens.css'). |
+| `image_attributes` | function | `image_attributes(array image, array options = {}): string` | The attributes of an <img>: src, srcset, sizes, width, height, alt, loading, decoding and fetchpriority. `image` has url (or src) and optionally width, height, srcset, alt; options: loading (lazy by default, eager near the top, priority for the page's main picture only), sizes, alt. Since 0.7; see the [performance guide](performance.md#pictures-image_attributes). |
 | `t` | function | `t(string message, array parameters = {}, string domain = 'messages'): string` | The message translated to the page's language; write messages in British English. |
 | `can` | function | `can(string permission): bool` | Whether the person viewing the page has the permission on this site. |
 | `csp_nonce` | function | `csp_nonce(): string` | The Content Security Policy nonce for this response, for the rare inline <script> or <style>. |
