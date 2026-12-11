@@ -286,6 +286,13 @@ that lets them do their work: **Editor** to check and publish pages, **Contribut
 or **Member** to read members-only pages. If none fits, make your own under **Roles** in the admin menu: see
 [Create a custom role](how-to/create-a-custom-role.md).
 
+### Keep it secure
+
+Choose a strong password, check who has which role, and keep SightPress up to date: see
+[Keep your website secure](how-to/keep-your-site-secure.md). Before you put a website on the internet, whoever runs it
+should read [What operators must do](security/operators.md). If you find a security problem, please
+[report it privately](how-to/report-a-security-problem.md).
+
 ### Add features
 
 Under **Features**, turn the built-in features on or off for this website. To add a feature that SightPress doesn't

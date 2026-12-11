@@ -38,7 +38,8 @@ A maintainer replies, asks for anything that is missing and labels the issue.
 ## Security problems
 
 Never report a security problem in public. Email <security@sightpress.org>, or use **Report a vulnerability** on the
-*Security* tab of the repository on GitHub. We acknowledge every report within 5 working days.
+*Security* tab of the repository on GitHub. We acknowledge every report within 5 working days. See
+[Report a security problem](report-a-security-problem.md).
 
 ## Problems with people
 

@@ -80,6 +80,13 @@ followed [Getting started](../getting-started.md), so SightPress is downloaded a
 
 - [Codes we send you](codes-we-send-you.md): why SightPress never sends links, and how to type a 6-digit code.
 
+## Security
+
+- [Keep your website secure](keep-your-site-secure.md): strong passwords, two-step confirmation, who has which role,
+  and updates.
+- [Report a security problem](report-a-security-problem.md) privately, by email or on GitHub.
+- [Security](../security/index.md): how SightPress protects websites, and what operators must do.
+
 ## Help improve SightPress
 
 You don't need to be a developer for any of these. Everyone who takes part follows our

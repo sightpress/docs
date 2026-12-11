@@ -27,5 +27,7 @@ for search engines and AI readers.
 - To make a module of your own, follow the tutorial [Create a module](tutorials/create-a-module.md).
 - The [how-to guides](how-to/index.md) show you how to do one task at a time, such as
   [creating a website](how-to/create-a-site.md) or [writing and publishing a page](how-to/write-and-publish-a-page.md).
+- [Security](security/index.md) explains how SightPress protects websites, what operators must do, and how to report
+  a problem.
 - The reference pages explain [roles and permissions](reference/roles-and-permissions.md), [blocks](reference/blocks.md),
   [search and AI visibility](reference/search-and-ai.md) and the [command line tool](reference/command-line.md).

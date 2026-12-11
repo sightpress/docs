@@ -80,10 +80,19 @@ nav = [
     { "Open the file storage console" = "how-to/open-the-file-storage-console.md" },
     { "Try the command line tool" = "how-to/try-the-command-line-tool.md" },
     { "Codes we send you" = "how-to/codes-we-send-you.md" },
+    { "Keep your website secure" = "how-to/keep-your-site-secure.md" },
+    { "Report a security problem" = "how-to/report-a-security-problem.md" },
   ] },
   { "Privacy and GDPR" = [
     { "For website owners" = "privacy/for-site-owners.md" },
     { "For operators" = "privacy/for-operators.md" },
+  ] },
+  { "Security" = [
+    "security/index.md",
+    { "What operators must do" = "security/operators.md" },
+    { "Report a vulnerability" = "security/report-a-vulnerability.md" },
+    { "Supported versions and fixes" = "security/supported-versions.md" },
+    { "Scope for security testing" = "security/scope.md" },
   ] },
   { "Tutorials" = [
     { "Create a theme" = "tutorials/create-a-theme.md" },

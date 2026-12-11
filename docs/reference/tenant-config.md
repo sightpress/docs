@@ -31,6 +31,14 @@ Keys and passwords never go in this file. They come from environment variables (
 
 See the [performance guide](performance.md) and [Clear the page cache](../how-to/clear-the-page-cache.md).
 
+## Proxies
+
+| Key | Default | What it is |
+| --- | --- | --- |
+| `trusted_proxies` | `[]` | From 0.7. The load balancers, reverse proxies and CDNs in front of SightPress, as IP addresses or ranges, for example `['10.0.0.0/8', '2001:db8::/32']`. Only from these does SightPress believe `Forwarded` or `X-Forwarded-For`, `-Proto` and `-Host`, so each visitor's own address counts for rate limits and analytics, and HTTPS ended at the proxy still gives `https://` links. `bin/sightpress system:check` warns when requests came through a proxy on a private or local address that isn't listed. |
+
+See [What operators must do](../security/operators.md#name-your-proxies).
+
 ## Language, time and email
 
 | Key | Default | What it is |

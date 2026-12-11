@@ -252,14 +252,15 @@ For every website, plan to:
 - [ ] `site:seo:check` reports no duplicate titles.
 - [ ] Whoever runs the installation has a copy of the `sites` folder, the databases and `APP_SECRET`.
 - [ ] The Privacy Policy has been read, completed and published, and someone knows how to answer a data request.
-- [ ] Someone is responsible for updates, and has read [Update SightPress](update-sightpress.md).
+- [ ] Someone is responsible for updates, and has read [Update SightPress](update-sightpress.md) and
+  [Keep your website secure](keep-your-site-secure.md).
 
 ## What to plan around today
 
 SightPress doesn't do the following yet. If your website depends on one of them, plan another way or wait.
 
 - **A guide for a public server.** Getting started covers your own computer. Have someone experienced set up HTTPS,
-  backups and updates.
+  backups and updates; [What operators must do](../security/operators.md) lists what that involves.
 - **Uploads on several web servers.** Sign-ins are shared, but files kept on a server's disk aren't: the servers must
   share the upload folder, or use cloud storage.
 - **Shops and payments, event booking, or a blog with an RSS feed.** Podcasts can publish episodes as pages, but
