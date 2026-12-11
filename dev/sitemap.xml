@@ -109,6 +109,9 @@
         <loc>https://docs.sightpress.org/dev/how-to/keep-your-site-fast/</loc>
       </url>
       <url>
+        <loc>https://docs.sightpress.org/dev/how-to/keep-your-site-secure/</loc>
+      </url>
+      <url>
         <loc>https://docs.sightpress.org/dev/how-to/let-people-sign-up/</loc>
       </url>
       <url>
@@ -134,6 +137,9 @@
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/how-to/report-a-problem/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/how-to/report-a-security-problem/</loc>
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/how-to/restore-an-older-version/</loc>
@@ -233,6 +239,21 @@
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/reference/translations/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/security/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/security/operators/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/security/report-a-vulnerability/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/security/scope/</loc>
+      </url>
+      <url>
+        <loc>https://docs.sightpress.org/dev/security/supported-versions/</loc>
       </url>
       <url>
         <loc>https://docs.sightpress.org/dev/tutorials/create-a-module/</loc>
