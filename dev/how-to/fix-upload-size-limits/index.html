@@ -2925,6 +2925,8 @@
       
         
       
+        
+      
     
     
     
@@ -3011,6 +3013,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3359,7 +3388,7 @@ PHP and the web server both read them, so they always match.</p>
 <ol>
 <li>
 <p>If there is no <code>.env</code> file in the <code>skeleton</code> folder yet, create it by copying the example:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cp<span class="w"> </span>.env.example<span class="w"> </span>.env
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>.env.example<span class="w"> </span>.env
 </code></pre></div>
 </li>
 <li>
@@ -3413,12 +3442,12 @@ enough for <code>UPLOAD_MAX_SIZE</code>.</p>
 </li>
 <li>
 <p>Save the file and restart SightPress:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
 </code></pre></div>
 </li>
 <li>
 <p>Check the result:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>system:check
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>system:check
 </code></pre></div>
 <p>You should see the limits, the largest file of each kind, and <strong>No problems found.</strong> If something is still
 wrong, it is listed with the setting to change.</p>

@@ -2958,6 +2958,8 @@
       
         
       
+        
+      
     
     
     
@@ -3044,6 +3046,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3428,12 +3457,12 @@ put <code>docker compose run --rm --no-deps php</code> in front of each one, as 
 <h2 id="choose-which-themes-websites-may-use">Choose which themes websites may use<a class="headerlink" href="#choose-which-themes-websites-may-use" title="Link to this section">&para;</a></h2>
 <p>By default, every installed theme can be used by every website, and new websites start with the default theme. To
 change that, edit <code>config/tenant.php</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="x">'themes' =&gt; [</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="x">    // Only these themes can be chosen; null means every installed theme.</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="x">    'allowed' =&gt; ['default', 'acme-harbour'],</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="x">    // The theme of new websites. It must be one of the allowed themes.</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="x">    'default' =&gt; 'acme-harbour',</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="x">],</span>
+<div class="highlight"><pre><span></span><code><span class="x">'themes' =&gt; [</span>
+<span class="x">    // Only these themes can be chosen; null means every installed theme.</span>
+<span class="x">    'allowed' =&gt; ['default', 'acme-harbour'],</span>
+<span class="x">    // The theme of new websites. It must be one of the allowed themes.</span>
+<span class="x">    'default' =&gt; 'acme-harbour',</span>
+<span class="x">],</span>
 </code></pre></div>
 <p>If the default theme isn't one of the allowed themes, SightPress won't start and says why.</p>
 <h2 id="change-the-theme-of-a-website">Change the theme of a website<a class="headerlink" href="#change-the-theme-of-a-website" title="Link to this section">&para;</a></h2>

@@ -2931,6 +2931,8 @@
       
         
       
+        
+      
     
     
     
@@ -3017,6 +3019,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3356,21 +3385,21 @@ an invitation.</p>
 organisation email address <strong>off</strong> for their own website.</p>
 <h2 id="websites-only-on-your-domain">Websites only on your domain<a class="headerlink" href="#websites-only-on-your-domain" title="Link to this section">&para;</a></h2>
 <p>Add to <code>config/tenant.php</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="x">'domain_policy' =&gt; ['subdomain_of' =&gt; 'example.org'],</span>
+<div class="highlight"><pre><span></span><code><span class="x">'domain_policy' =&gt; ['subdomain_of' =&gt; 'example.org'],</span>
 </code></pre></div>
 <p>From then on, <a href="../create-a-site/">Create a website</a> only accepts <code>example.org</code> or a name under it, such as
 <code>news.example.org</code>. A name like <code>evil-example.org</code> or <code>example.org.other.test</code> is refused, with a message saying
 which names are allowed.</p>
 <h2 id="only-your-email-addresses-join">Only your email addresses join<a class="headerlink" href="#only-your-email-addresses-join" title="Link to this section">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="x">'email_policy' =&gt; ['domains' =&gt; ['example.org', 'example.com']],</span>
+<div class="highlight"><pre><span></span><code><span class="x">'email_policy' =&gt; ['domains' =&gt; ['example.org', 'example.com']],</span>
 </code></pre></div>
 <p>Only addresses at exactly these domains can be invited, accept an invitation, <a href="../let-people-sign-up/">sign up</a>,
 change to a new address in <strong>My account</strong>, or be the first admin of a new website. <code>ada@mail.example.org</code> only
 counts if you list <code>mail.example.org</code> too. Capital letters don't matter, and international names such as
 <code>bücher.example</code> work.</p>
 <h2 id="let-colleagues-register-on-members-only-websites">Let colleagues register on members-only websites<a class="headerlink" href="#let-colleagues-register-on-members-only-websites" title="Link to this section">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="x">'email_policy' =&gt; ['domains' =&gt; ['example.org', 'example.com']],</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="x">'domain_registration' =&gt; 'on',</span>
+<div class="highlight"><pre><span></span><code><span class="x">'email_policy' =&gt; ['domains' =&gt; ['example.org', 'example.com']],</span>
+<span class="x">'domain_registration' =&gt; 'on',</span>
 </code></pre></div>
 <p><code>'on'</code> uses every domain of <code>email_policy</code>. To use only some, write <code>['domains' =&gt; ['example.org']]</code> instead.</p>
 <p>On every <a href="../make-a-site-members-only/">members-only website</a>, the sign-in page now shows <strong>Register with your
@@ -3390,12 +3419,12 @@ accounts registered with an organisation email address.</p>
 <p>Admins of a members-only website choose <strong>Site settings</strong>, then <strong>Change who can sign up</strong>. Under <strong>Registration with
 an organisation email address</strong>, choose <strong>Off for this site</strong>, then <strong>Save sign-up settings</strong>. The link disappears
 from the sign-in page. You can also create a website with it off:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:create<span class="w"> </span>…<span class="w"> </span>--domain-registration<span class="o">=</span>off
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:create<span class="w"> </span>…<span class="w"> </span>--domain-registration<span class="o">=</span>off
 </code></pre></div>
 <h2 id="after-you-make-a-policy-stricter">After you make a policy stricter<a class="headerlink" href="#after-you-make-a-policy-stricter" title="Link to this section">&para;</a></h2>
 <p>Nothing is removed: websites keep answering on their domains, and people keep signing in with the addresses they
 have. The policy applies to new websites, new people and changed addresses. To see what is outside it, run:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>system:check
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>system:check
 </code></pre></div>
 <p>It prints a note for each website with a domain outside <code>domain_policy</code>, and how many accounts of each website have
 an address outside <code>email_policy</code>.</p>

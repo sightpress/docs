@@ -2925,6 +2925,8 @@
       
         
       
+        
+      
     
     
     
@@ -3011,6 +3013,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3379,11 +3408,11 @@ what you ticked:</p>
 <p>Every change to a role is written to the <strong>Audit log</strong>, under <strong>Roles</strong>.</p>
 <h2 id="on-the-command-line">On the command line<a class="headerlink" href="#on-the-command-line" title="Link to this section">&para;</a></h2>
 <p>The same rules apply on the <a href="../try-the-command-line-tool/">command line</a>, where a website is named by its slug:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:role:list<span class="w"> </span>demo
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:role:create<span class="w"> </span>demo<span class="w"> </span>shop_staff<span class="w"> </span>--label<span class="o">=</span><span class="s2">"Shop staff"</span><span class="w"> </span>--permissions<span class="o">=</span>media.upload,menu.manage
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:role:grant<span class="w"> </span>demo<span class="w"> </span>shop_staff<span class="w"> </span>page.create
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:role:revoke<span class="w"> </span>demo<span class="w"> </span>shop_staff<span class="w"> </span>page.create
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:role:delete<span class="w"> </span>demo<span class="w"> </span>shop_staff
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:role:list<span class="w"> </span>demo
+docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:role:create<span class="w"> </span>demo<span class="w"> </span>shop_staff<span class="w"> </span>--label<span class="o">=</span><span class="s2">"Shop staff"</span><span class="w"> </span>--permissions<span class="o">=</span>media.upload,menu.manage
+docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:role:grant<span class="w"> </span>demo<span class="w"> </span>shop_staff<span class="w"> </span>page.create
+docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:role:revoke<span class="w"> </span>demo<span class="w"> </span>shop_staff<span class="w"> </span>page.create
+docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:role:delete<span class="w"> </span>demo<span class="w"> </span>shop_staff
 </code></pre></div>
 
 

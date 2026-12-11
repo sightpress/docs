@@ -2925,6 +2925,8 @@
       
         
       
+        
+      
     
     
     
@@ -3011,6 +3013,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3380,8 +3409,8 @@ accept is deleted, and <strong>Media</strong> explains why.</p>
 <li>
 <p>Abandoned uploads are removed after 24 hours by the <a href="../run-in-the-background/">scheduler</a>. To see the uploads in
   progress, or remove abandoned ones now:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:media:uploads<span class="w"> </span>demo
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:media:uploads<span class="w"> </span>demo<span class="w"> </span>--purge-expired
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:media:uploads<span class="w"> </span>demo
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:media:uploads<span class="w"> </span>demo<span class="w"> </span>--purge-expired
 </code></pre></div>
 </li>
 </ul>

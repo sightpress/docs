@@ -2914,6 +2914,8 @@
       
         
       
+        
+      
     
     
     
@@ -3000,6 +3002,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3320,12 +3349,12 @@ This guide shows you how to run it in the background instead.</p>
 <ol>
 <li>
 <p>Open a terminal and go to the <code>skeleton</code> folder, for example:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>sightpress/skeleton
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>sightpress/skeleton
 </code></pre></div>
 </li>
 <li>
 <p>Type:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--detach<span class="w"> </span>--wait
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--detach<span class="w"> </span>--wait
 </code></pre></div>
 </li>
 <li>
@@ -3341,19 +3370,19 @@ browser shows <strong>502 Bad Gateway</strong>. Wait a minute, then reload the p
 <p>You can now close the terminal. SightPress keeps running until you stop it or restart your computer.</p>
 <h2 id="see-what-is-running">See what is running<a class="headerlink" href="#see-what-is-running" title="Link to this section">&para;</a></h2>
 <p>Type:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>ps
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>ps
 </code></pre></div>
 <p>You should see a table with one row for each container. The <strong>STATUS</strong> column says <code>Up</code> and how long the
 container has been running.</p>
 <h2 id="read-the-messages-sightpress-writes">Read the messages SightPress writes<a class="headerlink" href="#read-the-messages-sightpress-writes" title="Link to this section">&para;</a></h2>
 <p>Type:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>--follow
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>--follow
 </code></pre></div>
 <p>You see the messages from every container, and new ones as they arrive. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to
 stop reading. SightPress keeps running.</p>
 <h2 id="stop-sightpress">Stop SightPress<a class="headerlink" href="#stop-sightpress" title="Link to this section">&para;</a></h2>
 <p>Type:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span><span class="s2">"*"</span><span class="w"> </span>down
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span><span class="s2">"*"</span><span class="w"> </span>down
 </code></pre></div>
 <p>You should see lines ending with <code>Removed</code>. The <code>--profile "*"</code> part also stops a database server if you started
 one. Your settings and stored files are kept for next time.</p>

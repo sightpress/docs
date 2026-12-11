@@ -2925,6 +2925,8 @@
       
         
       
+        
+      
     
     
     
@@ -3011,6 +3013,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3380,7 +3409,7 @@ form of them (a hash), so someone who reads the database or Redis can't use them
 <ol>
 <li>
 <p>In the <code>skeleton</code> folder, type:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>system:check
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>system:check
 </code></pre></div>
 </li>
 <li>
@@ -3395,7 +3424,7 @@ Choose a quiet moment, and tell your website's admins first.</p>
 <li>
 <p>In the <code>skeleton</code> folder, check whether a file called <code>.env</code> exists. If it doesn't, create it by copying the
    example file:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cp<span class="w"> </span>.env.example<span class="w"> </span>.env
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>.env.example<span class="w"> </span>.env
 </code></pre></div>
 </li>
 <li>
@@ -3404,7 +3433,7 @@ Choose a quiet moment, and tell your website's admins first.</p>
 <li>Change <code>database</code> to <code>files</code> or <code>redis</code>. For Redis, also follow the steps in the next section.</li>
 <li>
 <p>Save the file, then restart SightPress:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--detach<span class="w"> </span>--wait
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--detach<span class="w"> </span>--wait
 </code></pre></div>
 </li>
 <li>
@@ -3418,13 +3447,13 @@ session setting.</p>
 <ol>
 <li>
 <p>Start Redis with SightPress. In the <code>skeleton</code> folder, type:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span>redis<span class="w"> </span>up<span class="w"> </span>--detach<span class="w"> </span>--wait
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span>redis<span class="w"> </span>up<span class="w"> </span>--detach<span class="w"> </span>--wait
 </code></pre></div>
 <p>The first time, Docker downloads Redis, which can take a minute.</p>
 </li>
 <li>
 <p>In <code>.env</code>, set <code>SESSION_STORE=redis</code> and remove the <code>#</code> at the start of this line:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nv">SESSION_REDIS_DSN</span><span class="o">=</span>redis://redis:6379
+<div class="highlight"><pre><span></span><code><span class="nv">SESSION_REDIS_DSN</span><span class="o">=</span>redis://redis:6379
 </code></pre></div>
 </li>
 <li>
@@ -3443,7 +3472,7 @@ server needs its redis extension: the skeleton's Docker image already has it.</p
 <p>People are signed out after <strong>2 hours</strong> without using the website. To change this, open <code>config/tenant.php</code>, find
 the <code>'session'</code> block and change the number after <code>'idle_timeout' =&gt;</code>. It is in seconds, at least 60. For example,
 for 30 minutes:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="x">'idle_timeout' =&gt; 1800,</span>
+<div class="highlight"><pre><span></span><code><span class="x">'idle_timeout' =&gt; 1800,</span>
 </code></pre></div>
 <p>People who ticked <em>Keep me signed in</em> stay signed in for longer on that device, whichever place you chose.</p>
 <p>Ended sessions are removed once a minute by the skeleton's <code>scheduler</code> service (<code>bin/sightpress schedule:run</code>).

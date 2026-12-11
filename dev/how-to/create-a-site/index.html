@@ -2947,6 +2947,8 @@
       
         
       
+        
+      
     
     
     
@@ -3033,6 +3035,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3391,7 +3420,7 @@ secret key.</p>
 <li>Open a terminal and go to the <code>skeleton</code> folder.</li>
 <li>
 <p>Type:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:create
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:create
 </code></pre></div>
 </li>
 <li>
@@ -3425,7 +3454,7 @@ secret key.</p>
 <h2 id="create-the-website-with-one-command">Create the website with one command<a class="headerlink" href="#create-the-website-with-one-command" title="Link to this section">&para;</a></h2>
 <p>If you already know every answer, for example in a script, give them all on one line. The command then asks
 nothing. This example creates a website called "Riverside Library" for an organisation:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:create<span class="w"> </span>demo<span class="w"> </span>--domain<span class="o">=</span>localhost<span class="w"> </span>--db-engine<span class="o">=</span>sqlite<span class="w"> </span>--url<span class="o">=</span>http://localhost:8080<span class="w"> </span>--owner-type<span class="o">=</span>organization<span class="w"> </span>--locale<span class="o">=</span>en-GB<span class="w"> </span>--name<span class="o">=</span><span class="s2">"Riverside Library"</span><span class="w"> </span>--admin-email<span class="o">=</span>ada@example.org<span class="w"> </span>--admin-first-name<span class="o">=</span>Ada<span class="w"> </span>--admin-last-name<span class="o">=</span>Lovelace
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:create<span class="w"> </span>demo<span class="w"> </span>--domain<span class="o">=</span>localhost<span class="w"> </span>--db-engine<span class="o">=</span>sqlite<span class="w"> </span>--url<span class="o">=</span>http://localhost:8080<span class="w"> </span>--owner-type<span class="o">=</span>organization<span class="w"> </span>--locale<span class="o">=</span>en-GB<span class="w"> </span>--name<span class="o">=</span><span class="s2">"Riverside Library"</span><span class="w"> </span>--admin-email<span class="o">=</span>ada@example.org<span class="w"> </span>--admin-first-name<span class="o">=</span>Ada<span class="w"> </span>--admin-last-name<span class="o">=</span>Lovelace
 </code></pre></div>
 <p>If something is wrong, the command says what, and creates nothing.</p>
 <h2 id="what-each-part-means">What each part means<a class="headerlink" href="#what-each-part-means" title="Link to this section">&para;</a></h2>
@@ -3533,7 +3562,7 @@ nothing. This example creates a website called "Riverside Library" for an organi
 to whoever tries the website out.</p>
 <h2 id="give-someone-a-new-setup-code">Give someone a new setup code<a class="headerlink" href="#give-someone-a-new-setup-code" title="Link to this section">&para;</a></h2>
 <p>A setup code works once, for 7 days. To make a new one for an admin who hasn't chosen a password yet, type:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:user:create-admin<span class="w"> </span>demo<span class="w"> </span>--email<span class="o">=</span>ada@example.org<span class="w"> </span>--first-name<span class="o">=</span>Ada<span class="w"> </span>--last-name<span class="o">=</span>Lovelace<span class="w"> </span>--url<span class="o">=</span>http://localhost:8080
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:user:create-admin<span class="w"> </span>demo<span class="w"> </span>--email<span class="o">=</span>ada@example.org<span class="w"> </span>--first-name<span class="o">=</span>Ada<span class="w"> </span>--last-name<span class="o">=</span>Lovelace<span class="w"> </span>--url<span class="o">=</span>http://localhost:8080
 </code></pre></div>
 <p>You should see a new setup code. The old one stops working. The same command adds another admin when you give a new
 e-mail address. Someone who already has a password uses <strong>Forgot your password?</strong> on the sign-in page instead.</p>

@@ -2823,6 +2823,8 @@
       
         
       
+        
+      
     
     
     
@@ -2909,6 +2911,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3564,8 +3593,8 @@ a value it can't use stops it with a message that names the key and says what it
 </tr>
 <tr>
 <td><code>cache.store</code></td>
-<td>the same as <code>session.store</code></td>
-<td>Where both caches are kept: <code>files</code> (on this web server only), <code>database</code> (pages in files on each server, what changed in each website's database, so every server sees a change) or <code>redis</code> (a Redis server, set with <code>CACHE_REDIS_DSN</code> or else <code>SESSION_REDIS_DSN</code>; needs PHP's redis extension).</td>
+<td>the same as <code>session.store</code> (<code>database</code> when that is a class of your own)</td>
+<td>Where both caches, and from 0.7 the rate limits (how many sign-in tries, codes and forms each visitor has left), are kept: <code>files</code> (on this web server only), <code>database</code> (pages in files on each server, what changed in each website's database, so every server sees a change) or <code>redis</code> (a Redis server, set with <code>CACHE_REDIS_DSN</code> or else <code>SESSION_REDIS_DSN</code>; needs PHP's redis extension). With more than one web server, choose <code>database</code> or <code>redis</code>, and give every server the same <code>APP_SECRET</code>, so the rate limits are shared.</td>
 </tr>
 <tr>
 <td><code>cache.ttl</code></td>
@@ -3820,6 +3849,11 @@ a value it can't use stops it with a message that names the key and says what it
 <td>Message parts a website may send each month; <code>0</code> means no limit.</td>
 </tr>
 <tr>
+<td><code>sms.daily_cap</code></td>
+<td><code>200</code></td>
+<td>From 0.7. Message parts a website may send each day (UTC); <code>0</code> means no daily cap. Once a website reaches it, nothing more is sent until midnight UTC and the admins who may manage text messages get an email. A website with its own provider can have its own, with <code>site:sms:set … --daily-cap=</code>.</td>
+</tr>
+<tr>
 <td><code>sms.reserved_for_codes</code></td>
 <td><code>50</code></td>
 <td>The part of the budget only security codes may use, so a used-up budget never locks people out. Must be smaller than the budget.</td>
@@ -3915,17 +3949,17 @@ a value it can't use stops it with a message that names the key and says what it
 </tbody>
 </table>
 <h2 id="an-example">An example<a class="headerlink" href="#an-example" title="Link to this section">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">&lt;?php</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">return</span> <span class="p">[</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s1">'timezone'</span> <span class="o">=&gt;</span> <span class="s1">'Europe/London'</span><span class="p">,</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="s1">'mail'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'from'</span> <span class="o">=&gt;</span> <span class="s1">'web@example.org'</span><span class="p">,</span> <span class="s1">'from_name'</span> <span class="o">=&gt;</span> <span class="s1">'Riverside Library'</span><span class="p">],</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="s1">'modules'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'defaults'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'analytics'</span> <span class="o">=&gt;</span> <span class="k">false</span><span class="p">],</span> <span class="s1">'locked'</span> <span class="o">=&gt;</span> <span class="p">[]],</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="s1">'email_policy'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'domains'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'example.org'</span><span class="p">]],</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="s1">'domain_registration'</span> <span class="o">=&gt;</span> <span class="s1">'on'</span><span class="p">,</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="s1">'sms'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'provider'</span> <span class="o">=&gt;</span> <span class="s1">'twilio'</span><span class="p">,</span> <span class="s1">'account'</span> <span class="o">=&gt;</span> <span class="s1">'AC0123…'</span><span class="p">,</span> <span class="s1">'sender'</span> <span class="o">=&gt;</span> <span class="s1">'Riverside'</span><span class="p">,</span> <span class="s1">'countries'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'GB'</span><span class="p">]],</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="s1">'two_step'</span> <span class="o">=&gt;</span> <span class="s1">'optional'</span><span class="p">,</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">];</span>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">return</span> <span class="p">[</span>
+    <span class="s1">'timezone'</span> <span class="o">=&gt;</span> <span class="s1">'Europe/London'</span><span class="p">,</span>
+    <span class="s1">'mail'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'from'</span> <span class="o">=&gt;</span> <span class="s1">'web@example.org'</span><span class="p">,</span> <span class="s1">'from_name'</span> <span class="o">=&gt;</span> <span class="s1">'Riverside Library'</span><span class="p">],</span>
+    <span class="s1">'modules'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'defaults'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'analytics'</span> <span class="o">=&gt;</span> <span class="k">false</span><span class="p">],</span> <span class="s1">'locked'</span> <span class="o">=&gt;</span> <span class="p">[]],</span>
+    <span class="s1">'email_policy'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'domains'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'example.org'</span><span class="p">]],</span>
+    <span class="s1">'domain_registration'</span> <span class="o">=&gt;</span> <span class="s1">'on'</span><span class="p">,</span>
+    <span class="s1">'sms'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'provider'</span> <span class="o">=&gt;</span> <span class="s1">'twilio'</span><span class="p">,</span> <span class="s1">'account'</span> <span class="o">=&gt;</span> <span class="s1">'AC0123…'</span><span class="p">,</span> <span class="s1">'sender'</span> <span class="o">=&gt;</span> <span class="s1">'Riverside'</span><span class="p">,</span> <span class="s1">'countries'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'GB'</span><span class="p">]],</span>
+    <span class="s1">'two_step'</span> <span class="o">=&gt;</span> <span class="s1">'optional'</span><span class="p">,</span>
+<span class="p">];</span>
 </code></pre></div>
 
 

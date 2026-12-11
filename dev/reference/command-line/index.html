@@ -2823,6 +2823,8 @@
       
         
       
+        
+      
     
     
     
@@ -2909,6 +2911,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3930,7 +3959,7 @@ never shows a database password.</p>
 <h2 id="how-to-run-it">How to run it<a class="headerlink" href="#how-to-run-it" title="Link to this section">&para;</a></h2>
 <p>With the <code>skeleton</code> running in Docker, start every command from the <code>skeleton</code> folder with
 <code>docker compose run --rm --no-deps php</code>, for example:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>list
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>list
 </code></pre></div>
 <p>You should see every command with one line about what it does. For the details of one command, type
 <code>bin/sightpress help</code> and its name, for example <code>bin/sightpress help site:create</code>.</p>
@@ -3954,10 +3983,10 @@ then a missing or wrong value stops the command with a sentence that says what i
 <p><code>&lt;slug&gt;</code> below is the short name of a website, the one you gave <code>site:create</code>, such as <code>demo</code>.</p>
 <h2 id="create-websites-and-admins">Create websites and admins<a class="headerlink" href="#create-websites-and-admins" title="Link to this section">&para;</a></h2>
 <h3 id="sitecreate">site:create<a class="headerlink" href="#sitecreate" title="Link to this section">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>site:create [&lt;slug&gt;] [--domain=] [--db= | --db-engine= --db-path= | --db-host= --db-port= --db-name= --db-user= --db-password=]
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>            [--owner-type=] [--locale=] [--admin-email=] [--admin-first-name=] [--admin-last-name=]
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>            [--name=] [--timezone=] [--url=] [--create-db] [--with-demo-content] [--without=]
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>            [--domain-registration=tenant|off]
+<div class="highlight"><pre><span></span><code>site:create [&lt;slug&gt;] [--domain=] [--db= | --db-engine= --db-path= | --db-host= --db-port= --db-name= --db-user= --db-password=]
+            [--owner-type=] [--locale=] [--admin-email=] [--admin-first-name=] [--admin-last-name=]
+            [--name=] [--timezone=] [--url=] [--create-db] [--with-demo-content] [--without=]
+            [--domain-registration=tenant|off]
 </code></pre></div>
 <p>Creates a website: its database tables, its roles, its first admin, six starter pages, its menus and its logo, icon
 and share image. It prints the first admin's setup code. Nothing is created if something is wrong.
@@ -3967,14 +3996,14 @@ registration with an organisation email address off for this website. When your 
 or an <code>email_policy</code>, the domains and the first admin's address must follow it (see
 <a href="../../how-to/keep-websites-to-your-organisation/">Keep websites to your organisation</a>).</p>
 <h3 id="siteusercreate-admin">site:user:create-admin<a class="headerlink" href="#siteusercreate-admin" title="Link to this section">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>site:user:create-admin &lt;slug&gt; --email= --first-name= --last-name= [--url=] [--phone=]
+<div class="highlight"><pre><span></span><code>site:user:create-admin &lt;slug&gt; --email= --first-name= --last-name= [--url=] [--phone=]
 </code></pre></div>
 <p>Creates an admin on a website and prints the setup code they choose their password with. For an admin who hasn't
 chosen a password yet, it prints a new code, and the old one stops working. Someone who can already sign in is
 refused: they use "Forgot your password?" instead. <code>--phone=</code> gives them a confirmed mobile number (for text
 messages and two-step confirmation): you vouch that it is theirs, so no code is sent.</p>
 <h3 id="siteuserphonereset">site:user:phone:reset<a class="headerlink" href="#siteuserphonereset" title="Link to this section">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>site:user:phone:reset &lt;slug&gt; &lt;email&gt;
+<div class="highlight"><pre><span></span><code>site:user:phone:reset &lt;slug&gt; &lt;email&gt;
 </code></pre></div>
 <p>Removes the mobile number of an account, for example after its owner lost their phone, so they can add a new one. It
 works whatever two-step confirmation says. See <a href="../../how-to/lost-your-phone/">Lost your phone</a>.</p>
@@ -4043,7 +4072,7 @@ works whatever two-step confirmation says. See <a href="../../how-to/lost-your-p
 </tr>
 <tr>
 <td><code>system:check [--site=&lt;slug&gt;] [--probe-url=&lt;address&gt;] [--recommend]</code></td>
-<td>Lists the server's upload and input limits, the largest file of each kind that can be uploaded, and the settings to change. Ends with an error when something must be fixed. <code>--site</code> checks one website's limits and counts the uploads refused for it. <code>--probe-url</code> sends test requests to find the web server's real limit. <code>--recommend</code> prints the server values the limits need. It also notes websites and accounts outside a <code>domain_policy</code> or <code>email_policy</code> that was made stricter, says where sign-ins are kept (<code>session.store</code>) and fails when the Redis server for them doesn't answer. Run it with <code>docker compose exec php</code> so it reads the same settings as the website. See <a href="../../how-to/choose-upload-limits/">Choose upload limits</a>.</td>
+<td>Lists the server's upload and input limits, the largest file of each kind that can be uploaded, and the settings to change. Ends with an error when something must be fixed. <code>--site</code> checks one website's limits and counts the uploads refused for it. <code>--probe-url</code> sends test requests to find the web server's real limit. <code>--recommend</code> prints the server values the limits need. It also notes websites and accounts outside a <code>domain_policy</code> or <code>email_policy</code> that was made stricter, says where sign-ins are kept (<code>session.store</code>) and fails when the Redis server for them doesn't answer. From 0.7 it also prints <code>Rate limits:</code> (where sign-in tries and codes are counted, and whether every server shares them) and <code>Proxies:</code> (which addresses' forwarding headers are believed, from <code>trusted_proxies</code>), and a warning when requests came through a proxy that isn't listed. See <a href="../../security/operators/#name-your-proxies">What operators must do</a>. Run it with <code>docker compose exec php</code> so it reads the same settings as the website. See <a href="../../how-to/choose-upload-limits/">Choose upload limits</a>.</td>
 </tr>
 <tr>
 <td><code>site:media:limits &lt;slug&gt; [--image=] [--video=] [--audio=] [--document=] [--pixels=] [--reset]</code></td>
@@ -4052,10 +4081,10 @@ works whatever two-step confirmation says. See <a href="../../how-to/lost-your-p
 </tbody>
 </table>
 <p>To move a website to another database:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>bin/sightpress<span class="w"> </span>site:disable<span class="w"> </span>demo
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1"># copy the data to the new database with your database's own tools</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>bin/sightpress<span class="w"> </span>site:db:change<span class="w"> </span>demo<span class="w"> </span>--db<span class="o">=</span>postgresql://user:password@db.internal:5432/demo
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>bin/sightpress<span class="w"> </span>site:enable<span class="w"> </span>demo
+<div class="highlight"><pre><span></span><code>bin/sightpress<span class="w"> </span>site:disable<span class="w"> </span>demo
+<span class="c1"># copy the data to the new database with your database's own tools</span>
+bin/sightpress<span class="w"> </span>site:db:change<span class="w"> </span>demo<span class="w"> </span>--db<span class="o">=</span>postgresql://user:password@db.internal:5432/demo
+bin/sightpress<span class="w"> </span>site:enable<span class="w"> </span>demo
 </code></pre></div>
 <h2 id="caches">Caches<a class="headerlink" href="#caches" title="Link to this section">&para;</a></h2>
 <table>
@@ -4106,7 +4135,7 @@ works whatever two-step confirmation says. See <a href="../../how-to/lost-your-p
 <p>See <a href="../../how-to/add-a-language/">Add a language and translate a page</a>.</p>
 <h2 id="things-that-happen-at-a-set-time">Things that happen at a set time<a class="headerlink" href="#things-that-happen-at-a-set-time" title="Link to this section">&para;</a></h2>
 <h3 id="schedulerun">schedule:run<a class="headerlink" href="#schedulerun" title="Link to this section">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>schedule:run
+<div class="highlight"><pre><span></span><code>schedule:run
 </code></pre></div>
 <p>Does everything that is due on every website that is on: publishes and unpublishes scheduled pages, rolls up and
 deletes old analytics, rebuilds search indexes that are out of date, removes sign-ups that were never confirmed and removes sign-ins (sessions) that ended.
@@ -4260,8 +4289,8 @@ audit log. See <a href="../../how-to/create-a-custom-role/">Create a custom role
 </thead>
 <tbody>
 <tr>
-<td><code>site:sms:set &lt;slug&gt; --provider=&lt;id&gt; [--account=] [--sender=] [--region=] [--budget=] [--key-stdin]</code></td>
-<td>Sets up the website's text message provider (<code>twilio</code>, or a module's). With <code>--key-stdin</code> it reads the key from standard input: <code>printf %s "$KEY" \| bin/sightpress site:sms:set …</code>. <code>--budget</code> is message parts a month (0 = no limit).</td>
+<td><code>site:sms:set &lt;slug&gt; --provider=&lt;id&gt; [--account=] [--sender=] [--region=] [--budget=] [--daily-cap=] [--key-stdin]</code></td>
+<td>Sets up the website's text message provider (<code>twilio</code>, or a module's). With <code>--key-stdin</code> it reads the key from standard input: <code>printf %s "$KEY" \| bin/sightpress site:sms:set …</code>. <code>--budget</code> is message parts a month (0 = no limit). <code>--daily-cap</code> (from 0.7) is message parts a day, after which nothing more is sent until midnight UTC and the website's admins are told (0 = no cap); without it, the website follows <code>sms.daily_cap</code> in <code>config/tenant.php</code>. Each run sets the provider again: give every option you want to keep, as options left out are cleared (the key is kept).</td>
 </tr>
 <tr>
 <td><code>site:sms:remove &lt;slug&gt;</code></td>
@@ -4400,13 +4429,13 @@ audit log. See <a href="../../how-to/create-a-custom-role/">Create a custom role
 <h2 id="themes">Themes<a class="headerlink" href="#themes" title="Link to this section">&para;</a></h2>
 <p>See <a href="../../how-to/install-and-change-a-theme/">Install and change a theme</a>.</p>
 <h3 id="themelist">theme:list<a class="headerlink" href="#themelist" title="Link to this section">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>theme:list
+<div class="highlight"><pre><span></span><code>theme:list
 </code></pre></div>
 <p>Lists the installed themes: id, name, version, whether websites may use it (or why it can't be used), whether new
 websites start with it, and the websites that use it. Websites whose theme isn't installed any more are listed as
 errors; they are shown in the default theme.</p>
 <h3 id="themevalidate">theme:validate<a class="headerlink" href="#themevalidate" title="Link to this section">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>theme:validate [&lt;theme&gt;|&lt;path&gt;] [--axe]
+<div class="highlight"><pre><span></span><code>theme:validate [&lt;theme&gt;|&lt;path&gt;] [--axe]
 </code></pre></div>
 <p>Checks a theme the way it is checked before it is applied, and says what to fix:</p>
 <ul>
@@ -4420,25 +4449,25 @@ errors; they are shown in the default theme.</p>
 scans the theme's preview page with axe in light, dark and forced-colours mode; this needs Node.js and Playwright's
 Chromium. It ends with an error when a check fails.</p>
 <h3 id="themepreview">theme:preview<a class="headerlink" href="#themepreview" title="Link to this section">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>theme:preview &lt;theme|path&gt; [--out=build/theme-preview/&lt;id&gt;] [--locale=en-GB] [--screenshot]
+<div class="highlight"><pre><span></span><code>theme:preview &lt;theme|path&gt; [--out=build/theme-preview/&lt;id&gt;] [--locale=en-GB] [--screenshot]
 </code></pre></div>
 <p>Writes the theme's preview page to a folder that opens in any browser without a server or an internet connection: a
 top bar, a band with the theme's name and a Download button, one block of every kind, and the footer. <code>--screenshot</code>
 also writes <code>screenshot.png</code>, <code>screenshot-dark.png</code> and <code>page.png</code> (needs Node.js and Playwright's Chromium). Theme
 authors can run the same commands without a project with <code>vendor/bin/sightpress-theme</code>.</p>
 <h3 id="sitethemeapply">site:theme:apply<a class="headerlink" href="#sitethemeapply" title="Link to this section">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>site:theme:apply &lt;site&gt; &lt;theme&gt;
+<div class="highlight"><pre><span></span><code>site:theme:apply &lt;site&gt; &lt;theme&gt;
 </code></pre></div>
 <p>Applies an installed theme to a website. The theme must be allowed (<code>themes.allowed</code> in <code>config/tenant.php</code>) and pass
 the checks of <code>theme:validate</code>. The website's activity log records the change.</p>
 <h3 id="themepublish-assets">theme:publish-assets<a class="headerlink" href="#themepublish-assets" title="Link to this section">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>theme:publish-assets [--no-screenshot]
+<div class="highlight"><pre><span></span><code>theme:publish-assets [--no-screenshot]
 </code></pre></div>
 <p>Writes the preview page of every installed theme to <code>public/themes/&lt;theme&gt;/&lt;version&gt;/preview/</code>, with its screenshots
 where Node.js and Chromium are installed, for the <strong>Appearance</strong> screen. The project runs it after <code>composer install</code>
 and <code>composer update</code>.</p>
 <h3 id="cacheclear">cache:clear<a class="headerlink" href="#cacheclear" title="Link to this section">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>cache:clear
+<div class="highlight"><pre><span></span><code>cache:clear
 </code></pre></div>
 <p>Empties the cache folder. Run it after installing or removing a theme or a module with Composer.</p>
 <h2 id="database-addresses">Database addresses<a class="headerlink" href="#database-addresses" title="Link to this section">&para;</a></h2>

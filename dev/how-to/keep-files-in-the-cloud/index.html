@@ -2947,6 +2947,8 @@
       
         
       
+        
+      
     
     
     
@@ -3033,6 +3035,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3409,7 +3438,7 @@ control panel and go to <a href="#connect-the-bucket">Connect the bucket</a>.</p
 </li>
 <li>
 <p>Read the plan. This contacts nobody and changes nothing:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>bin/sightpress<span class="w"> </span>site:storage:provision<span class="w"> </span>demo<span class="w"> </span>--provider<span class="o">=</span>aws<span class="w"> </span>--dry-run
+<div class="highlight"><pre><span></span><code>bin/sightpress<span class="w"> </span>site:storage:provision<span class="w"> </span>demo<span class="w"> </span>--provider<span class="o">=</span>aws<span class="w"> </span>--dry-run
 </code></pre></div>
 <p>You should see each item that will be created and its location.
 3. Run the same command without <code>--dry-run</code> to create them. It is safe to run it twice.</p>
@@ -3456,13 +3485,13 @@ things that cost money in that account, so only do this if you trust them with i
 <li>
 <p>Connect the bucket. For a provider other than AWS, add its address with <code>--endpoint</code>. MinIO also needs
    <code>--path-style</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>bin/sightpress<span class="w"> </span>site:storage:s3<span class="w"> </span>demo<span class="w"> </span>--bucket<span class="o">=</span>my-bucket<span class="w"> </span>--region<span class="o">=</span>eu-west-2
+<div class="highlight"><pre><span></span><code>bin/sightpress<span class="w"> </span>site:storage:s3<span class="w"> </span>demo<span class="w"> </span>--bucket<span class="o">=</span>my-bucket<span class="w"> </span>--region<span class="o">=</span>eu-west-2
 </code></pre></div>
 <p>You should see that the bucket works and has been saved. The website still uses its local files.</p>
 </li>
 </ol>
 <h2 id="move-the-files">Move the files<a class="headerlink" href="#move-the-files" title="Link to this section">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bin/sightpress<span class="w"> </span>site:storage:migrate<span class="w"> </span>demo
+<div class="highlight"><pre><span></span><code>bin/sightpress<span class="w"> </span>site:storage:migrate<span class="w"> </span>demo
 </code></pre></div>
 <p>SightPress copies each file, checks it arrived intact, and then switches the website. If it stops, run it again and it
 goes on from where it was. Your local copies stay until you are sure. To delete them after the check, run the command
@@ -3474,8 +3503,8 @@ again with <code>--delete-source</code>. This can't be undone.</p>
    forward cookies.</li>
 <li>
 <p>Turn it on, with an address that starts with <code>https://</code>, and publish the theme's files:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>bin/sightpress<span class="w"> </span>site:storage:cdn<span class="w"> </span>demo<span class="w"> </span>--url<span class="o">=</span>https://cdn.example.org
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>bin/sightpress<span class="w"> </span>theme:publish-assets
+<div class="highlight"><pre><span></span><code>bin/sightpress<span class="w"> </span>site:storage:cdn<span class="w"> </span>demo<span class="w"> </span>--url<span class="o">=</span>https://cdn.example.org
+bin/sightpress<span class="w"> </span>theme:publish-assets
 </code></pre></div>
 </li>
 </ol>

@@ -2969,6 +2969,8 @@
       
         
       
+        
+      
     
     
     
@@ -3055,6 +3057,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3480,8 +3509,8 @@ browsers to keep using HTTPS for a year.</p>
 <h2 id="name-your-proxies">Name your proxies<a class="headerlink" href="#name-your-proxies" title="Link to this section">&para;</a></h2>
 <p>From SightPress 0.7, a load balancer, a CDN or a web server that passes requests on to SightPress must be listed in
 <code>config/tenant.php</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="x">// The load balancers, reverse proxies or CDNs in front of SightPress, by address or range.</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="x">'trusted_proxies' =&gt; ['10.0.0.0/8', '2001:db8::/32'],</span>
+<div class="highlight"><pre><span></span><code><span class="x">// The load balancers, reverse proxies or CDNs in front of SightPress, by address or range.</span>
+<span class="x">'trusted_proxies' =&gt; ['10.0.0.0/8', '2001:db8::/32'],</span>
 </code></pre></div>
 <p>Only from these addresses does SightPress believe the headers that say who the visitor is and whether they used
 HTTPS (<code>Forwarded</code>, or <code>X-Forwarded-For</code>, <code>X-Forwarded-Proto</code> and <code>X-Forwarded-Host</code>). From anywhere else, it ignores
@@ -3508,7 +3537,7 @@ forms and file links SightPress makes.</p>
 <li>
 <p>Make it once, with at least 32 random characters. SightPress refuses a shorter one, and won't create a website
   without it. To make one:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>php<span class="w"> </span>-r<span class="w"> </span><span class="s1">'echo bin2hex(random_bytes(32)), PHP_EOL;'</span>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>-r<span class="w"> </span><span class="s1">'echo bin2hex(random_bytes(32)), PHP_EOL;'</span>
 </code></pre></div>
 </li>
 <li>
@@ -3539,7 +3568,7 @@ command line tool or <code>.env</code> controls every website of the installatio
   use your own database and storage services instead.</li>
 </ul>
 <p>Then run the check, and again after every change to the server or the settings:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bin/sightpress<span class="w"> </span>system:check
+<div class="highlight"><pre><span></span><code>bin/sightpress<span class="w"> </span>system:check
 </code></pre></div>
 <p>It ends with "No problems found." or says what to fix. With Docker, run it as
 <code>docker compose exec php bin/sightpress system:check</code>, so that it reads the same settings as the websites.</p>
@@ -3552,10 +3581,11 @@ command line tool or <code>.env</code> controls every website of the installatio
   version: see <a href="../supported-versions/">Supported versions and fixes</a>.</li>
 <li>
 <p><strong>Check the packages</strong> your installation uses for known problems:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>composer<span class="w"> </span>audit
+<div class="highlight"><pre><span></span><code>composer<span class="w"> </span>audit
 </code></pre></div>
 <p>With Docker, run it as <code>docker compose run --rm --no-deps php composer audit</code>. It lists any package with a
-published security advisory, and which of its versions are affected.</p>
+published security advisory, and which of its versions are affected. From 0.7 the skeleton also includes
+<code>roave/security-advisories</code>, so <code>composer update</code> refuses to install a version with a known advisory.</p>
 </li>
 <li>
 <p><strong>Update the server too</strong>: the operating system, PHP, the web server, the database and the Docker images
@@ -3581,9 +3611,15 @@ You don't need to set anything up, with two exceptions:</p>
   addresses (including the cloud metadata address <code>169.254.169.254</code>), shared and multicast addresses, and IPv6
   addresses that carry one of them. Put your own services, such as storage, in <code>no_proxy</code>.</li>
 </ul>
+<p>When SightPress refuses a request, the message says which host and why, for example "The request to example.net was
+refused: no service the site uses declares this address." Set up and turn on the feature that needs the address, or,
+for a module, ask its author to declare it.</p>
 <h2 id="logs">Logs<a class="headerlink" href="#logs" title="Link to this section">&para;</a></h2>
 <p>SightPress hides email addresses, phone numbers, internet addresses and names in its own log, as <code>[email]</code>, <code>[phone]</code>,
-<code>[ip]</code> and <code>[name]</code>. Your web server's log still has internet addresses. Keep logs for a short time and limit who can
+<code>[ip]</code> and <code>[name]</code>, values from database errors as <code>[value]</code> and passwords and keys as <code>[secret]</code>. Error pages and the
+command line tool hide them the same way. To find the person behind an error, look up its time and address in the
+website's audit log. Only with <code>APP_DEBUG=1</code>, on a computer you trust, do error pages show the details. Your web
+server's log still has internet addresses. Keep logs for a short time and limit who can
 read them: see <a href="../../privacy/for-operators/#web-server-and-application-logs">Web server and application logs</a>.</p>
 <h2 id="if-something-goes-wrong">If something goes wrong<a class="headerlink" href="#if-something-goes-wrong" title="Link to this section">&para;</a></h2>
 <p>If you think someone got in, follow <a href="../../privacy/for-operators/#if-there-is-a-breach">If there is a breach</a>. If you

@@ -2964,6 +2964,8 @@
       
         
       
+        
+      
     
     
     
@@ -3050,6 +3052,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3497,9 +3526,9 @@ region, the list groups the regions under their language, each written in its ow
 </ul>
 <h2 id="with-the-command-line-tool">With the command line tool<a class="headerlink" href="#with-the-command-line-tool" title="Link to this section">&para;</a></h2>
 <p>In the <code>skeleton</code> folder, replace <code>demo</code> with the short name of your website:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:locale:add<span class="w"> </span>demo<span class="w"> </span>es
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:locale:default<span class="w"> </span>demo<span class="w"> </span>es
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:locale:remove<span class="w"> </span>demo<span class="w"> </span>es<span class="w"> </span>--yes
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:locale:add<span class="w"> </span>demo<span class="w"> </span>es
+docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:locale:default<span class="w"> </span>demo<span class="w"> </span>es
+docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:locale:remove<span class="w"> </span>demo<span class="w"> </span>es<span class="w"> </span>--yes
 </code></pre></div>
 <p>Without <code>--yes</code>, <code>site:locale:remove</code> only explains what would happen. To start a website in several languages, give
 <code>site:create</code> a list, such as <code>--locale=en-GB,pt-PT,es</code>: every starter page is then written in each of them.</p>

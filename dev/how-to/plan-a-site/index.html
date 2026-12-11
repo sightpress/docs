@@ -695,10 +695,43 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#more-than-one-web-server" class="md-nav__link">
+  <a href="#one-web-server-or-several" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        More than one web server
+        One web server or several
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#speed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Speed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#page-editors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Page editors
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-looks-after-the-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Who looks after the server
       </span>
     </span>
   </a>
@@ -3085,6 +3118,8 @@
       
         
       
+        
+      
     
     
     
@@ -3171,6 +3206,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3543,10 +3605,43 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#more-than-one-web-server" class="md-nav__link">
+  <a href="#one-web-server-or-several" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        More than one web server
+        One web server or several
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#speed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Speed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#page-editors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Page editors
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-looks-after-the-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Who looks after the server
       </span>
     </span>
   </a>
@@ -3662,9 +3757,9 @@ the website needs. The guide then suggests the settings to choose and the conten
 and this guide says which ones.</p>
 <div class="admonition note">
 <p class="admonition-title">Which version this guide describes</p>
-<p>This guide describes version 0.6. If you run 0.5, update first: it has no privacy tools (downloads of a person's
-data, account deletion, a generated Privacy Policy), no shared sign-ins for several servers, none of the new
-blocks, and fewer admin languages. See <a href="../update-sightpress/">Update SightPress</a>.</p>
+<p>This guide describes version 0.7. If you run 0.6, update first: it has no page cache, counts sign-in tries on
+each server apart, and has no Markdown, HTML or text-only page editors. Version 0.5 also has no privacy tools, no shared sign-ins for several servers and fewer blocks and admin
+languages. See <a href="../update-sightpress/">Update SightPress</a>.</p>
 </div>
 <h2 id="step-1-answer-these-questions">Step 1: Answer these questions<a class="headerlink" href="#step-1-answer-these-questions" title="Link to this section">&para;</a></h2>
 <p>Write down your answers. Each one points to a choice in the next steps.</p>
@@ -3698,7 +3793,15 @@ blocks, and fewer admin languages. See <a href="../update-sightpress/">Update Si
 </tr>
 <tr>
 <td>Do you expect a few visitors or a lot?</td>
-<td>Decides the database and whether you need a CDN.</td>
+<td>Decides the database, one web server or several, and whether you need a CDN.</td>
+</tr>
+<tr>
+<td>How will people write pages: with blocks, or as Markdown, HTML or plain text?</td>
+<td>Decides which page editors to leave on.</td>
+</tr>
+<tr>
+<td>Who will look after the server?</td>
+<td>Decides who keeps it up to date and secure.</td>
 </tr>
 <tr>
 <td>Will you run one website or several?</td>
@@ -3853,11 +3956,11 @@ blocks, and fewer admin languages. See <a href="../update-sightpress/">Update Si
 </tbody>
 </table>
 <p>Whoever runs the installation sets up cloud storage with the command line tool. This example uses AWS in London:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>bin/sightpress<span class="w"> </span>site:storage:provision<span class="w"> </span>demo<span class="w"> </span>--provider<span class="o">=</span>aws<span class="w"> </span>--region<span class="o">=</span>eu-west-2<span class="w"> </span>--dry-run
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>bin/sightpress<span class="w"> </span>site:storage:provision<span class="w"> </span>demo<span class="w"> </span>--provider<span class="o">=</span>aws<span class="w"> </span>--region<span class="o">=</span>eu-west-2
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>bin/sightpress<span class="w"> </span>site:storage:s3<span class="w"> </span>demo<span class="w"> </span>--bucket<span class="o">=</span>your-bucket<span class="w"> </span>--region<span class="o">=</span>eu-west-2
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>bin/sightpress<span class="w"> </span>site:storage:migrate<span class="w"> </span>demo
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>bin/sightpress<span class="w"> </span>site:storage:cdn<span class="w"> </span>demo<span class="w"> </span>--url<span class="o">=</span>https://files.example.org
+<div class="highlight"><pre><span></span><code>bin/sightpress<span class="w"> </span>site:storage:provision<span class="w"> </span>demo<span class="w"> </span>--provider<span class="o">=</span>aws<span class="w"> </span>--region<span class="o">=</span>eu-west-2<span class="w"> </span>--dry-run
+bin/sightpress<span class="w"> </span>site:storage:provision<span class="w"> </span>demo<span class="w"> </span>--provider<span class="o">=</span>aws<span class="w"> </span>--region<span class="o">=</span>eu-west-2
+bin/sightpress<span class="w"> </span>site:storage:s3<span class="w"> </span>demo<span class="w"> </span>--bucket<span class="o">=</span>your-bucket<span class="w"> </span>--region<span class="o">=</span>eu-west-2
+bin/sightpress<span class="w"> </span>site:storage:migrate<span class="w"> </span>demo
+bin/sightpress<span class="w"> </span>site:storage:cdn<span class="w"> </span>demo<span class="w"> </span>--url<span class="o">=</span>https://files.example.org
 </code></pre></div>
 <ul>
 <li>The first command only shows the plan. It creates nothing and contacts nobody.</li>
@@ -3988,10 +4091,100 @@ currency: see <a href="../dates-and-numbers/">How dates and numbers follow the l
   <a href="../delete-your-account/">delete their account</a> themselves. Decide who helps when they ask you instead: see
   <a href="../answer-a-data-request/">Answer a data request</a>.</li>
 </ul>
-<h3 id="more-than-one-web-server">More than one web server<a class="headerlink" href="#more-than-one-web-server" title="Link to this section">&para;</a></h3>
-<p>If the website runs on several web servers, whoever runs the installation keeps sign-ins in the database (the
-default) or in Redis, so people stay signed in whichever server answers. See
-<a href="../choose-where-sign-ins-are-kept/">Choose where sign-ins are kept</a>.</p>
+<h3 id="one-web-server-or-several">One web server or several<a class="headerlink" href="#one-web-server-or-several" title="Link to this section">&para;</a></h3>
+<p>Most websites need <strong>one web server</strong>. With the page cache, one server answers many visitors, and SQLite with files on
+the server is a supported, fast way to run SightPress. Choose several servers only when one isn't enough, or the
+website must keep running while one server is down.</p>
+<p>Whoever runs the installation chooses where SightPress keeps what all the servers must share: sign-ins, the page
+cache and the counts of sign-in tries and codes (the rate limits).</p>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Keep sign-ins, the cache and the rate limits in</th>
+<th>Also</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>One web server</strong></td>
+<td>The database (the default), or <code>files</code> on the server</td>
+<td>Nothing else.</td>
+</tr>
+<tr>
+<td><strong>Several web servers</strong></td>
+<td>The database (the default) or Redis; never <code>files</code></td>
+<td>Give every server the same <code>APP_SECRET</code>, and use cloud storage or a shared folder for uploads.</td>
+</tr>
+<tr>
+<td><strong>Behind a load balancer or a CDN</strong></td>
+<td>As above</td>
+<td>List it in <code>trusted_proxies</code>, so each visitor's own address counts and links use <code>https://</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>files</code> on several servers, each server keeps its own pages and its own counts: a change on one server reaches the
+others only after up to an hour, and someone guessing a password gets more tries. See
+<a href="../choose-where-sign-ins-are-kept/">Choose where sign-ins are kept</a>, the
+<a href="../../reference/performance/#choose-a-store">performance guide</a> and
+<a href="../../security/operators/#name-your-proxies">What operators must do</a>.</p>
+<h3 id="speed">Speed<a class="headerlink" href="#speed" title="Link to this section">&para;</a></h3>
+<p>Pages are fast without any setup. SightPress keeps each public page ready after its first visit, and makes it again
+the moment anything on it changes, so you never clear anything after publishing. Its own pages score 90 or more for
+performance in Lighthouse on a phone. Pages for people who are signed in, members-only pages and search results are
+always made fresh, so they are a little slower.</p>
+<ul>
+<li><strong>Pictures:</strong> upload the picture you have, at full size. SightPress makes copies from 320 to 1,920 pixels wide and
+  each browser takes the one it needs. For a picture across the whole page, upload one at least 1,920 pixels wide.</li>
+<li><strong>The top of the page:</strong> put the main picture in the first blocks, and start with one large picture rather than a
+  gallery. Pictures further down load when the reader gets near them.</li>
+<li><strong>A CDN</strong> helps when visitors are far from your server, or the website is very busy. Put your files behind one
+  first (see <a href="#file-storage">File storage</a>). A CDN may also keep pages for a short time if whoever runs the
+  installation sets <code>cache.shared_max_age</code>, for example to 60 seconds: a change may then take up to that long to
+  reach visitors.</li>
+</ul>
+<p>See <a href="../keep-your-site-fast/">Keep your website fast</a> and the <a href="../../reference/performance/">performance guide</a>.</p>
+<h3 id="page-editors">Page editors<a class="headerlink" href="#page-editors" title="Link to this section">&para;</a></h3>
+<p>Besides the block view, people who may edit a page can write it as one document. Each editor is on until an admin
+turns it off in the <strong>Page editors</strong> section of <strong>Site settings</strong>. Turning one off changes no page.</p>
+<table>
+<thead>
+<tr>
+<th>Editor</th>
+<th>Leave it on when</th>
+<th>Think about</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Markdown</strong></td>
+<td>People write in Markdown elsewhere, or paste long text.</td>
+<td>They learn a short notation for blocks that aren't text.</td>
+</tr>
+<tr>
+<td><strong>HTML</strong></td>
+<td>People paste from other websites or tools that give HTML.</td>
+<td>What isn't allowed is taken out on saving, and listed first.</td>
+</tr>
+<tr>
+<td><strong>Text only</strong></td>
+<td>People want to correct words quickly, or find a plain text box easier.</td>
+<td>A text block or table changed in it loses its bold, italics, colours and the language of its phrases. Turn it off if your pages mix languages.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="../turn-page-editors-on-or-off/">Turn page editors on or off</a> and the
+<a href="../../reference/page-editors/">page editors reference</a>.</p>
+<h3 id="who-looks-after-the-server">Who looks after the server<a class="headerlink" href="#who-looks-after-the-server" title="Link to this section">&para;</a></h3>
+<p>Someone must be responsible for the server, not only the website. Before the website goes on the internet, they:</p>
+<ul>
+<li>set up HTTPS with a certificate that renews itself, and run SightPress in production mode;</li>
+<li>make the secret keys, keep a copy apart from the backups, and give every server the same <code>APP_SECRET</code>;</li>
+<li>list the load balancers and CDNs in front of SightPress in <code>trusted_proxies</code>;</li>
+<li>back up the databases, files and settings, and test that a backup can be restored;</li>
+<li>update SightPress when a new version comes out, and run <code>bin/sightpress system:check</code> after each change.</li>
+</ul>
+<p><a href="../../security/operators/">What operators must do</a> explains each one.</p>
 <h3 id="look-and-layout">Look and layout<a class="headerlink" href="#look-and-layout" title="Link to this section">&para;</a></h3>
 <p>Start with the default theme. You can install other themes and change the colours on the
 <strong>Appearance</strong> screen, and SightPress checks that they stay readable. Choose a layout for each page:</p>
@@ -4156,6 +4349,9 @@ go in a <strong>Questions and answers</strong> block (<a href="../add-questions-
 <li class="task-list-item"><input type="checkbox" disabled/> You have tried the main tasks with a keyboard alone, and with a screen reader if you can.</li>
 <li class="task-list-item"><input type="checkbox" disabled/> <code>site:seo:check</code> reports no duplicate titles.</li>
 <li class="task-list-item"><input type="checkbox" disabled/> Whoever runs the installation has a copy of the <code>sites</code> folder, the databases and <code>APP_SECRET</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled/> Whoever runs the server has read <a href="../../security/operators/">What operators must do</a>, and
+  <code>bin/sightpress system:check</code> says "No problems found."</li>
+<li class="task-list-item"><input type="checkbox" disabled/> The main picture of each important page is near its top, and only the page editors you need are on.</li>
 <li class="task-list-item"><input type="checkbox" disabled/> The Privacy Policy has been read, completed and published, and someone knows how to answer a data request.</li>
 <li class="task-list-item"><input type="checkbox" disabled/> Someone is responsible for updates, and has read <a href="../update-sightpress/">Update SightPress</a> and
   <a href="../keep-your-site-secure/">Keep your website secure</a>.</li>

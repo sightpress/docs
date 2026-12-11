@@ -1888,6 +1888,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#new-in-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        New in 0.7
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="New in 0.7">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#for-module-authors_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        For module authors
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-theme-authors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        For theme authors
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#if-something-goes-wrong" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2981,6 +3020,8 @@
       
         
       
+        
+      
     
     
     
@@ -3067,6 +3108,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3417,6 +3485,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#new-in-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        New in 0.7
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="New in 0.7">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#for-module-authors_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        For module authors
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-theme-authors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        For theme authors
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#if-something-goes-wrong" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3449,7 +3556,7 @@
 
 <h1 id="update-sightpress">Update SightPress<a class="headerlink" href="#update-sightpress" title="Link to this section">&para;</a></h1>
 <p>This guide shows you how to move an installation to a newer version of SightPress, keeping every website, page,
-account, menu and setting. It covers updates up to <strong>0.6</strong>.</p>
+account, menu and setting. It covers updates up to <strong>0.7</strong>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Make a copy first</p>
 <p>Before you update, make a copy of the <code>skeleton</code> folder, including the <code>sites</code> folder and the <code>.env</code> file, and of
@@ -3462,33 +3569,33 @@ can't open the websites' databases.</p>
 <li>Stop SightPress: press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the window where it runs, or type <code>docker compose down</code>.</li>
 <li>
 <p>Get the new skeleton:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>pull
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>pull
 </code></pre></div>
 <p>If Git says that your changes to <code>config/tenant.php</code> or another file would be overwritten, see
 <a href="#new-settings-in-03">New settings in 0.3</a> and copy the new parts in by hand.</p>
 </li>
 <li>
 <p>Get the new version of SightPress itself:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>composer<span class="w"> </span>update
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>composer<span class="w"> </span>update
 </code></pre></div>
 </li>
 <li>
 <p>Update the list of websites to the new format (from 0.4 on, it can hold each website's upload limits):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:registry:upgrade
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:registry:upgrade
 </code></pre></div>
 <p>You should see that the file was upgraded, or that there is nothing to do. The old file is kept as
 <code>config/sites.php.bak</code>.</p>
 </li>
 <li>
 <p>Update the database tables of every website:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:migrate<span class="w"> </span>--all
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:migrate<span class="w"> </span>--all
 </code></pre></div>
 <p>You should see one line per website saying how many database migrations ran. One website failing doesn't stop
 the others; run it again for that website once the problem is fixed.</p>
 </li>
 <li>
 <p>Build the search index of each website, replacing <code>demo</code> with its short name:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:search:reindex<span class="w"> </span>demo
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:search:reindex<span class="w"> </span>demo
 </code></pre></div>
 </li>
 <li>
@@ -3518,7 +3625,7 @@ the others; run it again for that website once the problem is fixed.</p>
 <p><code>docker-compose.yml</code> has a <strong>scheduler</strong> service, which publishes scheduled pages and keeps the analytics up to
   date. It runs <code>bin/sightpress schedule:run</code> once a minute. On a server without Docker, add this line to the
   crontab of the user that runs SightPress (<code>crontab -e</code>), with the path of your project:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>* * * * * cd /var/www/my-site &amp;&amp; php bin/sightpress schedule:run --no-interaction &gt;&gt; var/log/schedule.log 2&gt;&amp;1
+<div class="highlight"><pre><span></span><code>* * * * * cd /var/www/my-site &amp;&amp; php bin/sightpress schedule:run --no-interaction &gt;&gt; var/log/schedule.log 2&gt;&amp;1
 </code></pre></div>
 <p>Run it in one place only per installation.</p>
 </li>
@@ -3621,6 +3728,65 @@ require <code>sightpress/module-interface:^0.6</code> and see the <a href="../..
 <a href="../../reference/translations/">translations reference</a>). Your module keeps working as it is. To take part, rename
 <code>acme.en-GB.xlf</code> to <code>acme.en.xlf</code>, <code>acme.pt-PT.xlf</code> to <code>acme.pt.xlf</code> and so on, change each <code>trgLang</code> to match, add an
 empty <code>acme.en-GB.xlf</code> and <code>acme.pt-PT.xlf</code>, and run <code>vendor/bin/sightpress-translations translations:check</code>.</p>
+<h2 id="new-in-07">New in 0.7<a class="headerlink" href="#new-in-07" title="Link to this section">&para;</a></h2>
+<p>Follow the same steps, including updating the websites' databases (<code>site:migrate --all</code>): it adds the tables of the
+page cache and of the rate limits, and rebuilds the search indexes so search stays quick on large websites. On a large
+website this takes a little while. You don't need to run <code>site:search:reindex</code> for this update. After it:</p>
+<ul>
+<li><strong>Pages are faster.</strong> Public pages are kept ready after their first visit, and made again the moment anything they
+  show changes. Nobody has to clear anything. Admins see this under <strong>Site settings → Performance</strong>. See
+  <a href="../clear-the-page-cache/">Clear the page cache</a> and the <a href="../../reference/performance/">performance guide</a>.</li>
+<li><strong>A module's pages are made fresh on every visit</strong>, as before, until the module says they may be kept. Modules made
+  for 0.6 keep working.</li>
+<li><strong>Counts of sign-in tries, codes and forms start from zero once.</strong> They are now kept where the page cache is
+  (<code>cache.store</code>, by default the same place as sign-ins), so every web server shares them. Nobody is signed out.</li>
+<li><strong>Text messages stop for the day</strong> when a website has sent 200 message parts (the new daily cap), and its admins
+  get an email. Change it with <code>sms.daily_cap</code> in <code>config/tenant.php</code>.</li>
+<li><strong>Pages can be written as one document</strong>, in Markdown, HTML or text only, besides the block view. The three editors
+  are on; an admin turns them off in the <strong>Page editors</strong> section of <strong>Site settings</strong>. See
+  <a href="../turn-page-editors-on-or-off/">Turn page editors on or off</a>.</li>
+<li><strong>Pictures are sent at the right size for each screen</strong>, and the admin's page list shows one level of pages at a
+  time. Nothing to set up.</li>
+<li><strong><code>composer update</code> may refuse a package version with a known security problem.</strong> The skeleton now includes
+  <code>roave/security-advisories</code>, so Composer won't install it. Wait for a fixed version, or update the package that
+  needs it. <code>composer audit</code> lists the advisories.</li>
+</ul>
+<p><code>config/tenant.php</code> has new optional settings. Copy them from the new skeleton if Git can't merge them, or leave them
+out to keep the defaults. Each one is described in the <a href="../../reference/tenant-config/">tenant configuration reference</a>:</p>
+<ul>
+<li><code>cache</code>: whether the page cache is on, where the caches and the rate limits are kept (<code>files</code> for one web server,
+  <code>database</code> or <code>redis</code> for several), how long a page is kept at most, and how long a CDN may keep it;</li>
+<li><code>trusted_proxies</code>: the load balancers, CDNs and other proxies in front of SightPress;</li>
+<li><code>sms.daily_cap</code>: the text message parts a website may send each day.</li>
+</ul>
+<p><code>.env.example</code> names <code>CACHE_REDIS_DSN</code>, for a Redis server of the cache's own.</p>
+<div class="admonition warning">
+<p class="admonition-title">Behind a proxy or a load balancer</p>
+<p>If a load balancer, a CDN or another web server in front of SightPress ends HTTPS, list it in <code>trusted_proxies</code>.
+SightPress now believes the headers that say a visitor used HTTPS only from the proxies listed there. Without it,
+links and cookies are made for <code>http://</code>, and every visitor seems to come from the proxy. After the update, run
+<code>bin/sightpress system:check</code>: its <em>Proxies</em> line says which proxies are trusted, and it warns about one that
+seems to be missing. See <a href="../../security/operators/#name-your-proxies">What operators must do</a>.</p>
+</div>
+<p>With more than one web server, choose <code>database</code> or <code>redis</code> for <code>cache.store</code> (not <code>files</code>), and give every server the
+same <code>APP_SECRET</code>, so all of them share the page cache and the rate limits. The <em>Rate limits</em> line of
+<code>system:check</code> says where they are counted.</p>
+<p>If your web server is not the skeleton's nginx, let it compress text and keep versioned files for a year: the
+<a href="../../reference/performance/#php-opcache-and-workers">performance guide</a> says what to set.</p>
+<h3 id="for-module-authors_2">For module authors<a class="headerlink" href="#for-module-authors_2" title="Link to this section">&para;</a></h3>
+<p>Modules made for 0.6 keep working: <code>sightpress/module-interface</code> 0.7 only adds. To let the page cache keep a module's
+public pages, require <code>sightpress/module-interface:^0.7</code>, mark the route <code>cacheable: true</code>, tag what each page shows
+with <code>CacheTags</code> and purge the tags with <code>PageCachePurger</code> when the module's content changes. <code>ReadCache</code> keeps a
+module's settings and lookups. See
+<a href="../../reference/module-interface/#keep-a-modules-pages-in-the-page-cache">Keep a module's pages in the page cache</a>.</p>
+<p>Ask for the HTTP client from the site's container to call another server, and declare every host the module calls:
+SightPress refuses a request to a host no feature declares, or to a private address. Log through the logger SightPress
+gives you: names, email addresses and phone numbers are hidden in the log for you.</p>
+<h3 id="for-theme-authors">For theme authors<a class="headerlink" href="#for-theme-authors" title="Link to this section">&para;</a></h3>
+<p>Write the pictures of your own templates, such as the logo, with <code>image_attributes()</code>, so they get the right size,
+<code>width</code> and <code>height</code>, and load at the right moment. Give every <code>&lt;script src&gt;</code> <code>defer</code> or <code>type="module"</code>:
+<code>theme:validate</code> now refuses a template with a script that holds up the page. See
+<a href="../../reference/performance/#for-theme-authors">the performance guide</a>.</p>
 <h2 id="if-something-goes-wrong">If something goes wrong<a class="headerlink" href="#if-something-goes-wrong" title="Link to this section">&para;</a></h2>
 <dl>
 <dt><strong>A website shows an error page after the update</strong></dt>
@@ -3629,7 +3795,10 @@ empty <code>acme.en-GB.xlf</code> and <code>acme.pt-PT.xlf</code>, and run <code
 <dd>Run <code>site:registry:upgrade</code> (step 4).</dd>
 <dt><strong><code>composer update</code> fails</strong></dt>
 <dd>Check that you are in the <code>skeleton</code> folder and that SightPress is stopped, then try again. Your websites are
-not changed until step 4.</dd>
+not changed until step 4. If the message names <code>roave/security-advisories</code>, a package version Composer wanted
+to install has a known security problem: see <a href="#new-in-07">New in 0.7</a>.</dd>
+<dt><strong>Links start with <code>http://</code> instead of <code>https://</code>, or everyone shares one limit on sign-in tries</strong></dt>
+<dd>SightPress doesn't know the proxy in front of it. List the proxy in <code>trusted_proxies</code>: see <a href="#new-in-07">New in 0.7</a>.</dd>
 <dt><strong>Search finds nothing</strong></dt>
 <dd>Pages are added to the search index when they are published or changed. Run step 6 for that website to add
 the pages that were already there.</dd>

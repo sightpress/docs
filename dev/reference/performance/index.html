@@ -2823,6 +2823,8 @@
       
         
       
+        
+      
     
     
     
@@ -2909,6 +2911,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3598,12 +3627,12 @@ once a day at 03:17 UTC.</p>
 <code>304 Not Modified</code> when nothing changed. Pages for signed-in people are never kept by a browser or a CDN.</p>
 <h3 id="settings">Settings<a class="headerlink" href="#settings" title="Link to this section">&para;</a></h3>
 <p>All in <code>config/tenant.php</code>, under <code>cache</code>. Every key is optional; SightPress checks them when it starts.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="x">'cache' =&gt; [</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="x">    'enabled' =&gt; true,          // the page cache; the read cache is always on</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="x">    'store' =&gt; 'database',      // files, database or redis; by default the same as session.store</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="x">    'ttl' =&gt; 3600,              // seconds a page is kept at most: 60 to 45,000</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="x">    'shared_max_age' =&gt; 0,      // seconds a CDN in front may keep a page: 0 (none) to 3,600</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="x">],</span>
+<div class="highlight"><pre><span></span><code><span class="x">'cache' =&gt; [</span>
+<span class="x">    'enabled' =&gt; true,          // the page cache; the read cache is always on</span>
+<span class="x">    'store' =&gt; 'database',      // files, database or redis; by default the same as session.store</span>
+<span class="x">    'ttl' =&gt; 3600,              // seconds a page is kept at most: 60 to 45,000</span>
+<span class="x">    'shared_max_age' =&gt; 0,      // seconds a CDN in front may keep a page: 0 (none) to 3,600</span>
+<span class="x">],</span>
 </code></pre></div>
 <p>See the <a href="../tenant-config/#page-and-read-caches">tenant configuration reference</a> for each key. <code>ttl</code> can't be more
 than 45,000 seconds (12.5 hours), half the time a contact form's security token lasts, so a form on a kept page can
@@ -3681,7 +3710,7 @@ thousands of pages, files or people.</p>
 <h3 id="pictures-image_attributes">Pictures: <code>image_attributes()</code><a class="headerlink" href="#pictures-image_attributes" title="Link to this section">&para;</a></h3>
 <p>Content blocks write their own pictures with every attribute a fast page needs. A theme writes the pictures of its own
 templates, such as the logo, with the <code>image_attributes()</code> Twig function:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="x">&lt;img class="logo" </span><span class="cp">{{</span> <span class="nv">image_attributes</span><span class="o">(</span><span class="nv">branding_logo</span><span class="o">,</span> <span class="o">{</span><span class="nv">loading</span><span class="o">:</span> <span class="s1">'eager'</span><span class="o">})</span> <span class="cp">}}</span><span class="x">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;img class="logo" </span><span class="cp">{{</span> <span class="nv">image_attributes</span><span class="o">(</span><span class="nv">branding_logo</span><span class="o">,</span> <span class="o">{</span><span class="nv">loading</span><span class="o">:</span> <span class="s1">'eager'</span><span class="o">})</span> <span class="cp">}}</span><span class="x">&gt;</span>
 </code></pre></div>
 <ul>
 <li>The first argument has <code>url</code> (or <code>src</code>) and optionally <code>width</code>, <code>height</code>, <code>srcset</code> and <code>alt</code>.</li>
@@ -3700,7 +3729,7 @@ preview. Needs SightPress 0.7 or later. The blocks' <code>sizes</code> assume a 
   one or two families, only the weights you use. System fonts cost nothing.</li>
 <li>
 <p>Preload only the one or two files the first screen uses, in the shell's <code>head</code> block, and nothing else:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">{%</span> <span class="k">block</span> <span class="nv">head</span> <span class="cp">%}</span><span class="x">&lt;link rel="preload" href="</span><span class="cp">{{</span> <span class="nv">asset</span><span class="o">(</span><span class="s1">'fonts/body.woff2'</span><span class="o">)</span> <span class="cp">}}</span><span class="x">" as="font" type="font/woff2" crossorigin&gt;</span><span class="cp">{%</span> <span class="k">endblock</span> <span class="cp">%}</span>
+<div class="highlight"><pre><span></span><code><span class="cp">{%</span> <span class="k">block</span> <span class="nv">head</span> <span class="cp">%}</span><span class="x">&lt;link rel="preload" href="</span><span class="cp">{{</span> <span class="nv">asset</span><span class="o">(</span><span class="s1">'fonts/body.woff2'</span><span class="o">)</span> <span class="cp">}}</span><span class="x">" as="font" type="font/woff2" crossorigin&gt;</span><span class="cp">{%</span> <span class="k">endblock</span> <span class="cp">%}</span>
 </code></pre></div>
 </li>
 </ul>
@@ -3718,9 +3747,9 @@ preview. Needs SightPress 0.7 or later. The blocks' <code>sizes</code> assume a 
 <h3 id="check-your-theme-with-lighthouse">Check your theme with Lighthouse<a class="headerlink" href="#check-your-theme-with-lighthouse" title="Link to this section">&para;</a></h3>
 <p>Themes made from the theme template run Lighthouse on their preview page in every pull request: performance at least
 95, accessibility and SEO 100, best practices at least 95. To run it on your computer, with Node.js installed:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>vendor/bin/sightpress-theme<span class="w"> </span>theme:preview<span class="w"> </span>.<span class="w"> </span>--out<span class="o">=</span>build/theme-preview
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>npm<span class="w"> </span>install<span class="w"> </span>--no-save<span class="w"> </span>playwright@1<span class="w"> </span>lighthouse@13<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npx<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span>chromium
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>node<span class="w"> </span>tools/lighthouse.mjs<span class="w"> </span>build/theme-preview
+<div class="highlight"><pre><span></span><code>vendor/bin/sightpress-theme<span class="w"> </span>theme:preview<span class="w"> </span>.<span class="w"> </span>--out<span class="o">=</span>build/theme-preview
+npm<span class="w"> </span>install<span class="w"> </span>--no-save<span class="w"> </span>playwright@1<span class="w"> </span>lighthouse@13<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npx<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span>chromium
+node<span class="w"> </span>tools/lighthouse.mjs<span class="w"> </span>build/theme-preview
 </code></pre></div>
 <p>You should see a table with the scores on a phone and on a desktop, and "The preview page is within its Lighthouse
 budgets." The full reports are in <code>build/lighthouse/</code>. See <a href="../../tutorials/create-a-theme/">Create a theme</a>.</p>

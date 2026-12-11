@@ -3061,6 +3061,8 @@
       
         
       
+        
+      
     
     
     
@@ -3147,6 +3149,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3617,12 +3646,14 @@ waiting for downloads.</p>
 <p class="admonition-title">What you can try today</p>
 <p>You can create a website with ready-made pages, write, schedule and publish pages with blocks such as tables,
 questions and answers, code examples and a hero, put details such as your phone number in the text, translate
-pages into other languages, upload pictures and other files, invite people or let them sign up, make pages
+pages into other languages, write a whole page as Markdown, HTML or plain text, upload pictures and other files,
+invite people or let them sign up, make pages
 members-only, search the website, read its visitor statistics, turn features on or off, change its theme, colours
 and page layouts, add captions and transcripts, keep files in the cloud, and set up an optional AI assistant with
 your own key. People can download their data and delete their account, the Privacy Policy is written from what
 the website keeps, and the admin panel speaks English, Portuguese, Spanish, French, German and Italian, each with
-its regions. Running SightPress on a public server is not covered yet.</p>
+its regions. Pages are fast without any setup, and accounts are protected against password guessing. Running
+SightPress on a public server is not covered yet.</p>
 </div>
 <h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Link to this section">&para;</a></h2>
 <ul>
@@ -3651,7 +3682,7 @@ have to install PHP, a web server or a database yourself.</p>
 <li>On Windows or macOS, open Docker Desktop and wait until it says that Docker is running.</li>
 <li>
 <p>In the terminal, type:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>version
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>version
 </code></pre></div>
 <p>You should see a line such as <code>Docker Compose version v5.3.0</code>. The number may be different. If you see
 "command not found" or a similar message, Docker is not installed correctly, or Docker Desktop is not running.</p>
@@ -3664,7 +3695,7 @@ have to install PHP, a web server or a database yourself.</p>
    <code>git --version</code> in the terminal and accept the offer to install the developer tools.</li>
 <li>
 <p>In the terminal, type:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>--version
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>--version
 </code></pre></div>
 <p>You should see a line such as <code>git version 2.51.0</code>.</p>
 </li>
@@ -3675,19 +3706,19 @@ automatically the first time you start it, in step 4.</p>
 <ol>
 <li>
 <p>Make a folder for SightPress and go into it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>mkdir<span class="w"> </span>sightpress
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>sightpress
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>sightpress
+<span class="nb">cd</span><span class="w"> </span>sightpress
 </code></pre></div>
 </li>
 <li>
 <p>Download the skeleton:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/sightpress/skeleton.git
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/sightpress/skeleton.git
 </code></pre></div>
 <p>You should see a few lines that end with <code>done.</code></p>
 </li>
 <li>
 <p>Go into the <code>skeleton</code> folder:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span>skeleton
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>skeleton
 </code></pre></div>
 </li>
 </ol>
@@ -3702,7 +3733,7 @@ file with <code>cp .env.example .env</code>, open <code>.env</code> in a text ed
 <ol>
 <li>
 <p>In the <code>skeleton</code> folder, type:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>up
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up
 </code></pre></div>
 </li>
 <li>
@@ -3730,12 +3761,12 @@ the address of each website's database. You make it once.</p>
 <li>Open a second terminal window and go to the <code>skeleton</code> folder, as in step 3. Leave the first window running.</li>
 <li>
 <p>Copy the example settings file:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>cp<span class="w"> </span>.env.example<span class="w"> </span>.env
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>.env.example<span class="w"> </span>.env
 </code></pre></div>
 </li>
 <li>
 <p>Make a secret key:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>php<span class="w"> </span>-r<span class="w"> </span><span class="s1">'echo bin2hex(random_bytes(32)), PHP_EOL;'</span>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>php<span class="w"> </span>-r<span class="w"> </span><span class="s1">'echo bin2hex(random_bytes(32)), PHP_EOL;'</span>
 </code></pre></div>
 <p>You should see one line of 64 letters and digits, such as <code>3f9a…</code>. Yours will be different.</p>
 </li>
@@ -3756,21 +3787,21 @@ the address of each website's database. You make it once.</p>
 <p>In the second terminal window, type this command on one line. Change the e-mail address and the names to your
    own if you like. (You can also type just <code>docker compose run --rm --no-deps php bin/sightpress site:create</code> and
    answer one question at a time: see <a href="../how-to/create-a-site/">Create a website</a>.)</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:create<span class="w"> </span>demo<span class="w"> </span>--domain<span class="o">=</span>localhost<span class="w"> </span>--db<span class="o">=</span>sqlite:////app/sites/demo.sqlite<span class="w"> </span>--url<span class="o">=</span>http://localhost:8080<span class="w"> </span>--owner-type<span class="o">=</span>organization<span class="w"> </span>--locale<span class="o">=</span>en-GB<span class="w"> </span>--name<span class="o">=</span><span class="s2">"Riverside Library"</span><span class="w"> </span>--admin-email<span class="o">=</span>ada@example.org<span class="w"> </span>--admin-first-name<span class="o">=</span>Ada<span class="w"> </span>--admin-last-name<span class="o">=</span>Lovelace
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>php<span class="w"> </span>bin/sightpress<span class="w"> </span>site:create<span class="w"> </span>demo<span class="w"> </span>--domain<span class="o">=</span>localhost<span class="w"> </span>--db<span class="o">=</span>sqlite:////app/sites/demo.sqlite<span class="w"> </span>--url<span class="o">=</span>http://localhost:8080<span class="w"> </span>--owner-type<span class="o">=</span>organization<span class="w"> </span>--locale<span class="o">=</span>en-GB<span class="w"> </span>--name<span class="o">=</span><span class="s2">"Riverside Library"</span><span class="w"> </span>--admin-email<span class="o">=</span>ada@example.org<span class="w"> </span>--admin-first-name<span class="o">=</span>Ada<span class="w"> </span>--admin-last-name<span class="o">=</span>Lovelace
 </code></pre></div>
 </li>
 <li>
 <p>After a few seconds, you should see lines like these:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Getting the SQLite file /app/sites/demo.sqlite ready…
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>Ran 38 database migrations.
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>Created the account of the first admin, Ada Lovelace (ada@example.org).
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>Set up the roles admin, editor, contributor and member.
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>Gave the first admin the admin role.
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>Give the setup code 388 641 to ada@example.org. They go to http://localhost:8080/login/setup, type their email address and the code, and choose their password. The code works once, for 7 days.
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>Made the site's icons, wordmark and share image from its name; replace them with site:branding:set.
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>Published the starter pages in British English: Welcome to Riverside Library, About us, Contact us, Privacy notice, Terms of use, Accessibility statement.
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>Added 5 starter pages to the main and footer menus.
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>The site "demo" is ready at http://localhost:8080.
+<div class="highlight"><pre><span></span><code>Getting the SQLite file /app/sites/demo.sqlite ready…
+Ran 42 database migrations.
+Created the account of the first admin, Ada Lovelace (ada@example.org).
+Set up the roles admin, editor, contributor and member.
+Gave the first admin the admin role.
+Give the setup code 388 641 to ada@example.org. They go to http://localhost:8080/login/setup, type their email address and the code, and choose their password. The code works once, for 7 days.
+Made the site's icons, wordmark and share image from its name; replace them with site:branding:set.
+Published the starter pages in British English: Welcome to Riverside Library, About us, Contact us, Privacy notice, Terms of use, Accessibility statement.
+Added 5 starter pages to the main and footer menus.
+The site "demo" is ready at http://localhost:8080.
 </code></pre></div>
 </li>
 <li>
@@ -3834,18 +3865,29 @@ start it again with <code>docker compose up</code>.</dd>
 <a href="../how-to/create-a-site/#give-someone-a-new-setup-code">Create a website</a>.</dd>
 </dl>
 <h2 id="what-to-do-next">What to do next<a class="headerlink" href="#what-to-do-next" title="Link to this section">&para;</a></h2>
-<p>To try what came with version 0.6:</p>
+<p>To try what came with version 0.7:</p>
 <ul>
-<li><strong>Your data:</strong> in the admin panel, choose <strong>My account</strong>, then <a href="../how-to/download-your-data/">download your data</a>
-  or <a href="../how-to/delete-your-account/">delete your account</a>. As the admin, see
-  <a href="../how-to/choose-how-long-data-is-kept/">Choose how long data is kept</a> and
-  <a href="../how-to/review-your-privacy-policy/">Review your privacy policy</a>.</li>
-<li><strong>New blocks:</strong> <a href="../how-to/add-a-table/">add a table</a>, <a href="../how-to/add-questions-and-answers/">questions and answers</a> or
-  <a href="../how-to/add-a-code-example/">a code example</a> to a page, and
-  <a href="../how-to/insert-site-details/">insert site details</a> such as your phone number in its text.</li>
-<li><strong>Languages:</strong> <a href="../how-to/choose-your-language-and-region/">choose your language and region</a> for the admin panel,
-  and see <a href="../how-to/dates-and-numbers/">how dates and numbers follow the language</a>.</li>
+<li><strong>Write a page as one document:</strong> open a page in the admin panel and, under <strong>Edit as</strong>, choose <strong>Markdown</strong>,
+  <strong>HTML</strong> or <strong>Text only (no formatting)</strong>. You see the whole page as text, and saving turns it back into blocks. See
+  <a href="../how-to/edit-a-page-as-markdown/">Edit a page as Markdown</a>, <a href="../how-to/edit-a-page-as-html/">as HTML</a> or
+  <a href="../how-to/edit-a-page-as-text/">as text only</a>. As the admin, you can
+  <a href="../how-to/turn-page-editors-on-or-off/">turn each editor on or off</a>.</li>
+<li><strong>Fast pages that update at once:</strong> SightPress keeps each public page ready after its first visit, so the next
+  visitors get it straight away. When you publish or change something, visitors see the new version at once: you
+  never need to clear anything. Pictures are sent at the right size for each screen. See
+  <a href="../how-to/keep-your-site-fast/">Keep your website fast</a>, and <strong>Site settings → Performance</strong> in the admin panel.</li>
+<li><strong>Your account stays safe:</strong> after a few wrong passwords or codes, SightPress asks you to wait a few minutes, so
+  nobody can guess their way in. With text messages set up, you can also ask for a code before important changes. See
+  <a href="../how-to/keep-your-site-secure/">Keep your website secure</a>.</li>
+<li><strong>Large websites:</strong> the <strong>Pages</strong> list shows one level at a time, so it stays quick with thousands of pages. To put
+  a new page deep in the website, find the page it goes under by its title. See
+  <a href="../how-to/write-and-publish-a-page/">Write and publish a page</a>.</li>
 </ul>
+<p>Version 0.6 brought your data (<a href="../how-to/download-your-data/">download it</a> or
+<a href="../how-to/delete-your-account/">delete your account</a> from <strong>My account</strong>), blocks such as
+<a href="../how-to/add-a-table/">tables</a>, <a href="../how-to/add-questions-and-answers/">questions and answers</a> and
+<a href="../how-to/add-a-code-example/">code examples</a>, <a href="../how-to/insert-site-details/">site details in text</a>, and
+<a href="../how-to/choose-your-language-and-region/">a language and region</a> for the admin panel.</p>
 <p>The <a href="../how-to/">how-to guides</a> show you how to write and publish pages, add a language and translate a page,
 schedule, move or restore pages, make a site members-only, let people sign up, turn features on or off, search the
 website, read its analytics, set up the AI assistant and run SightPress in the background. To move an older

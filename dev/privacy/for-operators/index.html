@@ -2958,6 +2958,8 @@
       
         
       
+        
+      
     
     
     
@@ -3044,6 +3046,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3461,13 +3490,13 @@ personal data.</p>
 <li>Limit who can read them.</li>
 </ul>
 <p>With logrotate, for example:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/var/log/nginx/*.log {
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    daily
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    rotate 14
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    compress
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    missingok
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    notifempty
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>}
+<div class="highlight"><pre><span></span><code>/var/log/nginx/*.log {
+    daily
+    rotate 14
+    compress
+    missingok
+    notifempty
+}
 </code></pre></div>
 <h2 id="backups">Backups<a class="headerlink" href="#backups" title="Link to this section">&para;</a></h2>
 <p>Backups hold people's data after it was deleted from the website. That is allowed when they are kept for a fixed, short time
@@ -3478,12 +3507,12 @@ and nobody who was deleted comes back.</p>
 <li>Copy <code>privacy/erasures.jsonl</code> from each website's storage to another place every day. It holds no names.</li>
 </ul>
 <p>After restoring a backup, <strong>before</strong> you open the website again:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>bin/sightpress<span class="w"> </span>site:migrate
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>bin/sightpress<span class="w"> </span>site:privacy:reapply-erasures<span class="w"> </span>riverside
+<div class="highlight"><pre><span></span><code>bin/sightpress<span class="w"> </span>site:migrate
+bin/sightpress<span class="w"> </span>site:privacy:reapply-erasures<span class="w"> </span>riverside
 </code></pre></div>
 <p>It deletes again the accounts that were deleted after the backup was made. If you restored the website's files too, give it
 the copy:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bin/sightpress<span class="w"> </span>site:privacy:reapply-erasures<span class="w"> </span>riverside<span class="w"> </span>--from<span class="o">=</span>/safe/place/erasures.jsonl
+<div class="highlight"><pre><span></span><code>bin/sightpress<span class="w"> </span>site:privacy:reapply-erasures<span class="w"> </span>riverside<span class="w"> </span>--from<span class="o">=</span>/safe/place/erasures.jsonl
 </code></pre></div>
 <p>Accounts it isn't sure about are listed and not deleted: the address differs from the deleted one's, or the key has changed.
 Check each one, then run it again with <code>--include-uncertain</code>.</p>

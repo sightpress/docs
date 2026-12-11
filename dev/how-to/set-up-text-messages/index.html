@@ -2947,6 +2947,8 @@
       
         
       
+        
+      
     
     
     
@@ -3033,6 +3035,33 @@
     
   
   Blocks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-editors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page editors
 
     
   </span>
@@ -3414,21 +3443,22 @@ to sign in and to confirm important changes don't arrive by text. Set up another
 <p>Names as senders are not allowed in every country. Check your provider's rules for the countries you send to.</p>
 <h2 id="2-give-them-to-the-website">2. Give them to the website<a class="headerlink" href="#2-give-them-to-the-website" title="Link to this section">&para;</a></h2>
 <p>The key is read from the keyboard, never typed on the command line, so it doesn't end up in your shell history:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">printf</span><span class="w"> </span>%s<span class="w"> </span><span class="s2">"</span><span class="nv">$TWILIO_AUTH_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>bin/sightpress<span class="w"> </span>site:sms:set<span class="w"> </span>riverside<span class="w"> </span>--provider<span class="o">=</span>twilio<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span>--account<span class="o">=</span>AC0123…<span class="w"> </span>--sender<span class="o">=</span>Riverside<span class="w"> </span>--key-stdin
+<div class="highlight"><pre><span></span><code><span class="nb">printf</span><span class="w"> </span>%s<span class="w"> </span><span class="s2">"</span><span class="nv">$TWILIO_AUTH_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>bin/sightpress<span class="w"> </span>site:sms:set<span class="w"> </span>riverside<span class="w"> </span>--provider<span class="o">=</span>twilio<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--account<span class="o">=</span>AC0123…<span class="w"> </span>--sender<span class="o">=</span>Riverside<span class="w"> </span>--key-stdin
 </code></pre></div>
 <p>You should see <code>The site "riverside" now sends text messages with Twilio.</code> and <code>Key: ••••</code> followed by its last 4
 characters. The key is stored encrypted and never shown again.</p>
 <p>To give every website the same provider instead, put it in <code>config/tenant.php</code> (see below) and the key in the
 <code>SMS_API_KEY</code> environment variable.</p>
 <h2 id="3-turn-them-on-and-test">3. Turn them on and test<a class="headerlink" href="#3-turn-them-on-and-test" title="Link to this section">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>bin/sightpress<span class="w"> </span>site:sms:enable<span class="w"> </span>riverside
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>bin/sightpress<span class="w"> </span>site:sms:test<span class="w"> </span>riverside<span class="w"> </span>--to<span class="o">=</span>+447700900123
+<div class="highlight"><pre><span></span><code>bin/sightpress<span class="w"> </span>site:sms:enable<span class="w"> </span>riverside
+bin/sightpress<span class="w"> </span>site:sms:test<span class="w"> </span>riverside<span class="w"> </span>--to<span class="o">=</span>+447700900123
 </code></pre></div>
 <p>The test message arrives within a minute: "Test message from Riverside Library: text messages work." If it doesn't,
 the command says why in plain words, for example that the key was refused or that the country isn't allowed.</p>
 <p>Admins see <strong>Text messages</strong> under <strong>Site settings</strong> in the admin panel: whether the website can send, how much of
-this month's budget is used, the latest messages (numbers partly hidden), and <strong>Send a test message</strong>.</p>
+this month's budget is used, how many message parts were sent today, the latest messages (numbers partly hidden), and
+<strong>Send a test message</strong>.</p>
 <h2 id="4-tell-the-provider-where-to-report">4. Tell the provider where to report<a class="headerlink" href="#4-tell-the-provider-where-to-report" title="Link to this section">&para;</a></h2>
 <p>In your provider's dashboard, set the delivery reports and incoming messages address to
 <code>https://&lt;your website&gt;/_sms/webhook</code>. Then a STOP reply stops notifications to that number, and the screen shows
@@ -3443,15 +3473,24 @@ SightPress:</p>
 <li>sends at most a few codes to one number, one computer and one account each hour, and at most 100 texts a website an
   hour;</li>
 <li>stops at a <strong>monthly budget</strong> (1,000 message parts a website by default), with a warning at 80 %. A small part of
-  it is kept for security codes, so people can still sign in when notifications have used the rest.</li>
+  it is kept for security codes, so people can still sign in when notifications have used the rest;</li>
+<li>from 0.7, stops for the day at a <strong>daily cap</strong> (200 message parts a website by default) until midnight UTC. The
+  admins who may manage text messages get an email, "Text messages stopped for today", and people who wanted a code
+  are asked to try again tomorrow or use their email address.</li>
 </ul>
+<p>If that email comes, look at the latest messages under <strong>Text messages</strong>. Many codes to numbers nobody knows mean
+someone is using a form of your website to send texts at your cost; the cap protects your bill. If your websites
+really need more, raise <code>daily_cap</code> in <code>config/tenant.php</code> (see below; <code>0</code> means no daily cap). A website with its
+own provider can have its own cap: run the <code>site:sms:set</code> command of step 2 again, with every option you gave it then,
+and add <code>--daily-cap=500</code>. Options you leave out are cleared, except the key.</p>
 <p>Change them in <code>config/tenant.php</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="x">'sms' =&gt; [</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="x">    'monthly_budget' =&gt; 1000,</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="x">    'reserved_for_codes' =&gt; 50,</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="x">    'countries' =&gt; ['GB', 'IE'],</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="x">    'limits' =&gt; ['per_number' =&gt; 3, 'per_client' =&gt; 10, 'per_account' =&gt; 5, 'per_site' =&gt; 100, 'lookups_per_day' =&gt; 100],</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="x">],</span>
+<div class="highlight"><pre><span></span><code><span class="x">'sms' =&gt; [</span>
+<span class="x">    'monthly_budget' =&gt; 1000,</span>
+<span class="x">    'daily_cap' =&gt; 200,</span>
+<span class="x">    'reserved_for_codes' =&gt; 50,</span>
+<span class="x">    'countries' =&gt; ['GB', 'IE'],</span>
+<span class="x">    'limits' =&gt; ['per_number' =&gt; 3, 'per_client' =&gt; 10, 'per_account' =&gt; 5, 'per_site' =&gt; 100, 'lookups_per_day' =&gt; 100],</span>
+<span class="x">],</span>
 </code></pre></div>
 <h2 id="turn-them-off">Turn them off<a class="headerlink" href="#turn-them-off" title="Link to this section">&para;</a></h2>
 <p><code>bin/sightpress site:sms:disable riverside</code> stops everything: no texts, no phone sign-in, no codes for important
