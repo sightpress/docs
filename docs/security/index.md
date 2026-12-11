@@ -76,7 +76,9 @@ You don't need to set any of these up:
   [6-digit code](../how-to/codes-we-send-you.md) to type on the website, so a fake message with a link is easy to
   spot.
 - **Limits on guessing.** Too many tries at a password or a code, and too many forms or text messages, are refused
-  for a while. A code stops working after five wrong tries.
+  for a while. A code stops working after five wrong tries. From 0.7, tries are counted per account and per internet
+  address, and every web server shares the counts, so neither many addresses trying one account nor one address
+  trying many accounts gets far. A website also stops sending text messages for the day at a daily cap.
 - **Text is cleaned before it is shown.** Rich text is cleaned when it is saved, everything else is escaped when a
   page is made, and a page is only shown to the people allowed to see it.
 - **Uploads are checked by what they contain**, not by their name. Pictures are drawn again, and files that could

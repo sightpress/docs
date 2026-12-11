@@ -21,6 +21,23 @@ SightPress never sends you a link to sign in or to reset your password: it sends
 website yourself. A message with a link that claims to come from your website is fake. Never give a code to anyone,
 even if they say they are from your website. See [Codes we send you](codes-we-send-you.md).
 
+## If you are asked to wait
+
+SightPress counts tries at a password and at a code, and codes asked for. After a few wrong tries in a short time it
+says, for example, "You have tried to sign in too many times. Wait 15 minutes and try again." This stops someone
+guessing your password.
+
+- Wait the time it says, then try again carefully. Your account is not locked or changed.
+- A code stops working after 5 wrong tries, even if the right digits come after that: ask for a new one.
+- If someone else tries to guess your password, you may be asked to wait too. Your password is still safe. If it
+  happens often, tell an admin, and [change your password](change-your-email-or-password.md) if you think someone
+  knows it.
+
+From version 0.7, the tries are counted per account and per internet address, on every server of the website
+together. If many people at one office are asked to wait at the same time, tell whoever runs your installation: they
+may need to name the proxy your website sits behind (see
+[What operators must do](../security/operators.md#name-your-proxies)).
+
 ## Turn on two-step confirmation (admins)
 
 With two-step confirmation, important changes, such as changing a password or someone's role, need a code sent to

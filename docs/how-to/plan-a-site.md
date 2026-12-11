@@ -8,9 +8,9 @@ and this guide says which ones.
 
 !!! note "Which version this guide describes"
 
-    This guide describes version 0.6. If you run 0.5, update first: it has no privacy tools (downloads of a person's
-    data, account deletion, a generated Privacy Policy), no shared sign-ins for several servers, none of the new
-    blocks, and fewer admin languages. See [Update SightPress](update-sightpress.md).
+    This guide describes version 0.7. If you run 0.6, update first: it has no page cache, counts sign-in tries on
+    each server apart, and has no Markdown, HTML or text-only page editors. Version 0.5 also has no privacy tools, no shared sign-ins for several servers and fewer blocks and admin
+    languages. See [Update SightPress](update-sightpress.md).
 
 ## Step 1: Answer these questions
 
@@ -23,7 +23,9 @@ Write down your answers. Each one points to a choice in the next steps.
 | Who will write, check and publish pages? | Decides the roles you give people. |
 | Which languages do you need? | Decides how much translation to plan for. |
 | Will you publish large videos, audio or many files? | Decides file storage and upload limits. |
-| Do you expect a few visitors or a lot? | Decides the database and whether you need a CDN. |
+| Do you expect a few visitors or a lot? | Decides the database, one web server or several, and whether you need a CDN. |
+| How will people write pages: with blocks, or as Markdown, HTML or plain text? | Decides which page editors to leave on. |
+| Who will look after the server? | Decides who keeps it up to date and secure. |
 | Will you run one website or several? | Decides what to set for every website and what to set for each one. |
 | Do you want visitor figures, an AI assistant or features from other modules? | Decides which optional features to turn on. |
 | Should only people from your organisation join? | Decides the email policy and whether colleagues can register themselves. |
@@ -163,11 +165,70 @@ SightPress keeps as little as it can, and visitors who only read get no cookie. 
   [delete their account](delete-your-account.md) themselves. Decide who helps when they ask you instead: see
   [Answer a data request](answer-a-data-request.md).
 
-### More than one web server
+### One web server or several
 
-If the website runs on several web servers, whoever runs the installation keeps sign-ins in the database (the
-default) or in Redis, so people stay signed in whichever server answers. See
-[Choose where sign-ins are kept](choose-where-sign-ins-are-kept.md).
+Most websites need **one web server**. With the page cache, one server answers many visitors, and SQLite with files on
+the server is a supported, fast way to run SightPress. Choose several servers only when one isn't enough, or the
+website must keep running while one server is down.
+
+Whoever runs the installation chooses where SightPress keeps what all the servers must share: sign-ins, the page
+cache and the counts of sign-in tries and codes (the rate limits).
+
+| Setup | Keep sign-ins, the cache and the rate limits in | Also |
+| --- | --- | --- |
+| **One web server** | The database (the default), or `files` on the server | Nothing else. |
+| **Several web servers** | The database (the default) or Redis; never `files` | Give every server the same `APP_SECRET`, and use cloud storage or a shared folder for uploads. |
+| **Behind a load balancer or a CDN** | As above | List it in `trusted_proxies`, so each visitor's own address counts and links use `https://`. |
+
+With `files` on several servers, each server keeps its own pages and its own counts: a change on one server reaches the
+others only after up to an hour, and someone guessing a password gets more tries. See
+[Choose where sign-ins are kept](choose-where-sign-ins-are-kept.md), the
+[performance guide](../reference/performance.md#choose-a-store) and
+[What operators must do](../security/operators.md#name-your-proxies).
+
+### Speed
+
+Pages are fast without any setup. SightPress keeps each public page ready after its first visit, and makes it again
+the moment anything on it changes, so you never clear anything after publishing. Its own pages score 90 or more for
+performance in Lighthouse on a phone. Pages for people who are signed in, members-only pages and search results are
+always made fresh, so they are a little slower.
+
+- **Pictures:** upload the picture you have, at full size. SightPress makes copies from 320 to 1,920 pixels wide and
+  each browser takes the one it needs. For a picture across the whole page, upload one at least 1,920 pixels wide.
+- **The top of the page:** put the main picture in the first blocks, and start with one large picture rather than a
+  gallery. Pictures further down load when the reader gets near them.
+- **A CDN** helps when visitors are far from your server, or the website is very busy. Put your files behind one
+  first (see [File storage](#file-storage)). A CDN may also keep pages for a short time if whoever runs the
+  installation sets `cache.shared_max_age`, for example to 60 seconds: a change may then take up to that long to
+  reach visitors.
+
+See [Keep your website fast](keep-your-site-fast.md) and the [performance guide](../reference/performance.md).
+
+### Page editors
+
+Besides the block view, people who may edit a page can write it as one document. Each editor is on until an admin
+turns it off in the **Page editors** section of **Site settings**. Turning one off changes no page.
+
+| Editor | Leave it on when | Think about |
+| --- | --- | --- |
+| **Markdown** | People write in Markdown elsewhere, or paste long text. | They learn a short notation for blocks that aren't text. |
+| **HTML** | People paste from other websites or tools that give HTML. | What isn't allowed is taken out on saving, and listed first. |
+| **Text only** | People want to correct words quickly, or find a plain text box easier. | A text block or table changed in it loses its bold, italics, colours and the language of its phrases. Turn it off if your pages mix languages. |
+
+See [Turn page editors on or off](turn-page-editors-on-or-off.md) and the
+[page editors reference](../reference/page-editors.md).
+
+### Who looks after the server
+
+Someone must be responsible for the server, not only the website. Before the website goes on the internet, they:
+
+- set up HTTPS with a certificate that renews itself, and run SightPress in production mode;
+- make the secret keys, keep a copy apart from the backups, and give every server the same `APP_SECRET`;
+- list the load balancers and CDNs in front of SightPress in `trusted_proxies`;
+- back up the databases, files and settings, and test that a backup can be restored;
+- update SightPress when a new version comes out, and run `bin/sightpress system:check` after each change.
+
+[What operators must do](../security/operators.md) explains each one.
 
 ### Look and layout
 
@@ -251,6 +312,9 @@ For every website, plan to:
 - [ ] You have tried the main tasks with a keyboard alone, and with a screen reader if you can.
 - [ ] `site:seo:check` reports no duplicate titles.
 - [ ] Whoever runs the installation has a copy of the `sites` folder, the databases and `APP_SECRET`.
+- [ ] Whoever runs the server has read [What operators must do](../security/operators.md), and
+  `bin/sightpress system:check` says "No problems found."
+- [ ] The main picture of each important page is near its top, and only the page editors you need are on.
 - [ ] The Privacy Policy has been read, completed and published, and someone knows how to answer a data request.
 - [ ] Someone is responsible for updates, and has read [Update SightPress](update-sightpress.md) and
   [Keep your website secure](keep-your-site-secure.md).

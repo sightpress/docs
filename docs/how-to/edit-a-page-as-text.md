@@ -74,3 +74,8 @@ readers may then read those words in the wrong voice. The same question lists bl
 going back to the text box; nothing is saved until you confirm.
 
 A page saved by mistake can be restored from its **Older versions**.
+
+## Every marker and rule
+
+The [page editors reference](../reference/page-editors.md#text-only) lists the whole notation, with the other two
+editors side by side, and the limits of a document.

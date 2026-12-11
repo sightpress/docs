@@ -98,4 +98,10 @@ your page. To write three colons as text, start the line with `\:::`.
 
 ## Preview
 
-Choose **Update the preview** to see the blocks as they will look, without saving.
+Choose **Update the preview** to see the blocks as they will look, without saving. The preview is only to look at: a
+contact form or a button in it can't be used.
+
+## Every marker and rule
+
+The [page editors reference](../reference/page-editors.md#markdown) lists the whole notation, with the other two
+editors side by side, and the limits of a document.

@@ -1,7 +1,7 @@
 # Update SightPress
 
 This guide shows you how to move an installation to a newer version of SightPress, keeping every website, page,
-account, menu and setting. It covers updates up to **0.6**.
+account, menu and setting. It covers updates up to **0.7**.
 
 !!! warning "Make a copy first"
 
@@ -191,6 +191,74 @@ Translations are now one file per language and one per region (see the
 `acme.en-GB.xlf` to `acme.en.xlf`, `acme.pt-PT.xlf` to `acme.pt.xlf` and so on, change each `trgLang` to match, add an
 empty `acme.en-GB.xlf` and `acme.pt-PT.xlf`, and run `vendor/bin/sightpress-translations translations:check`.
 
+## New in 0.7
+
+Follow the same steps, including updating the websites' databases (`site:migrate --all`): it adds the tables of the
+page cache and of the rate limits, and rebuilds the search indexes so search stays quick on large websites. On a large
+website this takes a little while. You don't need to run `site:search:reindex` for this update. After it:
+
+- **Pages are faster.** Public pages are kept ready after their first visit, and made again the moment anything they
+  show changes. Nobody has to clear anything. Admins see this under **Site settings → Performance**. See
+  [Clear the page cache](clear-the-page-cache.md) and the [performance guide](../reference/performance.md).
+- **A module's pages are made fresh on every visit**, as before, until the module says they may be kept. Modules made
+  for 0.6 keep working.
+- **Counts of sign-in tries, codes and forms start from zero once.** They are now kept where the page cache is
+  (`cache.store`, by default the same place as sign-ins), so every web server shares them. Nobody is signed out.
+- **Text messages stop for the day** when a website has sent 200 message parts (the new daily cap), and its admins
+  get an email. Change it with `sms.daily_cap` in `config/tenant.php`.
+- **Pages can be written as one document**, in Markdown, HTML or text only, besides the block view. The three editors
+  are on; an admin turns them off in the **Page editors** section of **Site settings**. See
+  [Turn page editors on or off](turn-page-editors-on-or-off.md).
+- **Pictures are sent at the right size for each screen**, and the admin's page list shows one level of pages at a
+  time. Nothing to set up.
+- **`composer update` may refuse a package version with a known security problem.** The skeleton now includes
+  `roave/security-advisories`, so Composer won't install it. Wait for a fixed version, or update the package that
+  needs it. `composer audit` lists the advisories.
+
+`config/tenant.php` has new optional settings. Copy them from the new skeleton if Git can't merge them, or leave them
+out to keep the defaults. Each one is described in the [tenant configuration reference](../reference/tenant-config.md):
+
+- `cache`: whether the page cache is on, where the caches and the rate limits are kept (`files` for one web server,
+  `database` or `redis` for several), how long a page is kept at most, and how long a CDN may keep it;
+- `trusted_proxies`: the load balancers, CDNs and other proxies in front of SightPress;
+- `sms.daily_cap`: the text message parts a website may send each day.
+
+`.env.example` names `CACHE_REDIS_DSN`, for a Redis server of the cache's own.
+
+!!! warning "Behind a proxy or a load balancer"
+
+    If a load balancer, a CDN or another web server in front of SightPress ends HTTPS, list it in `trusted_proxies`.
+    SightPress now believes the headers that say a visitor used HTTPS only from the proxies listed there. Without it,
+    links and cookies are made for `http://`, and every visitor seems to come from the proxy. After the update, run
+    `bin/sightpress system:check`: its *Proxies* line says which proxies are trusted, and it warns about one that
+    seems to be missing. See [What operators must do](../security/operators.md#name-your-proxies).
+
+With more than one web server, choose `database` or `redis` for `cache.store` (not `files`), and give every server the
+same `APP_SECRET`, so all of them share the page cache and the rate limits. The *Rate limits* line of
+`system:check` says where they are counted.
+
+If your web server is not the skeleton's nginx, let it compress text and keep versioned files for a year: the
+[performance guide](../reference/performance.md#php-opcache-and-workers) says what to set.
+
+### For module authors
+
+Modules made for 0.6 keep working: `sightpress/module-interface` 0.7 only adds. To let the page cache keep a module's
+public pages, require `sightpress/module-interface:^0.7`, mark the route `cacheable: true`, tag what each page shows
+with `CacheTags` and purge the tags with `PageCachePurger` when the module's content changes. `ReadCache` keeps a
+module's settings and lookups. See
+[Keep a module's pages in the page cache](../reference/module-interface.md#keep-a-modules-pages-in-the-page-cache).
+
+Ask for the HTTP client from the site's container to call another server, and declare every host the module calls:
+SightPress refuses a request to a host no feature declares, or to a private address. Log through the logger SightPress
+gives you: names, email addresses and phone numbers are hidden in the log for you.
+
+### For theme authors
+
+Write the pictures of your own templates, such as the logo, with `image_attributes()`, so they get the right size,
+`width` and `height`, and load at the right moment. Give every `<script src>` `defer` or `type="module"`:
+`theme:validate` now refuses a template with a script that holds up the page. See
+[the performance guide](../reference/performance.md#for-theme-authors).
+
 ## If something goes wrong
 
 **A website shows an error page after the update**
@@ -201,7 +269,11 @@ empty `acme.en-GB.xlf` and `acme.pt-PT.xlf`, and run `vendor/bin/sightpress-tran
 
 **`composer update` fails**
 :   Check that you are in the `skeleton` folder and that SightPress is stopped, then try again. Your websites are
-    not changed until step 4.
+    not changed until step 4. If the message names `roave/security-advisories`, a package version Composer wanted
+    to install has a known security problem: see [New in 0.7](#new-in-07).
+
+**Links start with `http://` instead of `https://`, or everyone shares one limit on sign-in tries**
+:   SightPress doesn't know the proxy in front of it. List the proxy in `trusted_proxies`: see [New in 0.7](#new-in-07).
 
 **Search finds nothing**
 :   Pages are added to the search index when they are published or changed. Run step 6 for that website to add

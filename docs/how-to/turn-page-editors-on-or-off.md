@@ -17,7 +17,7 @@ created. They give nobody new permissions: whoever may edit a page may use the e
 
 ## Turn one on or off
 
-1. In the admin panel, open **Settings**.
+1. In the admin panel, open **Site settings**.
 2. In the **Page editors** section, tick or untick:
     - **Let people edit pages as HTML**
     - **Let people edit pages as Markdown**

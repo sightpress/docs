@@ -25,7 +25,7 @@ Keys and passwords never go in this file. They come from environment variables (
 | Key | Default | What it is |
 | --- | --- | --- |
 | `cache.enabled` | `true` | The page cache: public pages kept ready after their first visit and updated the moment anything they show changes. The read cache (settings, menus, permissions) is always on. |
-| `cache.store` | the same as `session.store` | Where both caches are kept: `files` (on this web server only), `database` (pages in files on each server, what changed in each website's database, so every server sees a change) or `redis` (a Redis server, set with `CACHE_REDIS_DSN` or else `SESSION_REDIS_DSN`; needs PHP's redis extension). |
+| `cache.store` | the same as `session.store` (`database` when that is a class of your own) | Where both caches, and from 0.7 the rate limits (how many sign-in tries, codes and forms each visitor has left), are kept: `files` (on this web server only), `database` (pages in files on each server, what changed in each website's database, so every server sees a change) or `redis` (a Redis server, set with `CACHE_REDIS_DSN` or else `SESSION_REDIS_DSN`; needs PHP's redis extension). With more than one web server, choose `database` or `redis`, and give every server the same `APP_SECRET`, so the rate limits are shared. |
 | `cache.ttl` | `3600` | Seconds a page is kept at most, 60 to 45,000. Pages are also made again at once whenever they change. |
 | `cache.shared_max_age` | `0` | Seconds a CDN in front of the websites may keep a page, 0 (none) to 3,600. |
 
@@ -107,6 +107,7 @@ See [Use the AI assistant](../how-to/use-the-ai-assistant.md).
 | `sms.site_providers` | `false` | Whether a website's admins may set up a provider of their own. |
 | `sms.require_for_existing` | `false` | Whether people who already have an account must add a mobile number at their next sign-in, instead of being allowed to skip it. |
 | `sms.monthly_budget` | `1000` | Message parts a website may send each month; `0` means no limit. |
+| `sms.daily_cap` | `200` | From 0.7. Message parts a website may send each day (UTC); `0` means no daily cap. Once a website reaches it, nothing more is sent until midnight UTC and the admins who may manage text messages get an email. A website with its own provider can have its own, with `site:sms:set … --daily-cap=`. |
 | `sms.reserved_for_codes` | `50` | The part of the budget only security codes may use, so a used-up budget never locks people out. Must be smaller than the budget. |
 | `sms.countries` | the region of each website's main language | The countries numbers may be in, as two-letter codes such as `['GB', 'IE']`. |
 | `sms.limits` | see below | How many codes or messages per hour, per number (`per_number`, 3), per device (`per_client`, 10), per account (`per_account`, 5) and per website (`per_site`, 100), and number checks per day (`lookups_per_day`, 100). |

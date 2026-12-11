@@ -81,4 +81,10 @@ everything that will be taken out** and asks you to confirm. Nothing is dropped 
   [the Markdown editor](edit-a-page-as-markdown.md#a-document-without-markers).
 - A mistake saves nothing: the problems are listed at the top with their line numbers, and your text stays as you typed
   it. `&lt;sp-block&gt;` is text; an `<sp-block>` tag is always a block.
-- **Update the preview** shows the blocks as they will look, without saving.
+- **Update the preview** shows the blocks as they will look, without saving. The preview is only to look at: a
+  contact form or a button in it can't be used.
+
+## Every marker and rule
+
+The [page editors reference](../reference/page-editors.md#html) lists the whole notation, with the other two
+editors side by side, and the limits of a document.

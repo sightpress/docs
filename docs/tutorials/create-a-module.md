@@ -696,6 +696,11 @@ final class EventsModule implements ModuleInterface
 }
 ```
 
+The event pages are made fresh on every visit. From SightPress 0.7, core's own public pages are kept in the page cache
+after their first visit, but a module's pages only when its route says `cacheable: true`. To do that, tag each event
+page and purge the tag when an event changes: see
+[Keep a module's pages in the page cache](../reference/module-interface.md#keep-a-modules-pages-in-the-page-cache).
+
 ## 9. Texts
 
 Every text people read goes in the translations file, in British English first. A translator adds a file per
@@ -1266,6 +1271,8 @@ Anyone can then install it with `composer require acme/events`.
 
 - Add a setting with `$registrar->settings()`, a scheduled job with `$registrar->schedule()`, or listen to SightPress
   events (a page was published, a module was turned on) with `$registrar->subscribers()`.
+- Let the page cache keep the event pages (`cacheable: true`, `CacheTags` and `PageCachePurger`), and keep lookups
+  many requests make in the `ReadCache`: see the [module interface reference](../reference/module-interface.md#keep-a-modules-pages-in-the-page-cache).
 - Translate the texts: copy `acme_events.en-GB.xlf` to another language and change each `target`.
 - Read the README of the module template for the rules every module follows: accessible screens, plain words,
   portable migrations and as little personal data as possible.

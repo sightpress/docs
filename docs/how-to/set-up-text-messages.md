@@ -49,7 +49,8 @@ The test message arrives within a minute: "Test message from Riverside Library: 
 the command says why in plain words, for example that the key was refused or that the country isn't allowed.
 
 Admins see **Text messages** under **Site settings** in the admin panel: whether the website can send, how much of
-this month's budget is used, the latest messages (numbers partly hidden), and **Send a test message**.
+this month's budget is used, how many message parts were sent today, the latest messages (numbers partly hidden), and
+**Send a test message**.
 
 ## 4. Tell the provider where to report
 
@@ -68,13 +69,23 @@ SightPress:
 - sends at most a few codes to one number, one computer and one account each hour, and at most 100 texts a website an
   hour;
 - stops at a **monthly budget** (1,000 message parts a website by default), with a warning at 80 %. A small part of
-  it is kept for security codes, so people can still sign in when notifications have used the rest.
+  it is kept for security codes, so people can still sign in when notifications have used the rest;
+- from 0.7, stops for the day at a **daily cap** (200 message parts a website by default) until midnight UTC. The
+  admins who may manage text messages get an email, "Text messages stopped for today", and people who wanted a code
+  are asked to try again tomorrow or use their email address.
+
+If that email comes, look at the latest messages under **Text messages**. Many codes to numbers nobody knows mean
+someone is using a form of your website to send texts at your cost; the cap protects your bill. If your websites
+really need more, raise `daily_cap` in `config/tenant.php` (see below; `0` means no daily cap). A website with its
+own provider can have its own cap: run the `site:sms:set` command of step 2 again, with every option you gave it then,
+and add `--daily-cap=500`. Options you leave out are cleared, except the key.
 
 Change them in `config/tenant.php`:
 
 ```php
 'sms' => [
     'monthly_budget' => 1000,
+    'daily_cap' => 200,
     'reserved_for_codes' => 50,
     'countries' => ['GB', 'IE'],
     'limits' => ['per_number' => 3, 'per_client' => 10, 'per_account' => 5, 'per_site' => 100, 'lookups_per_day' => 100],

@@ -123,7 +123,8 @@ It ends with "No problems found." or says what to fix. With Docker, run it as
     ```
 
     With Docker, run it as `docker compose run --rm --no-deps php composer audit`. It lists any package with a
-    published security advisory, and which of its versions are affected.
+    published security advisory, and which of its versions are affected. From 0.7 the skeleton also includes
+    `roave/security-advisories`, so `composer update` refuses to install a version with a known advisory.
 
 - **Update the server too**: the operating system, PHP, the web server, the database and the Docker images
   (`docker compose build --pull`).
@@ -148,10 +149,17 @@ You don't need to set anything up, with two exceptions:
   addresses (including the cloud metadata address `169.254.169.254`), shared and multicast addresses, and IPv6
   addresses that carry one of them. Put your own services, such as storage, in `no_proxy`.
 
+When SightPress refuses a request, the message says which host and why, for example "The request to example.net was
+refused: no service the site uses declares this address." Set up and turn on the feature that needs the address, or,
+for a module, ask its author to declare it.
+
 ## Logs
 
 SightPress hides email addresses, phone numbers, internet addresses and names in its own log, as `[email]`, `[phone]`,
-`[ip]` and `[name]`. Your web server's log still has internet addresses. Keep logs for a short time and limit who can
+`[ip]` and `[name]`, values from database errors as `[value]` and passwords and keys as `[secret]`. Error pages and the
+command line tool hide them the same way. To find the person behind an error, look up its time and address in the
+website's audit log. Only with `APP_DEBUG=1`, on a computer you trust, do error pages show the details. Your web
+server's log still has internet addresses. Keep logs for a short time and limit who can
 read them: see [Web server and application logs](../privacy/for-operators.md#web-server-and-application-logs).
 
 ## If something goes wrong

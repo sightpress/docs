@@ -25,7 +25,9 @@ In the page editor, the **Place in the site** section has these buttons:
 - **Move up** and **Move down** change the order of pages at the same level, for example in a menu of pages.
 - **Move under the page before it** puts the page one level down, under the page just above it.
 - **Move out to the level above** puts the page one level up.
-- **Move to**: choose **The top level of the site** or any other page in the list, then choose **Move the page**.
+- **Move to**: choose **The top level of the site** or a page in the list, then choose **Move the page**. The list
+  only has the pages at the top level. To move the page under another one, first type part of that page's title
+  under **Find where to move it** and choose **Find pages**: **Move to** then lists up to 20 pages that match.
 
 After each move, a message says where the page is now, and focus stays in the section. Pages under it move with it,
 and every old address leads to the new one.

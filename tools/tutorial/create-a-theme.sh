@@ -32,6 +32,6 @@ php "$here/edit.php" sidebar
 # 6. Check it; 7. preview it.
 composer check
 composer preview
-grep -F '<h1>Harbour</h1>' build/theme-preview/acme-harbour/index.html
+grep -E '<h1( class="block-hero__heading")?>Harbour</h1>' build/theme-preview/acme-harbour/index.html
 grep -F 'made with the Harbour theme.' build/theme-preview/acme-harbour/index.html
 echo "The tutorial's theme passes."

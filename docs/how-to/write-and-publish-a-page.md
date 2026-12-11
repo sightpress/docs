@@ -13,11 +13,20 @@ You need an account on the website with the role contributor, editor or admin. S
 3. In **Title**, type the page's title, for example `Book club`. You can change it later.
 4. In **Put it under**, choose where the page belongs. Choose **None: a top-level page** for a page of its own, or
    another page to put it under that one. A page under "About us" gets an address such as `/about/book-club`.
+   The list only has the pages at the top level. To put the page deeper, first type part of that page's title under
+   **Find the page it goes under** and choose **Find pages**: the list then has up to 20 pages that match.
 5. Leave **Layout** on **Standard page**. **Home page** shows the title and summary as a large introduction.
 6. Choose **Start the page**. You should see the message "“Book club” has been started as a draft. Add its content,
    then save it." and the heading **Edit “Book club”**.
 
 A new page is a **draft**: nobody else sees it until it is published.
+
+!!! tip "Start a page where it belongs"
+
+    The **Pages** list shows one level of the website at a time, 50 pages at a time. Each page says how many pages
+    are under it, with a link to them, and a trail at the top (*Where you are in the site*) leads back up. Inside a
+    level, **Start a new page under “…”** starts a page there, with **Put it under** already chosen. To find a page
+    by its title, state or author, use **Find pages**.
 
 ## Add the content
 

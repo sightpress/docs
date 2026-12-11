@@ -99,6 +99,65 @@ foreach ($registrar->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
     $out .= sprintf("| `%s()` | %s |\n", $method->getName(), $cell($text));
 }
 
+$out .= <<<'MD'
+
+## Keep a module's pages in the page cache
+
+Since 0.7, SightPress keeps public pages ready after their first visit (see the
+[performance guide](performance.md)). **Nothing a module renders is kept unless its route says so**, so a module made
+for 0.6 works as before: its pages are made fresh on every visit. To let the page cache keep a route's pages:
+
+1. Mark the route `cacheable`. Only a public `GET` route can be: for a route with a `permission`, one under
+   `/admin` or one without `GET`, `Route` throws an `InvalidValueException` that says why.
+
+    ```php
+    $registrar->routes()->add(new Route('acme.events.show', '/events/{slug}', PublicHandler::class, cacheable: true));
+    ```
+
+    The answer must be the same for every visitor without a session. SightPress never keeps an answer to someone who
+    is signed in, one that sets a cookie or says `private` or `no-store`, or one to a request with a query string.
+
+2. Tag what the page shows, in the handler. A tag is a kind and an id joined by a colon. SightPress adds
+   `module:<id>` to every answer of the module's routes itself.
+
+    ```php
+    use SightPress\Module\Cache\CacheTags;
+
+    CacheTags::of($request)->add('acme_event:' . $event->id, CacheTags::page(12));
+    ```
+
+    `CacheTags::page()`, `CacheTags::menu()` and `CacheTags::module()` make SightPress's own tags; the kinds it
+    uses are `page`, `menu`, `media`, `settings`, `profile`, `theme` and `module`.
+
+3. Purge when the module's content changes, with `PageCachePurger` from the site's container. It drops the pages
+   before it returns, on every server that shares the cache, and SightPress sends the `PageCachePurged` event.
+
+    ```php
+    $purger->purgeTags('acme_event:' . $event->id);              // the pages that showed this event
+    $purger->purgeTags(CacheTags::module('acme.events'));         // every page the module made
+    $purger->purgeSite();                                         // the whole website
+    ```
+
+SightPress already purges what it changes itself: pages, menus, settings, the theme, features turned on or off,
+languages, redirects and media. Turning a module off drops everything it made.
+
+**The read cache.** `ReadCache`, from the site's container, keeps the answer to a question many requests ask and that
+rarely changes, per website and per module, so it is read from the database once. Never keep personal data in it,
+or anything that depends on who asks.
+
+```php
+use SightPress\Module\Cache\ReadCache;
+
+$next = $cache->get('acme.events', 'next_event', fn (): ?array => $this->events->next(), ['acme_event:list']);
+$cache->delete('acme.events', 'next_event');   // after saving what it was read from
+$cache->clear('acme.events');                  // every entry of the module
+```
+
+An entry is dropped when one of its tags is purged, when the module's tag is, and after `$ttl` seconds when you give
+one (the fifth argument).
+
+MD;
+
 $out .= "\n## Events\n\nA module listens to an event with `\$registrar->subscribers()`. Events are in `SightPress\\Module\\Event`; ";
 $out .= "values that core keeps as enums travel as strings.\n\n| Event | When | Fields |\n| --- | --- | --- |\n";
 foreach ($areas['Event'] ?? [] as $name) {

@@ -8,12 +8,14 @@ waiting for downloads.
 
     You can create a website with ready-made pages, write, schedule and publish pages with blocks such as tables,
     questions and answers, code examples and a hero, put details such as your phone number in the text, translate
-    pages into other languages, upload pictures and other files, invite people or let them sign up, make pages
+    pages into other languages, write a whole page as Markdown, HTML or plain text, upload pictures and other files,
+    invite people or let them sign up, make pages
     members-only, search the website, read its visitor statistics, turn features on or off, change its theme, colours
     and page layouts, add captions and transcripts, keep files in the cloud, and set up an optional AI assistant with
     your own key. People can download their data and delete their account, the Privacy Policy is written from what
     the website keeps, and the admin panel speaks English, Portuguese, Spanish, French, German and Italian, each with
-    its regions. Running SightPress on a public server is not covered yet.
+    its regions. Pages are fast without any setup, and accounts are protected against password guessing. Running
+    SightPress on a public server is not covered yet.
 
 ## What you need
 
@@ -167,7 +169,7 @@ The copied file also turns on the test e-mail inbox, which catches every e-mail 
 
     ```text
     Getting the SQLite file /app/sites/demo.sqlite ready…
-    Ran 38 database migrations.
+    Ran 42 database migrations.
     Created the account of the first admin, Ada Lovelace (ada@example.org).
     Set up the roles admin, editor, contributor and member.
     Gave the first admin the admin role.
@@ -248,17 +250,29 @@ your account are kept.
 
 ## What to do next
 
-To try what came with version 0.6:
+To try what came with version 0.7:
 
-- **Your data:** in the admin panel, choose **My account**, then [download your data](how-to/download-your-data.md)
-  or [delete your account](how-to/delete-your-account.md). As the admin, see
-  [Choose how long data is kept](how-to/choose-how-long-data-is-kept.md) and
-  [Review your privacy policy](how-to/review-your-privacy-policy.md).
-- **New blocks:** [add a table](how-to/add-a-table.md), [questions and answers](how-to/add-questions-and-answers.md) or
-  [a code example](how-to/add-a-code-example.md) to a page, and
-  [insert site details](how-to/insert-site-details.md) such as your phone number in its text.
-- **Languages:** [choose your language and region](how-to/choose-your-language-and-region.md) for the admin panel,
-  and see [how dates and numbers follow the language](how-to/dates-and-numbers.md).
+- **Write a page as one document:** open a page in the admin panel and, under **Edit as**, choose **Markdown**,
+  **HTML** or **Text only (no formatting)**. You see the whole page as text, and saving turns it back into blocks. See
+  [Edit a page as Markdown](how-to/edit-a-page-as-markdown.md), [as HTML](how-to/edit-a-page-as-html.md) or
+  [as text only](how-to/edit-a-page-as-text.md). As the admin, you can
+  [turn each editor on or off](how-to/turn-page-editors-on-or-off.md).
+- **Fast pages that update at once:** SightPress keeps each public page ready after its first visit, so the next
+  visitors get it straight away. When you publish or change something, visitors see the new version at once: you
+  never need to clear anything. Pictures are sent at the right size for each screen. See
+  [Keep your website fast](how-to/keep-your-site-fast.md), and **Site settings → Performance** in the admin panel.
+- **Your account stays safe:** after a few wrong passwords or codes, SightPress asks you to wait a few minutes, so
+  nobody can guess their way in. With text messages set up, you can also ask for a code before important changes. See
+  [Keep your website secure](how-to/keep-your-site-secure.md).
+- **Large websites:** the **Pages** list shows one level at a time, so it stays quick with thousands of pages. To put
+  a new page deep in the website, find the page it goes under by its title. See
+  [Write and publish a page](how-to/write-and-publish-a-page.md).
+
+Version 0.6 brought your data ([download it](how-to/download-your-data.md) or
+[delete your account](how-to/delete-your-account.md) from **My account**), blocks such as
+[tables](how-to/add-a-table.md), [questions and answers](how-to/add-questions-and-answers.md) and
+[code examples](how-to/add-a-code-example.md), [site details in text](how-to/insert-site-details.md), and
+[a language and region](how-to/choose-your-language-and-region.md) for the admin panel.
 
 The [how-to guides](how-to/index.md) show you how to write and publish pages, add a language and translate a page,
 schedule, move or restore pages, make a site members-only, let people sign up, turn features on or off, search the
