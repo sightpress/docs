@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/sightpress/docs/compare/0.7.0...0.7.1) (2026-12-12)
+
+
+### Documentation
+
+* supported versions after the 0.7.0 release ([#66](https://github.com/sightpress/docs/issues/66)) ([a3014c7](https://github.com/sightpress/docs/commit/a3014c757429b79109a56d403f31d557062b6957))
+
 ## [0.7.0](https://github.com/sightpress/docs/compare/0.6.1...0.7.0) (2026-12-12)
 
 
