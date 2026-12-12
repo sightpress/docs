@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.7.0](https://github.com/sightpress/docs/compare/0.6.1...0.7.0) (2026-12-12)
+
+
+### Documentation
+
+* 0.7 reference, page editors notation, New in 0.7 and the guides (Q-3) ([#65](https://github.com/sightpress/docs/issues/65)) ([1276fbb](https://github.com/sightpress/docs/commit/1276fbb6978c5edc9f3516043c0a3988f5f010d4))
+* how to edit a page as Markdown, HTML or text only, and turn the page editors on or off (PE-4) ([#59](https://github.com/sightpress/docs/issues/59)) ([f496dec](https://github.com/sightpress/docs/commit/f496dec610c5917e9a7971abc90c0b8f715a8135))
+* performance guide, keep your website fast and clear the page cache (H-2.10) ([#62](https://github.com/sightpress/docs/issues/62)) ([93a7686](https://github.com/sightpress/docs/commit/93a768622339b7ef0b17a39960e9c14b6932624d))
+* security model, what operators must do, how to report a problem (H-1.10) ([#63](https://github.com/sightpress/docs/issues/63)) ([40fd7e1](https://github.com/sightpress/docs/commit/40fd7e19704fac0f2aacb0fad146abb017a3571b))
+
+
+### Miscellaneous
+
+* release 0.7.0 with core and skeleton ([667903d](https://github.com/sightpress/docs/commit/667903d7e5c070c60e12ba687da99ec4e873ed2e))
+
 ## [0.6.1](https://github.com/sightpress/docs/compare/0.6.0...0.6.1) (2026-12-05)
 
 
