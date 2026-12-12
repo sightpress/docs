@@ -15,19 +15,18 @@ it before you report a problem, and keep your installation on it.
 
 | Package | Versioned | Latest release | Gets security fixes |
 | --- | --- | --- | --- |
-| `core` | with `skeleton` and `docs` | 0.6.0 | 0.6.x |
-| `skeleton` | with `core` and `docs` | 0.6.0 | 0.6.x |
-| `docs` | with `core` and `skeleton` | 0.6.1 | 0.6.x |
+| `core` | with `skeleton` and `docs` | 0.7.0 | 0.7.x |
+| `skeleton` | with `core` and `docs` | 0.7.0 | 0.7.x |
+| `docs` | with `core` and `skeleton` | 0.7.1 | 0.7.x |
 | `module-interface` | on its own (strict semantic versioning) | 0.7.0 | 0.7.x |
-| `theme-interface` | on its own (strict semantic versioning) | 0.4.0 | 0.4.x |
-| `theme-default` | on its own | 0.4.0 | 0.4.x |
-| `module-template` | on its own | 0.2.0 | 0.2.x |
-| `theme-template` | on its own | 0.2.1 | 0.2.x |
+| `theme-interface` | on its own (strict semantic versioning) | 0.4.1 | 0.4.x |
+| `theme-default` | on its own | 0.5.0 | 0.5.x |
+| `module-template` | on its own | 0.3.0 | 0.3.x |
+| `theme-template` | on its own | 0.3.0 | 0.3.x |
 | Any older version | | | No: update to the latest release |
 
-Version 0.7 of `core`, `skeleton` and `docs` is coming. Once it is out, it takes the place of 0.6 in this table, and
-0.6 gets no more fixes. This page is updated with every release, and from 1.0 on it will say for how long each version
-gets fixes.
+Version 0.7 of `core`, `skeleton` and `docs` came out on 12 December 2026, so 0.6 gets no more fixes. This page is
+updated with every release, and from 1.0 on it will say for how long each version gets fixes.
 
 ## How a fix is released
 
