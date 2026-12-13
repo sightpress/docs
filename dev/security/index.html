@@ -3384,7 +3384,7 @@ you must do yourself. It is for:</p>
 <tr>
 <td>A module</td>
 <td>Code that runs inside SightPress, through the module contract</td>
-<td>Only what the contract gives: routes, blocks, database tables and events</td>
+<td>As much as SightPress itself: install only modules you trust</td>
 </tr>
 <tr>
 <td>A theme</td>
@@ -3411,7 +3411,8 @@ you must do yourself. It is for:</p>
    token, include the website they were made for, and work for no other.</li>
 <li><strong>Modules use the contract only.</strong> A module adds routes, blocks, tables and listeners through the module
    contract. SightPress checks each route's permission itself, and a module that is off answers "not found". A
-   module that fails to load is skipped, and the websites keep working.</li>
+   module that fails to load is skipped, and the websites keep working. A module only gets the services it may use,
+   but that guards against mistakes, not against a module written to do harm: a module is trusted code.</li>
 <li><strong>Themes are checked before use.</strong> A theme can't load anything from another server, and SightPress hands it
    text that is already made safe.</li>
 <li><strong>Files leave through signed links.</strong> Files that aren't public are only sent with a link that is signed for that
@@ -3476,7 +3477,8 @@ you must do yourself. It is for:</p>
   without following redirects;</li>
 <li>hides personal data in everything written to the log.</li>
 </ul>
-<p>These stay your job:</p>
+<p>Your module runs with the same access as SightPress. Operators install it only if they trust you, so keep it worth
+that trust. These stay your job:</p>
 <ul>
 <li>give every route that isn't meant for everyone a permission, and check that a person may act on the item they
   asked for, not only that they may use the route;</li>
