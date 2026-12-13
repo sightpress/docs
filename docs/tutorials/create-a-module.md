@@ -696,6 +696,14 @@ final class EventsModule implements ModuleInterface
 }
 ```
 
+!!! note "Service scoping guards against mistakes, not against harm"
+
+    A module's services only get the services it may use: its own, core's, and the public ones of the modules it
+    requires. This keeps modules from depending on each other's inner parts by mistake. It isn't a security boundary:
+    a module is PHP code that runs with the same access as SightPress. That is why operators install only modules they
+    trust, as with any Composer package. Earn that trust: keep your module small, say what it does, and fix problems
+    quickly.
+
 The event pages are made fresh on every visit. From SightPress 0.7, core's own public pages are kept in the page cache
 after their first visit, but a module's pages only when its route says `cacheable: true`. To do that, tag each event
 page and purge the tag when an event changes: see

@@ -41,7 +41,7 @@ SightPress trusts each kind of person or service only with what it needs.
 | A visitor | Public pages, search, the contact form, the sign-in and sign-up pages | Nothing |
 | Contributor, editor, admin | The admin panel, as far as their [role](../reference/roles-and-permissions.md) allows | Their own work (contributor), the content (editor), one website (admin) |
 | The operator | The command line tool, the configuration files and the server | The whole installation |
-| A module | Code that runs inside SightPress, through the module contract | Only what the contract gives: routes, blocks, database tables and events |
+| A module | Code that runs inside SightPress, through the module contract | As much as SightPress itself: install only modules you trust |
 | A theme | Page layouts, styles, pictures and colour tokens | How pages look; a theme has no PHP code |
 | An AI service | The text the assistant sends it | That text only; its answers are treated as untrusted |
 | A text message service | Mobile numbers and the text of messages | Those numbers; what it sends back is checked first |
@@ -54,7 +54,8 @@ SightPress trusts each kind of person or service only with what it needs.
    token, include the website they were made for, and work for no other.
 3. **Modules use the contract only.** A module adds routes, blocks, tables and listeners through the module
    contract. SightPress checks each route's permission itself, and a module that is off answers "not found". A
-   module that fails to load is skipped, and the websites keep working.
+   module that fails to load is skipped, and the websites keep working. A module only gets the services it may use,
+   but that guards against mistakes, not against a module written to do harm: a module is trusted code.
 4. **Themes are checked before use.** A theme can't load anything from another server, and SightPress hands it
    text that is already made safe.
 5. **Files leave through signed links.** Files that aren't public are only sent with a link that is signed for that
@@ -123,7 +124,8 @@ SightPress does this for you:
   without following redirects;
 - hides personal data in everything written to the log.
 
-These stay your job:
+Your module runs with the same access as SightPress. Operators install it only if they trust you, so keep it worth
+that trust. These stay your job:
 
 - give every route that isn't meant for everyone a permission, and check that a person may act on the item they
   asked for, not only that they may use the route;

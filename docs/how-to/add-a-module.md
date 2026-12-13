@@ -12,6 +12,13 @@ on or off for a website is done by one of its **admins**.
     For safety, modules are never uploaded through the website. They are installed on the server with Composer, the
     same way as SightPress itself and its themes.
 
+!!! warning "Install only modules you trust"
+
+    A module is code that runs inside SightPress, with the same access to the server, the files and every website's
+    data as SightPress itself. SightPress keeps a module to its own services, but that only stops mistakes. It doesn't
+    stop a module that is written to do harm. So treat a module like any other Composer package: install it only if
+    you trust its author, and keep it up to date.
+
 ## Before you start
 
 - You need the name of the module's package, for example `acme/events`.
