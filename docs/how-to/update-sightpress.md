@@ -240,6 +240,14 @@ same `APP_SECRET`, so all of them share the page cache and the rate limits. The 
 If your web server is not the skeleton's nginx, let it compress text and keep versioned files for a year: the
 [performance guide](../reference/performance.md#php-opcache-and-workers) says what to set.
 
+### 0.7.1
+
+If you already updated to 0.7.0, update to 0.7.1 the same way and run `site:migrate --all` again. Websites that were
+made before 0.7.0 never gave their admins the new permission for **Site settings → Performance**, so admins couldn't
+open it and didn't see it in the menu. From 0.7.1, `site:migrate` gives every website the permissions a new version
+adds, even when there were no tables to update, and says which ones it added. Permissions an admin took away from a
+role stay away.
+
 ### For module authors
 
 Modules made for 0.6 keep working: `sightpress/module-interface` 0.7 only adds. To let the page cache keep a module's
@@ -263,6 +271,10 @@ Write the pictures of your own templates, such as the logo, with `image_attribut
 
 **A website shows an error page after the update**
 :   Its database tables are older than the code. Run `site:migrate` for it (step 5) and read the message it prints.
+
+**Admins can't open Site settings → Performance, or it isn't in the menu**
+:   The website was made before 0.7.0. Update to 0.7.1 or later and run `site:migrate --all` again: see
+    [0.7.1](#071).
 
 **An error says `config/sites.php` uses an older format version**
 :   Run `site:registry:upgrade` (step 4).
