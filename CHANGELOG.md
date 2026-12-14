@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.2](https://github.com/sightpress/docs/compare/0.7.1...0.7.2) (2026-12-14)
+
+
+### Documentation
+
+* core 0.7.1, run site:migrate again so admins of older websites reach Performance ([#70](https://github.com/sightpress/docs/issues/70)) ([b9a330e](https://github.com/sightpress/docs/commit/b9a330e2fe5a926d09eeddef8aecdd27cbff3711))
+* modules are trusted code (H-1.2) ([#68](https://github.com/sightpress/docs/issues/68)) ([0f84194](https://github.com/sightpress/docs/commit/0f841940fe9f879115f1f33c38de33ebc4e26086))
+
 ## [0.7.1](https://github.com/sightpress/docs/compare/0.7.0...0.7.1) (2026-12-12)
 
 
