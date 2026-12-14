@@ -1904,6 +1904,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#071" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.7.1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#for-module-authors_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3501,6 +3512,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#071" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.7.1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#for-module-authors_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3777,6 +3799,12 @@ same <code>APP_SECRET</code>, so all of them share the page cache and the rate l
 <code>system:check</code> says where they are counted.</p>
 <p>If your web server is not the skeleton's nginx, let it compress text and keep versioned files for a year: the
 <a href="../../reference/performance/#php-opcache-and-workers">performance guide</a> says what to set.</p>
+<h3 id="071">0.7.1<a class="headerlink" href="#071" title="Link to this section">&para;</a></h3>
+<p>If you already updated to 0.7.0, update to 0.7.1 the same way and run <code>site:migrate --all</code> again. Websites that were
+made before 0.7.0 never gave their admins the new permission for <strong>Site settings → Performance</strong>, so admins couldn't
+open it and didn't see it in the menu. From 0.7.1, <code>site:migrate</code> gives every website the permissions a new version
+adds, even when there were no tables to update, and says which ones it added. Permissions an admin took away from a
+role stay away.</p>
 <h3 id="for-module-authors_2">For module authors<a class="headerlink" href="#for-module-authors_2" title="Link to this section">&para;</a></h3>
 <p>Modules made for 0.6 keep working: <code>sightpress/module-interface</code> 0.7 only adds. To let the page cache keep a module's
 public pages, require <code>sightpress/module-interface:^0.7</code>, mark the route <code>cacheable: true</code>, tag what each page shows
@@ -3795,6 +3823,9 @@ gives you: names, email addresses and phone numbers are hidden in the log for yo
 <dl>
 <dt><strong>A website shows an error page after the update</strong></dt>
 <dd>Its database tables are older than the code. Run <code>site:migrate</code> for it (step 5) and read the message it prints.</dd>
+<dt><strong>Admins can't open Site settings → Performance, or it isn't in the menu</strong></dt>
+<dd>The website was made before 0.7.0. Update to 0.7.1 or later and run <code>site:migrate --all</code> again: see
+<a href="#071">0.7.1</a>.</dd>
 <dt><strong>An error says <code>config/sites.php</code> uses an older format version</strong></dt>
 <dd>Run <code>site:registry:upgrade</code> (step 4).</dd>
 <dt><strong><code>composer update</code> fails</strong></dt>
