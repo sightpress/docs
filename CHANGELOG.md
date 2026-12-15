@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.3](https://github.com/sightpress/docs/compare/0.7.2...0.7.3) (2026-12-15)
+
+
+### Documentation
+
+* core 0.7.2 and skeleton 0.7.1 security hardening in the update guide ([#71](https://github.com/sightpress/docs/issues/71)) ([10249bd](https://github.com/sightpress/docs/commit/10249bd25829d160e1ada0f2f594ce6ef62a2ce1))
+
 ## [0.7.2](https://github.com/sightpress/docs/compare/0.7.1...0.7.2) (2026-12-14)
 
 
