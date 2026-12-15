@@ -248,6 +248,20 @@ open it and didn't see it in the menu. From 0.7.1, `site:migrate` gives every we
 adds, even when there were no tables to update, and says which ones it added. Permissions an admin took away from a
 role stay away.
 
+### 0.7.2
+
+Core 0.7.2 and skeleton 0.7.1 are security hardening found in our own review. Update the usual way; there is nothing
+else to run.
+
+- `system:check` warns when `APP_DEBUG` is on in production, or when `APP_SECRET` is easy to guess (for example one
+  character repeated). The warning doesn't fail the check, and the secret is never printed. If you see it, turn
+  debug mode off or make a new random secret, and give every web server the same one.
+- Only the theme files SightPress serves are published: CSS, JavaScript, SVG, PNG, JPEG, WebP, icons and WOFF2
+  fonts, and no hidden files. The skeleton's nginx sends those with the same headers as core does. If a theme of
+  yours used another file type, such as GIF or TTF, convert it to one of these.
+- Rate limits and phone number hashes refuse to work without a key, instead of using a fixed one.
+- The AI assistant's help answers point to the documentation of this release.
+
 ### For module authors
 
 Modules made for 0.6 keep working: `sightpress/module-interface` 0.7 only adds. To let the page cache keep a module's

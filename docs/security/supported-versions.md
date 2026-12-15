@@ -15,9 +15,9 @@ it before you report a problem, and keep your installation on it.
 
 | Package | Versioned | Latest release | Gets security fixes |
 | --- | --- | --- | --- |
-| `core` | with `skeleton` and `docs` | 0.7.1 | 0.7.x |
-| `skeleton` | with `core` and `docs` | 0.7.0 | 0.7.x |
-| `docs` | with `core` and `skeleton` | 0.7.2 | 0.7.x |
+| `core` | with `skeleton` and `docs` | 0.7.2 | 0.7.x |
+| `skeleton` | with `core` and `docs` | 0.7.1 | 0.7.x |
+| `docs` | with `core` and `skeleton` | 0.7.3 | 0.7.x |
 | `module-interface` | on its own (strict semantic versioning) | 0.7.0 | 0.7.x |
 | `theme-interface` | on its own (strict semantic versioning) | 0.4.1 | 0.4.x |
 | `theme-default` | on its own | 0.5.0 | 0.5.x |
@@ -26,7 +26,8 @@ it before you report a problem, and keep your installation on it.
 | Any older version | | | No: update to the latest release |
 
 Version 0.7 of `core`, `skeleton` and `docs` came out on 12 December 2026, so 0.6 gets no more fixes. Core 0.7.1
-came out on 14 December 2026, with docs 0.7.2. This page is updated with every release, and from 1.0 on it will say
+came out on 14 December 2026, with docs 0.7.2, and core 0.7.2 and skeleton 0.7.1 on 15 December 2026, with docs
+0.7.3. This page is updated with every release, and from 1.0 on it will say
 for how long each version gets fixes.
 
 ## How a fix is released
