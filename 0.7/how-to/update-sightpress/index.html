@@ -1915,6 +1915,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#072" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.7.2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#for-module-authors_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3523,6 +3534,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#072" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.7.2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#for-module-authors_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3805,6 +3827,19 @@ made before 0.7.0 never gave their admins the new permission for <strong>Site se
 open it and didn't see it in the menu. From 0.7.1, <code>site:migrate</code> gives every website the permissions a new version
 adds, even when there were no tables to update, and says which ones it added. Permissions an admin took away from a
 role stay away.</p>
+<h3 id="072">0.7.2<a class="headerlink" href="#072" title="Link to this section">&para;</a></h3>
+<p>Core 0.7.2 and skeleton 0.7.1 are security hardening found in our own review. Update the usual way; there is nothing
+else to run.</p>
+<ul>
+<li><code>system:check</code> warns when <code>APP_DEBUG</code> is on in production, or when <code>APP_SECRET</code> is easy to guess (for example one
+  character repeated). The warning doesn't fail the check, and the secret is never printed. If you see it, turn
+  debug mode off or make a new random secret, and give every web server the same one.</li>
+<li>Only the theme files SightPress serves are published: CSS, JavaScript, SVG, PNG, JPEG, WebP, icons and WOFF2
+  fonts, and no hidden files. The skeleton's nginx sends those with the same headers as core does. If a theme of
+  yours used another file type, such as GIF or TTF, convert it to one of these.</li>
+<li>Rate limits and phone number hashes refuse to work without a key, instead of using a fixed one.</li>
+<li>The AI assistant's help answers point to the documentation of this release.</li>
+</ul>
 <h3 id="for-module-authors_2">For module authors<a class="headerlink" href="#for-module-authors_2" title="Link to this section">&para;</a></h3>
 <p>Modules made for 0.6 keep working: <code>sightpress/module-interface</code> 0.7 only adds. To let the page cache keep a module's
 public pages, require <code>sightpress/module-interface:^0.7</code>, mark the route <code>cacheable: true</code>, tag what each page shows
