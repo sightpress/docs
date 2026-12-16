@@ -11,6 +11,9 @@ it before you report a problem, and keep your installation on it.
   numbers differ from core's.
 - **`theme-default`, `module-template` and `theme-template` are versioned on their own** too.
 
+What a patch or a minor may change, and which parts of SightPress you can rely on, is explained in
+[Versions and what they promise](../reference/versioning.md).
+
 ## Supported versions
 
 | Package | Versioned | Latest release | Gets security fixes |
