@@ -58,6 +58,8 @@ followed [Getting started](../getting-started.md), so SightPress is downloaded a
 ## Running SightPress
 
 - [Update SightPress](update-sightpress.md) to a newer version, keeping every website.
+- [Back up your websites](back-up-your-websites.md), and put a copy back.
+- [Roll back an update](roll-back-an-update.md) that went wrong.
 - [Set up text messages](set-up-text-messages.md): a provider, the limits that protect you, and the budget.
 - [Keep your files in the cloud](keep-files-in-the-cloud.md): AWS, Cloudflare or another service, with a CDN.
 - [Upload large files](upload-large-files.md): send big files in parts, and pause, resume or cancel.
