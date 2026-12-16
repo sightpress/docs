@@ -9,6 +9,10 @@ account, menu and setting. It covers updates up to **0.7**.
     every website's database if it isn't an SQLite file in `sites`. Without the `APP_SECRET` from `.env`, SightPress
     can't open the websites' databases.
 
+A patch release, such as 0.7.1 to 0.7.2, never asks you to change anything you rely on. A new minor, such as 0.7 to
+0.8, may: its section below says what to do. [Versions and what they promise](../reference/versioning.md) explains
+what each kind of release may change.
+
 ## Update
 
 Type these commands in the `skeleton` folder.

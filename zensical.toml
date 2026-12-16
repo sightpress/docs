@@ -116,6 +116,7 @@ nav = [
     { "Tenant configuration" = "reference/tenant-config.md" },
     { "Performance guide" = "reference/performance.md" },
     { "Translations" = "reference/translations.md" },
+    { "Versions and what they promise" = "reference/versioning.md" },
   ] },
 ]
 
