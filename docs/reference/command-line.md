@@ -112,6 +112,14 @@ bin/sightpress site:db:change demo --db=postgresql://user:password@db.internal:5
 bin/sightpress site:enable demo
 ```
 
+## Update SightPress
+
+| Command | What it does |
+| --- | --- |
+| `upgrade [--dry-run] [--yes] [--site=<slug>] [--skip-check] [--stop-on-error]` | Takes every website to the installed version after `composer update`, in one run: checks PHP, its extensions and `system:check`; upgrades `config/sites.php`; then for each website with something to do, maintenance mode on, its database migrations and new permissions, its search index if the index changed, its page cache; then the themes' files; then the new version in each website's database and audit log, and maintenance mode off. A website that fails stays in maintenance mode and the others go on (`--stop-on-error` stops at the first one). Running it again changes nothing. `--dry-run` lists what each website needs, by migration, and changes nothing. Without `--yes` (which says you made a copy) it stops after the checks with a reminder. `--skip-check` leaves out `system:check` only. Exit codes: 0 done or nothing to do, 1 a website or a step failed, 2 wrong options or no `--yes`, 3 the checks found a problem and nothing changed. See [Update SightPress](../how-to/update-sightpress.md). |
+| `maintenance:on [--site=<slug>] [--message=<text>] [--drain]` | Puts every website (or one) in maintenance mode: every address answers a page saying it is being updated (503, "come back in 5 minutes", never kept or indexed), with your message added. Nobody can sign in or change anything until `maintenance:off`. With several web servers, every one of them shows it straight away. `--drain` also makes this server's health check fail, so a load balancer stops sending it visitors. Recorded in each website's audit log. |
+| `maintenance:off [--site=<slug>]` | Ends maintenance mode for every website (or one) and clears its page cache. Without `--site`, it also ends `--drain`. Recorded in each website's audit log. |
+
 ## Caches
 
 | Command | What it does |

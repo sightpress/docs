@@ -1,61 +1,84 @@
 # Update SightPress
 
-This guide shows you how to move an installation to a newer version of SightPress, keeping every website, page,
-account, menu and setting. It covers updates up to **0.7**.
+This guide is for whoever looks after a SightPress installation. It shows you how to move it to a newer version of
+SightPress, keeping every website, page, account, menu and setting. It covers updates up to **0.8**. An update
+usually takes a few minutes, during which visitors see a page saying the website is being updated.
 
 !!! warning "Make a copy first"
 
-    Before you update, make a copy of the `skeleton` folder, including the `sites` folder and the `.env` file, and of
-    every website's database if it isn't an SQLite file in `sites`. Without the `APP_SECRET` from `.env`, SightPress
-    can't open the websites' databases.
+    There is no undo button for an update: the way back is the copy you make before it. Follow
+    [Back up your websites](back-up-your-websites.md) first: every website's database, the `sites` folder, the
+    `.env` file and the `config` folder. Without the `APP_SECRET` from `.env`, SightPress can't open the websites'
+    databases. If an update goes wrong, see [Roll back an update](roll-back-an-update.md).
 
 ## Update
 
-Type these commands in the `skeleton` folder.
+Type these commands in the `skeleton` folder. On a server without Docker, leave out `docker compose exec php` and
+run the commands as the user the web server runs SightPress as.
 
-1. Stop SightPress: press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the window where it runs, or type `docker compose down`.
-2. Get the new skeleton:
+1. Make a copy, as above.
+2. Put every website in maintenance mode, so nobody changes anything while the update runs:
+
+    ```sh
+    docker compose exec php bin/sightpress maintenance:on
+    ```
+
+    You should see one line per website saying maintenance mode is on. Visitors now get a page saying the website is
+    being updated and will be back shortly. If you are updating from 0.7 or earlier, this command doesn't exist yet:
+    stop SightPress instead (`docker compose down`), and in the steps below type `docker compose run --rm php` instead
+    of `docker compose exec php`.
+
+3. Get the new skeleton and the new version of SightPress:
 
     ```sh
     git pull
+    docker compose exec php composer update
     ```
 
     If Git says that your changes to `config/tenant.php` or another file would be overwritten, see
     [New settings in 0.3](#new-settings-in-03) and copy the new parts in by hand.
 
-3. Get the new version of SightPress itself:
+4. See what the update will do, without changing anything:
 
     ```sh
-    docker compose run --rm --no-deps php composer update
+    docker compose exec php bin/sightpress upgrade --dry-run
     ```
 
-4. Update the list of websites to the new format (from 0.4 on, it can hold each website's upload limits):
+    You should see one line per website with the database migrations it needs and the other steps, or
+    "Everything is up to date".
+
+5. Update every website:
 
     ```sh
-    docker compose run --rm --no-deps php bin/sightpress site:registry:upgrade
+    docker compose exec php bin/sightpress upgrade --yes
     ```
 
-    You should see that the file was upgraded, or that there is nothing to do. The old file is kept as
-    `config/sites.php.bak`.
+    `--yes` says you made the copy. You should see a line for each step and each website, how long each website
+    took, and at the end "Upgraded 2 sites to SightPress 0.8.0." (with your numbers). Each website leaves maintenance
+    mode as soon as it is done. Running `upgrade` again changes nothing.
 
-5. Update the database tables of every website:
+6. If you stopped SightPress in step 2, start it again with `docker compose up -d`.
+7. Check: open each website, sign in, and look at a few pages, people and menus.
 
-    ```sh
-    docker compose run --rm --no-deps php bin/sightpress site:migrate --all
-    ```
+### What `upgrade` does
 
-    You should see one line per website saying how many database migrations ran. One website failing doesn't stop
-    the others; run it again for that website once the problem is fixed.
+In this order, and only where something changed: it checks PHP, its extensions and `system:check`; upgrades the list
+of websites (`config/sites.php`) to the new format; then, for each website, runs its database migrations, gives its
+roles the permissions the new version adds, rebuilds its search index if the index changed, and clears its page cache;
+then it publishes the themes' files, records the new version in each website's database and audit log, and ends
+maintenance mode. The [command-line reference](../reference/command-line.md#update-sightpress) lists its options.
 
-6. Build the search index of each website, replacing `demo` with its short name:
+You can still run the steps one by one, as before 0.8: `site:registry:upgrade`, `site:migrate --all`,
+`theme:publish-assets`, `site:search:reindex <site>` and `site:cache:clear <site>`.
 
-    ```sh
-    docker compose run --rm --no-deps php bin/sightpress site:search:reindex demo
-    ```
+### If a website fails
 
-7. Start SightPress again with `docker compose up`. The **scheduler** starts with it now (see below).
-8. Check: sign in to a website. The admin menu now has **Features**, **Analytics** and **Redirects**, and your pages,
-   people and menus are as they were.
+`upgrade` goes on with the other websites, and the one that failed **stays in maintenance mode**, so nobody uses it
+half updated. The message says which step failed and why. Fix the problem and run `upgrade --yes` again: it finishes
+that website and leaves the others alone. If you can't fix it, [roll back the update](roll-back-an-update.md).
+
+If `upgrade` stops before changing anything because `system:check` found a problem, fix it first. When the problem is
+only that the command line's PHP settings (such as upload limits) differ from the web server's, add `--skip-check`.
 
 ## What changes for your websites
 
@@ -281,26 +304,43 @@ Write the pictures of your own templates, such as the logo, with `image_attribut
 `theme:validate` now refuses a template with a script that holds up the page. See
 [the performance guide](../reference/performance.md#for-theme-authors).
 
+## New in 0.8
+
+Follow the steps above. If you are updating from 0.7 or earlier, stop SightPress in step 2 instead of using
+`maintenance:on`, which comes with 0.8. After it:
+
+- **One command updates every website**: `bin/sightpress upgrade`. See [Update](#update).
+- **Maintenance mode**: `bin/sightpress maintenance:on` and `maintenance:off` show visitors a page saying the website is
+  being updated, with a message of yours if you add `--message`. Search engines are told to come back later, so the
+  website keeps its place in search results.
+- **The search index of every website is rebuilt once**, by the first `upgrade`, because each index now records its
+  format. On a large website this takes a little while.
+
 ## If something goes wrong
 
+**A website shows "is being updated" long after the update**
+:   `upgrade` failed for it, so it stayed in maintenance mode. Run `upgrade --yes` again and read the message it
+    prints for that website. Once the problem is fixed, `upgrade` ends maintenance mode by itself. To open a website
+    anyway, type `bin/sightpress maintenance:off --site=<site>`.
+
 **A website shows an error page after the update**
-:   Its database tables are older than the code. Run `site:migrate` for it (step 5) and read the message it prints.
+:   Its database tables are older than the code. Run `upgrade --yes` again (step 5) and read the message it prints.
 
 **Admins can't open Site settings → Performance, or it isn't in the menu**
 :   The website was made before 0.7.0. Update to 0.7.1 or later and run `site:migrate --all` again: see
     [0.7.1](#071).
 
 **An error says `config/sites.php` uses an older format version**
-:   Run `site:registry:upgrade` (step 4).
+:   Run `upgrade --yes` (step 5), or only `site:registry:upgrade`.
 
 **`composer update` fails**
 :   Check that you are in the `skeleton` folder and that SightPress is stopped, then try again. Your websites are
-    not changed until step 4. If the message names `roave/security-advisories`, a package version Composer wanted
+    not changed until step 5. If the message names `roave/security-advisories`, a package version Composer wanted
     to install has a known security problem: see [New in 0.7](#new-in-07).
 
 **Links start with `http://` instead of `https://`, or everyone shares one limit on sign-in tries**
 :   SightPress doesn't know the proxy in front of it. List the proxy in `trusted_proxies`: see [New in 0.7](#new-in-07).
 
 **Search finds nothing**
-:   Pages are added to the search index when they are published or changed. Run step 6 for that website to add
-    the pages that were already there.
+:   Pages are added to the search index when they are published or changed. Run
+    `bin/sightpress site:search:reindex <site>` to add the pages that were already there.
