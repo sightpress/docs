@@ -1,7 +1,9 @@
 # Delete your account
 
-You can delete your account on a website yourself. You have 7 days to change your mind, unless whoever runs the website
-chose another time.
+**For:** everyone who has an account. **You need:** to be signed in, and to know your password.
+
+You can delete your account on a website yourself. You have 7 days to change your mind, unless whoever runs the
+website chose another time.
 
 !!! note "Not legal advice"
     This page explains how SightPress works and what the rules are about, in plain words. It isn't legal advice. Ask
@@ -10,9 +12,9 @@ chose another time.
 ## Before you start
 
 - If you want a copy of your data, [download it](download-your-data.md) first.
-- If contact forms send messages to your email address, ask an editor to change it on those pages. Deleting your
-  account doesn't change pages.
-- The only admin who can sign in can't delete their account. Make someone else an admin first.
+- Contact forms may send messages to your email address. If so, ask an editor to change it on those pages. Deleting
+  your account doesn't change pages.
+- If you are the only admin who can sign in, you can't delete your account. Make someone else an admin first.
 
 ## Delete it
 
@@ -20,8 +22,7 @@ chose another time.
 2. Read what is deleted, what stays without your name, and what stays as it is.
 3. Type your password and choose **Delete my account**. If the website asks for a
    [code for important changes](confirm-important-changes.md), type that code, and then your password again.
-
-You are signed out everywhere. An email says when the account will be deleted.
+4. You are signed out everywhere. You should get an email that says when the account will be deleted.
 
 ## Change your mind
 

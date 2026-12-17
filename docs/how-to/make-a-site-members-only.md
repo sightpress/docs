@@ -1,24 +1,26 @@
 # Make a website or a page members-only
 
-A **members-only** page can only be read by people who have an account on the website and are signed in. You can
-make a single page members-only, or the whole website.
+**For:** admins, and editors who look after pages. **You need:** permission to edit the page (**Edit own pages** or
+**Edit any page**) to change one page, and the **Manage site settings** permission to change the whole website.
 
-You need to be an **admin** to change the whole website, and an **editor** or **admin** to change a page.
+Only people who have an account on the website, and are signed in, can read a **members-only** page. You can make a
+single page members-only, or the whole website.
 
 ## Make one page members-only
 
-1. Choose **Pages** in the admin menu, then the page.
+1. Choose **Pages** in the admin menu, then the page. You should see the page editor.
 2. In **About the page**, under **Who can read this page**, choose **Members only: people with an account on the
    site, once they sign in**.
 3. Choose **Save page**.
 4. Check: sign out, or open a private browser window, and go to the page. You should see the sign-in page. After
    signing in, you are taken back to the page.
 
-A members-only page is left out of search engines, the sitemap, `llms.txt` and site search for visitors who aren't
-signed in. In the menus, it only appears for people who are signed in.
+Search engines and AI services don't see a members-only page: it is left out of the sitemap (the list of pages for
+search engines) and `llms.txt` (the same for AI services). Site search leaves it out for visitors who aren't signed
+in. In the menus, only people who are signed in see it.
 
-To show a menu entry only to members, for example a link to a members' forum, choose **Menus**, then **Change** next
-to the entry, and tick **Only show this entry to members who are signed in**.
+You can also show a menu entry only to members, for example a link to a members' forum. Choose **Menus**, then
+**Change** next to the entry, and tick **Only show this entry to members who are signed in**.
 
 ## Make the whole website members-only
 
@@ -47,4 +49,5 @@ On a members-only website:
 | Drafts, older versions, archived pages | No | No | Yes |
 | The admin panel | No | No | Yes |
 
-To give people accounts, invite them from **Invite someone** in the admin menu, or let them sign up themselves.
+To give people accounts, invite them from **Invite someone** in the admin menu, or
+[let them sign up themselves](let-people-sign-up.md).
