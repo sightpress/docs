@@ -1,7 +1,9 @@
 # Translate SightPress
 
-The admin panel, the website screens (sign-in, search, error pages) and the emails can be translated. You need to be
-fluent in the language; you don't need to be a developer.
+**For:** anyone who wants to help and is fluent in a language. **You need:** a translation tool or a text editor, and
+an email address or a GitHub account to send your work. You don't need to be a developer.
+
+The admin panel, the website screens (sign-in, search, error pages) and the emails can be translated.
 
 ## Languages and regions
 
@@ -19,8 +21,8 @@ writes it, and a **small file for each region** with only the texts that are dif
 
 For example, the Brazilian Portuguese file only has the words Brazil says differently, such as *arquivo* for
 *ficheiro*. Everything else comes from the Portuguese file. Mexico, Argentina and the other countries of Latin America
-first take the Latin American Spanish file, then the Spanish one. A region's file may be empty: the region of the main
-country always is.
+first take the Latin American Spanish file, then the Spanish one. A region's file may be empty. The file of the main
+country's region always is.
 
 People choose a region, never a bare language: the language list in the admin panel groups the regions under their
 language, such as **Español** › **Español de España**.
@@ -49,8 +51,8 @@ When texts change or new ones are added, they need a review again.
    [messages.fr-CA.xlf](https://github.com/sightpress/core/blob/main/resources/translations/messages.fr-CA.xlf). The
    original texts are in
    [messages.en.xlf](https://github.com/sightpress/core/blob/main/resources/translations/messages.en.xlf).
-2. Open it in a translation tool that reads XLIFF 2.0 files, such as Poedit, OmegaT or Virtaal, or in a text editor.
-   Each text is a `<source>`, and its translation is the `<target>` next to it.
+2. Open it in a translation tool that reads XLIFF 2.0 files (the format of these files), such as Poedit, OmegaT or
+   Virtaal, or in a text editor. Each text is a `<source>`, and its translation is the `<target>` next to it.
 3. Read each translation. Correct what needs correcting. When a translation is right, change `state="translated"` to
    `state="final"` on the `<segment>` around it. That is how a review is recorded.
 4. Some languages (German, French and Italian so far) have a list of the words they use for things in SightPress,
@@ -58,9 +60,9 @@ When texts change or new ones are added, they need a review again.
    thing always has the same name.
 5. Send the file back (see [Send your work](#send-your-work)).
 
-You can also see the drafts in the admin panel while you review: ask whoever runs your SightPress to set
-`admin.draft_languages` to `true` in `config/tenant.php`, on a test installation, never on a live website. The
-drafts then appear in the language list.
+You can also see the drafts in the admin panel while you review. Ask whoever runs your SightPress to set
+`admin.draft_languages` to `true` in `config/tenant.php`. They should do this on a test installation, never on a live
+website. The drafts then appear in the language list.
 
 ## What goes in a region's file
 
@@ -77,8 +79,8 @@ language's text.
   makes SightPress show the brackets instead of the name.
 - A text with `{count, plural, one {…} other {…}}` changes with the number. Translate the words in each branch. You may
   add the forms your language needs, such as `few` or `many`, but keep `other` and any `=0`.
-- Text messages (the codes sent by SMS) should only use letters from the SMS alphabet (GSM-7), so they stay short and
-  cheap: no ’, « » or no-break spaces in them.
+- Text messages (the codes sent by SMS) should only use letters from the SMS alphabet (GSM-7). This keeps them short
+  and cheap. Don't use ’, « » or no-break spaces in them.
 - Use the words people use every day, as the English does. Short sentences are better than long ones.
 
 ## Translate into a new language
@@ -94,8 +96,9 @@ language's text.
 ## Send your work
 
 - By email to <contribute@sightpress.org>, saying which language or region it is; or
-- as a pull request to the [core repository](https://github.com/sightpress/core), if you know GitHub. The files go in
-  `resources/translations/`. Run `bin/sightpress-translations translations:check --report` first: it says what is
-  missing and how much is reviewed (see the [translations reference](../reference/translations.md)).
+- as a pull request (a proposed change) to the [core repository](https://github.com/sightpress/core), if you know
+  GitHub. The files go in `resources/translations/`. Run `bin/sightpress-translations translations:check --report`
+  first. It says what is missing and how much is reviewed (see the
+  [translations reference](../reference/translations.md)).
 
 Translating the documentation is not possible yet: it is written in British English only.

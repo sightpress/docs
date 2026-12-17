@@ -1,5 +1,7 @@
 # Run SightPress in the background
 
+**For:** whoever runs the server. **You need:** access to the server's command line, and SightPress downloaded and set up as in [Getting started](../getting-started.md).
+
 In [Getting started](../getting-started.md), SightPress runs in a terminal window and stops when you close it.
 This guide shows you how to run it in the background instead.
 

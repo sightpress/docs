@@ -1,8 +1,11 @@
 # Report a security problem
 
+**For:** anyone who thinks they have found a security problem in SightPress. **You need:** an email address, or a
+GitHub account. You don't need to be a developer.
+
 A security problem is a fault that could let someone see, change or delete what they shouldn't: for example another
 person's account, a page that isn't published yet, or a website's settings. If you think you have found one in
-SightPress, please tell us privately. You don't need to be sure, and you don't need to be a developer.
+SightPress, please tell us privately. You don't need to be sure.
 
 ## Don't report it in public
 
@@ -21,10 +24,11 @@ Anyone can read those, and could use the problem before it is fixed.
 
 If you have a GitHub account:
 
-1. Go to the [Security tab of SightPress core](https://github.com/sightpress/core/security). Use core whichever part
+1. Go to the [Security tab of SightPress core](https://github.com/sightpress/core/security). Use core, whichever part
    of SightPress the problem is in.
 2. Choose **Report a vulnerability**.
-3. Fill in the form and choose **Submit report**. Only you and the people who look after SightPress can see it.
+3. Fill in the form and choose **Submit report**. You should see your report. Only you and the people who look after
+   SightPress can see it.
 
 ## What happens next
 

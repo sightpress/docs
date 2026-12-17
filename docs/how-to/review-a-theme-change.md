@@ -1,8 +1,12 @@
 # Review a theme change
 
+**For:** anyone who wants to help check how themes look. **You need:** a GitHub account and a web browser. You don't
+need to know anything about code.
+
 When someone changes a theme, for example the default theme's colours or the layout of its pages, the change arrives
-as a pull request on GitHub. You can see exactly what it looks like without installing anything: every theme pull
-request comes with a preview you download and open in your browser. You don't need to know anything about code.
+as a pull request on GitHub. A pull request is a proposed change that people can review before it is accepted. You
+can see exactly what the change looks like without installing anything. Every theme pull request comes with a preview
+that you download and open in your browser.
 
 ## Find the preview
 
@@ -12,8 +16,8 @@ request comes with a preview you download and open in your browser. You don't ne
 3. The comment says, in words, what the theme looks like, and how many accessibility problems the automatic check
    found in light mode, dark mode and forced colours (Windows contrast themes). "No violations" in all three is the
    goal.
-4. Select **Download the preview**. GitHub asks you to sign in first; the download is a zip file and is kept for 30
-   days.
+4. Select **Download the preview**. GitHub asks you to sign in first. You should get a zip file. GitHub keeps it for
+   30 days.
 
 ## Open it
 

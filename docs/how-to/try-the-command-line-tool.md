@@ -1,5 +1,7 @@
 # Try the command line tool
 
+**For:** whoever runs the server. **You need:** access to the server's command line, and SightPress running as in [Getting started](../getting-started.md).
+
 SightPress has a command line tool for tasks such as creating a website. This guide shows you how to run it.
 
 ## List the commands

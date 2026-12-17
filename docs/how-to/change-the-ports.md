@@ -1,9 +1,11 @@
 # Change the ports SightPress uses
 
+**For:** whoever runs the server. **You need:** access to the server's command line, SightPress downloaded as in [Getting started](../getting-started.md), and a text editor.
+
 A port is a numbered door on your computer that a program listens on. Each address SightPress uses ends in a port
 number, such as the `8080` in `http://localhost:8080`. If another program already uses one of these ports,
-SightPress can't start and you see an error such as "port is already allocated". This guide shows you how to
-choose different ports.
+SightPress can't start. You see an error such as "port is already allocated". This guide shows you how to choose
+different ports.
 
 ## The ports SightPress uses
 

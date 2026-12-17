@@ -1,16 +1,18 @@
 # Plan your website
 
-This guide helps you decide how to set up a SightPress website before you build it. Answer a few questions about what
-the website needs. The guide then suggests the settings to choose and the content to write.
+**For:** anyone planning a new website, and whoever will run the server. **You need:** nothing yet: no account and no
+installation. You don't need to be technical.
 
-You don't need to be technical to do the planning. Some choices are made by whoever runs your SightPress installation,
-and this guide says which ones.
+This guide helps you decide how to set up a SightPress website before you build it. Answer a few questions about what
+the website needs. The guide then suggests the settings to choose and the content to write. Some choices are made by
+whoever runs your SightPress installation, and this guide says which ones.
 
 !!! note "Which version this guide describes"
 
-    This guide describes version 0.7. If you run 0.6, update first: it has no page cache, counts sign-in tries on
-    each server apart, and has no Markdown, HTML or text-only page editors. Version 0.5 also has no privacy tools, no shared sign-ins for several servers and fewer blocks and admin
-    languages. See [Update SightPress](update-sightpress.md).
+    This guide describes version 0.7. If you run 0.6, update first. Version 0.6 has no page cache, counts sign-in
+    tries on each server apart, and has no Markdown, HTML or text-only page editors. Version 0.5 also has no privacy
+    tools, no shared sign-ins for several servers, and fewer blocks and admin languages. See
+    [Update SightPress](update-sightpress.md).
 
 ## Step 1: Answer these questions
 
@@ -23,7 +25,7 @@ Write down your answers. Each one points to a choice in the next steps.
 | Who will write, check and publish pages? | Decides the roles you give people. |
 | Which languages do you need? | Decides how much translation to plan for. |
 | Will you publish large videos, audio or many files? | Decides file storage and upload limits. |
-| Do you expect a few visitors or a lot? | Decides the database, one web server or several, and whether you need a CDN. |
+| Do you expect a few visitors or a lot? | Decides the database, one web server or several, and whether you need a CDN (a service that delivers files from near each visitor). |
 | How will people write pages: with blocks, or as Markdown, HTML or plain text? | Decides which page editors to leave on. |
 | Who will look after the server? | Decides who keeps it up to date and secure. |
 | Will you run one website or several? | Decides what to set for every website and what to set for each one. |
@@ -128,8 +130,8 @@ If none fits, [create a custom role](create-a-custom-role.md) with exactly the p
 
 ### Text messages and two-step confirmation
 
-Text messages are off until whoever runs the installation sets up a provider (Twilio, or one a module adds). Each message costs
-money, so set a monthly budget.
+Text messages are off until whoever runs the installation sets up a provider (Twilio, or one a module adds). Each
+message costs money, so set a monthly budget.
 
 | Use | Good for | Think about |
 | --- | --- | --- |
@@ -142,7 +144,7 @@ A mobile number is personal data: say why you ask for it in your Privacy Policy.
 
 ### Languages
 
-Choose one main language, then add others only when someone can keep them up to date. A page without a translation is
+Choose one main language. Add others only when someone can keep them up to date. A page without a translation is
 better than an old one. A website with one language shows nothing about languages, and you can add one later. See
 [Add a language](add-a-language.md) and [Run a website in one language](run-a-site-in-one-language.md).
 
@@ -167,7 +169,7 @@ SightPress keeps as little as it can, and visitors who only read get no cookie. 
 
 ### One web server or several
 
-Most websites need **one web server**. With the page cache, one server answers many visitors, and SQLite with files on
+Most websites need **one web server**. With the page cache, one server answers many visitors. SQLite with files on
 the server is a supported, fast way to run SightPress. Choose several servers only when one isn't enough, or the
 website must keep running while one server is down.
 
@@ -180,16 +182,16 @@ cache and the counts of sign-in tries and codes (the rate limits).
 | **Several web servers** | The database (the default) or Redis; never `files` | Give every server the same `APP_SECRET`, and use cloud storage or a shared folder for uploads. |
 | **Behind a load balancer or a CDN** | As above | List it in `trusted_proxies`, so each visitor's own address counts and links use `https://`. |
 
-With `files` on several servers, each server keeps its own pages and its own counts: a change on one server reaches the
-others only after up to an hour, and someone guessing a password gets more tries. See
+With `files` on several servers, each server keeps its own pages and its own counts. A change on one server can then
+take up to an hour to reach the others, and someone guessing a password gets more tries. See
 [Choose where sign-ins are kept](choose-where-sign-ins-are-kept.md), the
 [performance guide](../reference/performance.md#choose-a-store) and
 [What operators must do](../security/operators.md#name-your-proxies).
 
 ### Speed
 
-Pages are fast without any setup. SightPress keeps each public page ready after its first visit, and makes it again
-the moment anything on it changes, so you never clear anything after publishing. Its own pages score 90 or more for
+Pages are fast without any setup. SightPress keeps each public page ready after its first visit. It makes the page
+again the moment anything on it changes, so you never clear anything after publishing. Its own pages score 90 or more for
 performance in Lighthouse on a phone. Pages for people who are signed in, members-only pages and search results are
 always made fresh, so they are a little slower.
 
@@ -232,8 +234,8 @@ Someone must be responsible for the server, not only the website. Before the web
 
 ### Look and layout
 
-Start with the default theme. You can install other themes and change the colours on the
-**Appearance** screen, and SightPress checks that they stay readable. Choose a layout for each page:
+Start with the default theme. You can install other themes and change the colours on the **Appearance** screen.
+SightPress checks that they stay readable. Choose a layout for each page:
 
 | Layout | Good for |
 | --- | --- |

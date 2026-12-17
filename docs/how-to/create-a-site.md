@@ -1,11 +1,11 @@
 # Create a website
 
+**For:** whoever runs the server. **You need:** access to the server's command line, and SightPress running with a
+secret key: follow [Getting started](../getting-started.md) up to step 6.
+
 One SightPress installation can run many websites. Each website has its own pages, people, files and settings,
 kept in its own database. This guide shows you how to create a website with the command line tool, and what each
 part of the command means.
-
-Before you start, follow [Getting started](../getting-started.md) up to step 6, so that SightPress runs and has a
-secret key.
 
 ## Create the website, answering questions
 
@@ -21,11 +21,11 @@ The easiest way is to let the command ask you everything, one question at a time
 3. Answer each question and press Enter. Each question says what to type. When it ends with "Press Enter for"
    and a value, pressing Enter without typing takes that value. When it lists choices, such as "Type person or
    organization", type one of them; capital letters don't matter.
-4. For the database, the command first asks which engine to use. Press Enter for **SQLite**: it keeps the
-   website in one file and needs nothing else. Press Enter again to keep the file in the `sites` folder. If you
-   choose MySQL, MariaDB or PostgreSQL instead, the command asks for the server, port, database name, user name and
-   password one by one, each with a usual value you can keep with Enter. The password isn't shown as you type it,
-   and you type it twice so a typing mistake is caught.
+4. For the database, the command first asks which engine to use. The engine is the kind of database. Press Enter for
+   **SQLite**: it keeps the website in one file and needs nothing else. Press Enter again to keep the file in the
+   `sites` folder. If you choose MySQL, MariaDB or PostgreSQL instead, the command asks for the server, port,
+   database name, user name and password, one by one. Each has a usual value you can keep with Enter. The password
+   isn't shown as you type it. You type it twice, so that a typing mistake is caught.
 5. For the main language, type a code such as `en-GB` or `pt-BR`. Capital letters don't matter and you can use
    `_` instead of `-`. The command says the language in words, for example "That is Brazilian Portuguese (pt-BR).
    Is that right?". Type `yes` or press Enter if it is, or `no` to type it again.

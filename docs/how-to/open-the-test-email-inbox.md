@@ -1,7 +1,9 @@
 # Open the test e-mail inbox
 
+**For:** whoever runs SightPress on their own computer to try it. **You need:** SightPress running as in [Getting started](../getting-started.md), and a web browser.
+
 When SightPress runs on your computer, it never sends real e-mail. Every message goes to a test inbox called
-Mailpit instead, so you can read it without anything leaving your computer. This guide shows you how to open it.
+Mailpit instead. You can read it there, and nothing leaves your computer. This guide shows you how to open it.
 
 1. Start SightPress (see [Getting started](../getting-started.md)).
 2. In your web browser, go to <http://localhost:8025>.

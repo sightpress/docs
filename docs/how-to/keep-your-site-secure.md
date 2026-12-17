@@ -1,8 +1,11 @@
 # Keep your website secure
 
-SightPress does a lot to protect your website by itself: it limits how often someone can guess a password, never
+**For:** everyone with an account. The parts marked **(admins)** are for the website's admins. **You need:** an
+account on a SightPress website. For the admin parts: the **Manage security** permission to turn on two-step
+confirmation, **Manage users** to change roles, and **View the audit log** to read the audit log.
+
+SightPress does a lot to protect your website by itself. It limits how often someone can guess a password, never
 sends links in its emails, and keeps drafts and members-only pages away from the public. A few habits do the rest.
-This guide is for everyone with an account; the parts marked **(admins)** are for the website's admins.
 
 ## Use a strong password
 
@@ -23,9 +26,9 @@ even if they say they are from your website. See [Codes we send you](codes-we-se
 
 ## If you are asked to wait
 
-SightPress counts tries at a password and at a code, and codes asked for. After a few wrong tries in a short time it
-says, for example, "You have tried to sign in too many times. Wait 15 minutes and try again." This stops someone
-guessing your password.
+SightPress counts how often someone tries a password or a code, and how often they ask for a code. After a few wrong
+tries in a short time it says, for example, "You have tried to sign in too many times. Wait 15 minutes and try
+again." This stops someone guessing your password.
 
 - Wait the time it says, then try again carefully. Your account is not locked or changed.
 - A code stops working after 5 wrong tries, even if the right digits come after that: ask for a new one.
@@ -34,8 +37,8 @@ guessing your password.
   knows it.
 
 From version 0.7, the tries are counted per account and per internet address, on every server of the website
-together. If many people at one office are asked to wait at the same time, tell whoever runs your installation: they
-may need to name the proxy your website sits behind (see
+together. If many people at one office are asked to wait at the same time, tell whoever runs your installation. They
+may need to name the proxy your website sits behind: a proxy is a server that passes visitors on to SightPress (see
 [What operators must do](../security/operators.md#name-your-proxies)).
 
 ## Turn on two-step confirmation (admins)
@@ -48,7 +51,7 @@ your phone. A stolen password alone is then not enough to take over the website.
    each step.
 
 It needs text messages, which whoever runs your installation [sets up](set-up-text-messages.md). Your organisation may
-have turned it on for every website already.
+have turned two-step confirmation on for every website already.
 
 ## Give each person the lowest role they need (admins)
 

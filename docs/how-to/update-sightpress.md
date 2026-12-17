@@ -1,7 +1,10 @@
 # Update SightPress
 
-This guide shows you how to move an installation to a newer version of SightPress, keeping every website, page,
-account, menu and setting. It covers updates up to **0.7**.
+**For:** whoever runs the server. **You need:** access to the server's command line, SightPress installed from the
+`skeleton` folder as in [Getting started](../getting-started.md), and a copy of your websites made first (see below).
+
+This guide shows you how to move an installation to a newer version of SightPress. Every website, page, account,
+menu and setting is kept. It covers updates up to **0.7**.
 
 !!! warning "Make a copy first"
 
@@ -44,8 +47,9 @@ Type these commands in the `skeleton` folder.
     docker compose run --rm --no-deps php bin/sightpress site:migrate --all
     ```
 
-    You should see one line per website saying how many database migrations ran. One website failing doesn't stop
-    the others; run it again for that website once the problem is fixed.
+    You should see one line per website saying how many database migrations ran. A migration is one change to the
+    database tables. If one website fails, the others still update. Run the command again for that website once the
+    problem is fixed.
 
 6. Build the search index of each website, replacing `demo` with its short name:
 
@@ -143,8 +147,8 @@ sign-ins, consent, deleted accounts and data downloads. After it:
 - **Personal data is deleted once it is older than the website keeps it**, once a day: old audit log entries,
   accounts never confirmed, old invitations and codes, and the record of text messages sent. Nothing younger than the
   suggested times is deleted. See [Choose how long data is kept](choose-how-long-data-is-kept.md).
-- **The dashboard says the Privacy Policy needs a review.** Your Privacy page doesn't change by itself: SightPress
-  writes a new text from what the website keeps, and you compare it and use it, or say the page is right. See
+- **The dashboard says the Privacy Policy needs a review.** Your Privacy page doesn't change by itself. SightPress
+  writes a new text from what the website keeps. You compare it and use it, or say the page is right. See
   [Review your privacy policy](review-your-privacy-policy.md).
 - **People can download their data and delete their account** from *My account*. See
   [Download your data](download-your-data.md), [Delete your account](delete-your-account.md) and
@@ -168,10 +172,9 @@ sign-ins, consent, deleted accounts and data downloads. After it:
 
 `config/tenant.php` has new optional settings: `session.store`, `privacy` (how long data is kept, and the waiting time
 before an account is deleted) and `admin.draft_languages` (for reviewers). `.env.example` names `SESSION_STORE` and
-`SESSION_REDIS_DSN`. Also add `PRIVACY_ERASURE_KEY` to `.env` (at least 32 random characters) and keep it with your
-backups' keys: after
-restoring a backup, run `bin/sightpress site:privacy:reapply-erasures <site>` for each website, so accounts deleted
-since the backup are deleted again. See the [tenant configuration reference](../reference/tenant-config.md).
+`SESSION_REDIS_DSN`. Also add `PRIVACY_ERASURE_KEY` to `.env` (at least 32 random characters), and keep it with your
+backups' keys. After you restore a backup, run `bin/sightpress site:privacy:reapply-erasures <site>` for each
+website. Accounts deleted since the backup are then deleted again. See the [tenant configuration reference](../reference/tenant-config.md).
 
 ### For module authors
 
@@ -193,9 +196,9 @@ empty `acme.en-GB.xlf` and `acme.pt-PT.xlf`, and run `vendor/bin/sightpress-tran
 
 ## New in 0.7
 
-Follow the same steps, including updating the websites' databases (`site:migrate --all`): it adds the tables of the
-page cache and of the rate limits, and rebuilds the search indexes so search stays quick on large websites. On a large
-website this takes a little while. You don't need to run `site:search:reindex` for this update. After it:
+Follow the same steps, including updating the websites' databases (`site:migrate --all`). It adds the tables of the
+page cache and of the rate limits (the counts of sign-in tries and codes). It also rebuilds the search indexes, so
+search stays quick on large websites. On a large website this takes a little while. You don't need to run `site:search:reindex` for this update. After it:
 
 - **Pages are faster.** Public pages are kept ready after their first visit, and made again the moment anything they
   show changes. Nobody has to clear anything. Admins see this under **Site settings → Performance**. See

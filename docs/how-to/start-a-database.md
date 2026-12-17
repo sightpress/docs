@@ -1,7 +1,10 @@
 # Start a database server
 
-A website can keep its data in a single file on disk (an SQLite database), so it doesn't need a separate database
-server. If you want to use one, SightPress can start MySQL, MariaDB or PostgreSQL for you. This guide shows you how.
+**For:** whoever runs the server. **You need:** access to the server's command line, and SightPress downloaded and set up as in [Getting started](../getting-started.md).
+
+A database is where a website keeps its pages, people and settings. A website can keep it in a single file on disk
+(an SQLite database), so it doesn't need a separate database server. If you want a database server, SightPress can
+start MySQL, MariaDB or PostgreSQL for you. This guide shows you how.
 
 !!! note "Using it for a website"
 
@@ -20,7 +23,7 @@ server. If you want to use one, SightPress can start MySQL, MariaDB or PostgreSQ
 
     For MariaDB, use `--profile mariadb`. For PostgreSQL, use `--profile postgres`.
 
-3. Wait until the text stops scrolling. The first time, Docker downloads the database, which can take a few minutes.
+3. Wait until the text stops scrolling. The first time, Docker downloads the database. This can take a few minutes.
    You should see lines starting with `mysql-1` (or `mariadb-1`, or `postgres-1`) among the others.
 
 To start it in the background instead, add `--detach --wait` to the end of the command.
