@@ -1,8 +1,10 @@
 # Choose your language and region
 
-This guide shows you how to choose the language of the admin panel, of the screens for your account and of the emails
-and text messages SightPress sends you. Each person chooses their own. It doesn't change the language of the website's
-pages.
+**For:** everyone who has an account. **You need:** to be signed in.
+
+This guide shows you how to choose your own language. It is used in the admin panel, on the screens for your account,
+and in the emails and text messages SightPress sends you. Each person chooses their own. It doesn't change the
+language of the website's pages.
 
 !!! note "Which version this guide describes"
 
@@ -28,12 +30,12 @@ The admin panel starts in British English.
 ## Change your language
 
 1. Sign in to the admin panel.
-2. At the top of the screen, find the **Language** list. Each choice is written in its own language and grouped under
-   its language, for example **Português** › **Português (Brasil)**. A screen reader reads each choice in its own
+2. At the top of the screen, find the **Language** list. Each choice is written in its own language. Regions are
+   grouped under their language, for example **Português** › **Português (Brasil)**. A screen reader reads each choice in its own
    language.
 3. Choose your region, then choose **Change language**.
-4. The screen opens again in the language you chose. Your choice is kept for the next time you sign in, and for the
-   emails and text messages SightPress sends you.
+4. The screen opens again in the language you chose. Your choice is kept for the next time you sign in. It is also
+   used for the emails and text messages SightPress sends you.
 
 You can also change it in **My account**. If the list isn't there, your installation offers only one language.
 

@@ -1,7 +1,9 @@
 # Choose upload limits
 
-This guide helps whoever runs a SightPress installation decide how large a file each website accepts. A brochure
-website might keep small pictures and no large videos, while a podcast needs long audio files.
+**For:** whoever runs the server. **You need:** access to the server's command line.
+
+This guide helps you decide how large a file each website accepts. A brochure website might keep small pictures and
+no large videos. A podcast needs long audio files.
 
 ## The two kinds of limit
 
@@ -9,8 +11,8 @@ website might keep small pictures and no large videos, while a podcast needs lon
 - **Server limits** say how much the server takes in one upload. They are the same for every website. If you need to
   change them, see [Fix upload size limits](fix-upload-size-limits.md).
 
-People can upload the **smaller** of the two. Website admins see the result in **Site settings** and next to each
-upload field, but they can't change it.
+People can upload files up to the **smaller** of the two. Website admins see the result in **Site settings** and next
+to each upload field, but they can't change it.
 
 ## Recommended values
 
@@ -35,8 +37,8 @@ You should see each kind of file, its limit, and whether it is **this site**'s o
 
 ## Change a website's limits
 
-1. Lowering a limit needs no preparation. To **raise** one above the default, first set the most any website may
-   use in `config/tenant.php`:
+1. You can lower a limit straight away. To **raise** one above the default, first set the most any website may use,
+   in `config/tenant.php`:
 
     ```php
     'media' => [
@@ -75,15 +77,15 @@ docker compose exec php bin/sightpress site:media:limits demo --reset
 
 ## Check what the web server really accepts
 
-SightPress can't read the web server's limit, so it can test it by sending empty files of growing sizes. Nothing is
-stored. In the standard Docker setup:
+SightPress can't read the web server's limit. Instead, it can test it by sending empty files of growing sizes. Nothing
+is stored. In the standard Docker setup, type:
 
 ```sh
 docker compose exec php bin/sightpress system:check --probe-url=http://nginx
 ```
 
-You should see a line such as **Probe: the web server accepts 65 MB and refuses 66 MB.** If that is less than
-SightPress was told, the command says which setting to correct.
+You should see a line such as **Probe: the web server accepts 65 MB and refuses 66 MB.** If the web server accepts
+less than SightPress was told, the command says which setting to correct.
 
 ## If something goes wrong
 
