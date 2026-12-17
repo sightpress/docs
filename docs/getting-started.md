@@ -1,21 +1,29 @@
 # Getting started
 
+**For:** anyone who wants to try SightPress on their own computer. You don't need to know how to program.
+**You need:** a computer, an internet connection and about 30 minutes. See [What you need](#what-you-need) for the
+details.
+
 This guide shows you how to run SightPress on your own computer, create your first website and sign in to its admin
-panel, so that you can try it out. You don't need to know how to program. It takes about 30 minutes, most of which is
-waiting for downloads.
+panel, so that you can try it out. Most of the 30 minutes is waiting for downloads.
 
 !!! note "What you can try today"
 
-    You can create a website with ready-made pages, write, schedule and publish pages with blocks such as tables,
-    questions and answers, code examples and a hero, put details such as your phone number in the text, translate
-    pages into other languages, write a whole page as Markdown, HTML or plain text, upload pictures and other files,
-    invite people or let them sign up, make pages
-    members-only, search the website, read its visitor statistics, turn features on or off, change its theme, colours
-    and page layouts, add captions and transcripts, keep files in the cloud, and set up an optional AI assistant with
-    your own key. People can download their data and delete their account, the Privacy Policy is written from what
-    the website keeps, and the admin panel speaks English, Portuguese, Spanish, French, German and Italian, each with
-    its regions. Pages are fast without any setup, and accounts are protected against password guessing. Running
-    SightPress on a public server is not covered yet.
+    - Create a website with ready-made pages.
+    - Write, schedule and publish pages, with blocks such as tables, questions and answers, code examples and a hero.
+    - Write a whole page as Markdown, HTML or plain text.
+    - Put details such as your phone number in the text, and translate pages into other languages.
+    - Upload pictures and other files, add captions and transcripts, and keep files in the cloud.
+    - Invite people or let them sign up, and make pages members-only.
+    - Search the website, read its visitor statistics, and turn features on or off.
+    - Change the theme, colours and page layouts.
+    - Set up an optional AI assistant with your own key.
+    - Let people download their data and delete their account. The Privacy Policy is written from what the website
+      keeps.
+    - Use the admin panel in English, Portuguese, Spanish, French, German or Italian, each with its regions.
+
+    Pages are fast without any setup, and accounts are protected against password guessing. Running SightPress on a
+    public server is not covered yet.
 
 ## What you need
 
@@ -274,24 +282,30 @@ Version 0.6 brought your data ([download it](how-to/download-your-data.md) or
 [code examples](how-to/add-a-code-example.md), [site details in text](how-to/insert-site-details.md), and
 [a language and region](how-to/choose-your-language-and-region.md) for the admin panel.
 
-The [how-to guides](how-to/index.md) show you how to write and publish pages, add a language and translate a page,
-schedule, move or restore pages, make a site members-only, let people sign up, turn features on or off, search the
-website, read its analytics, set up the AI assistant and run SightPress in the background. To move an older
-installation to this version, see [Update SightPress](how-to/update-sightpress.md).
+### Find your next guide
+
+The [how-to guides](how-to/index.md) show you one task at a time. They are grouped by what you are doing:
+
+- [Write and publish](how-to/write-and-publish/index.md): write pages, publish them and look after them.
+- [People and sign-in](how-to/people-and-sign-in/index.md): accounts, roles, signing in and the codes we send.
+- [Languages](how-to/languages/index.md): websites in several languages, and the language of your own screens.
+- [Look and layout](how-to/look-and-layout/index.md): themes and page layouts.
+- [Files and media](how-to/files-and-media/index.md): pictures, video, sound and documents, and where they are kept.
+- [Features](how-to/features/index.md): optional features, modules, search, analytics, the AI assistant and speed.
+- [Privacy](how-to/privacy/index.md): your data, other people's data, and how long it is kept.
+- [Run the server](how-to/run-the-server/index.md): create websites, update SightPress and keep it running.
+- [Help improve SightPress](how-to/help-improve-sightpress/index.md): report problems, translate and test. You
+  don't need to be a developer.
+
+Not sure where to start? [Plan your website](how-to/plan-a-site.md) helps you choose the options you need. To move
+an older installation to this version, see [Update SightPress](how-to/update-sightpress.md).
 
 To start your website in more than one language, give `site:create` a list in `--locale`, for example
-`--locale=en-GB,pt-PT`: every starter page is then written in each language. See
-[Add a language and translate a page](how-to/add-a-language.md) to add one later, and
-[Turn features on or off](how-to/turn-features-on-or-off.md) to choose the optional features.
+`--locale=en-GB,pt-PT`. Every starter page is then written in each language. To add a language later, see
+[Add a language and translate a page](how-to/add-a-language.md).
 
-You can help improve SightPress without being a developer: see [Report a problem](how-to/report-a-problem.md) and
-the other guides under *Help improve SightPress*.
-
-To change how your website looks, see [Install and change a theme](how-to/install-and-change-a-theme.md) and
-[Choose a page layout](how-to/choose-a-page-layout.md). Your files are kept in the `sites` folder on your computer. To
-keep them elsewhere, see [Keep your files in the cloud](how-to/keep-files-in-the-cloud.md). For big files, see
-[Upload large files](how-to/upload-large-files.md) and [Import files from a folder](how-to/import-files.md). To make
-videos and recordings accessible, see [Add captions and transcripts](how-to/add-captions-and-transcripts.md).
+Your files are kept in the `sites` folder on your computer. To keep them elsewhere, see
+[Keep your files in the cloud](how-to/keep-files-in-the-cloud.md).
 
 ### Who can do what
 
@@ -323,5 +337,11 @@ Text messages are off on your computer, so you sign in with your email address. 
 [confirm important changes](how-to/confirm-important-changes.md) with a code. If you lose your phone, see
 [Lost your phone](how-to/lost-your-phone.md).
 
-The reference pages explain [roles](reference/roles-and-permissions.md), [blocks](reference/blocks.md),
-[search and AI visibility](reference/search-and-ai.md) and the [command line tool](reference/command-line.md).
+### Look things up or build something
+
+- The reference pages explain [roles and permissions](reference/roles-and-permissions.md),
+  [blocks](reference/blocks.md), [page editors](reference/page-editors.md),
+  [search and AI visibility](reference/search-and-ai.md) and the [command line tool](reference/command-line.md).
+- To learn by building something from start to finish, follow a tutorial:
+  [Create a theme](tutorials/create-a-theme.md) or [Create a module](tutorials/create-a-module.md). You need some
+  experience with PHP for these.
