@@ -19,6 +19,13 @@ nav = [
   { "Home" = "index.md" },
   { "What you can build" = "what-you-can-build.md" },
   { "Getting started" = "getting-started.md" },
+  { "Guides" = [
+    "guides/index.md",
+    { "SEO and AI visibility" = "guides/seo-and-ai-visibility.md" },
+    { "Site search" = "guides/site-search.md" },
+    { "Analytics" = "guides/analytics.md" },
+    { "AI assistant" = "guides/ai-assistant.md" },
+  ] },
   { "How-to guides" = [
     "how-to/index.md",
     { "Plan your website" = "how-to/plan-a-site.md" },

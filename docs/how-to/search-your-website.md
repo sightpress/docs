@@ -2,7 +2,8 @@
 
 Every page of a website has a search box in its header. It finds the website's published pages in the language you
 are reading, by their title, their summary and their text, including the descriptions of pictures, the transcripts
-of recordings and the names of downloads. Site search is an optional feature, on by default.
+of recordings and the names of downloads. Site search is an optional feature, on by default. To learn how it works,
+read the [Site search guide](../guides/site-search.md).
 
 ## Search from any page
 
@@ -14,14 +15,9 @@ of recordings and the names of downloads. Site search is an optional feature, on
 5. Each result has its title as a link, where it is on the website ("In: About us › Team") and a few lines of its
    text with the words you searched for in bold and underlined. Choose a title to open the page.
 
-Good to know:
-
-- Capitals and accents don't matter: `cafe` finds "Café".
-- Words are matched by their stem: `libraries` finds "library".
-- The last word can be the start of a word: `accessib` finds "accessibility".
-- Pages with every word come first. When no page has every word, the results page says so and shows pages with some
-  of them.
-- With ten results or more, links at the bottom ("Search results pages") lead to the next pages.
+With more than ten results, links at the bottom ("Search results pages") lead to the next pages. Capitals, accents
+and word endings don't matter, and the last word can be the start of a word. The [Site search guide](../guides/site-search.md)
+explains how words are matched and results are ordered, and what is found.
 
 ## When nothing is found
 
@@ -45,9 +41,8 @@ The choice is made for each language of the page.
 
 ## If new pages don't show up
 
-The search follows every change as it is saved. After a bigger change (adding a language, changing the website's
-main language, making the whole website members-only, or turning search back on), SightPress rebuilds the search
-within a minute, as long as it runs in the background (see
+The search follows every change as it is saved. After a bigger change, such as adding a language, SightPress
+rebuilds it within a minute, as long as it runs in the background (see
 [Run SightPress in the background](run-in-the-background.md)). To rebuild it straight away, in the `skeleton` folder
 type (replace `demo` with your website's short name):
 
@@ -55,7 +50,9 @@ type (replace `demo` with your website's short name):
 docker compose run --rm --no-deps php bin/sightpress site:search:reindex demo
 ```
 
-You should see one line per language, such as `en-GB: 12 documents indexed.`
+You should see one line per language, such as `en-GB: 12 documents indexed.` The
+[Site search guide](../guides/site-search.md#keeping-the-search-up-to-date) lists the changes that need a rebuild,
+and how to check the search.
 
 ## Turn search off
 

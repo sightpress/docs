@@ -5,8 +5,8 @@ for and which addresses are not found. It also shows which search engines and AI
 Analytics is an optional feature, on by default.
 
 It is private by design: visits are counted on your own server, with no cookies, no tracking scripts and nothing
-sent to other companies. SightPress never stores visitors' IP addresses or details of their browser. This is not
-legal advice, but it means most websites don't need a cookie banner for it.
+sent to other companies. The [Analytics guide](../guides/analytics.md) explains what is counted, what is never kept,
+and what that means for privacy and consent.
 
 ## Open the Analytics screen
 
@@ -46,12 +46,9 @@ Each part has a **Download … as a CSV file** link, for a spreadsheet. The file
 
 ## What is counted and what isn't
 
-- A visitor is counted once per day. The same person on two days counts twice; there is no "returning visitors"
-  number, on purpose.
-- Not counted: people signed in to the website, visitors whose browser asks websites not to track them (Global
-  Privacy Control or Do Not Track), the admin panel, pictures and other files, and pages a browser only loads in
-  advance.
-- Figures are kept for 25 months, so you can compare two full years.
+A visitor is counted once per day. People who are signed in, and browsers that ask not to be tracked, are not
+counted. Figures are kept for 25 months, unless an admin chooses less. The
+[Analytics guide](../guides/analytics.md#what-is-counted) has the full list.
 
 ## The dashboard
 
@@ -83,5 +80,5 @@ the background (see [Run SightPress in the background](run-in-the-background.md)
 
 Analytics is a feature: an admin can turn it off on the **Features** screen (see
 [Turn features on or off](turn-features-on-or-off.md)). Nothing is counted any more, and the figures already
-counted are kept until they are deleted. If your website's **Privacy notice** page was written by SightPress, remove
-its "Visitor statistics" section.
+counted are kept until they are deleted. The dashboard then says **The Privacy Policy needs a review**: see
+[Review your Privacy Policy](review-your-privacy-policy.md).
