@@ -1,13 +1,15 @@
 # Add a code example
 
-This guide shows you how to put an example of code, or of commands to type, on a page, for example in a guide for
-your users. You can show the same example in up to ten languages, which readers choose between with tabs.
+**For:** contributors, editors and admins. **You need:** permission to edit the page: **Edit own pages** for your own
+drafts, or **Edit any page** for other pages. To start a page, see
+[Write and publish a page](write-and-publish-a-page.md).
+
+This guide shows you how to put an example of code, or of commands to type, on a page. For example, in a guide for
+your users. You can show the same example in up to ten programming languages. Readers choose between them with tabs.
 
 !!! note "Which version this guide describes"
 
     The Code block comes with version 0.6.
-
-You need an account that can edit the page. To start a page, see [Write and publish a page](write-and-publish-a-page.md).
 
 ## Add the code
 
@@ -30,7 +32,8 @@ You need an account that can edit the page. To start a page, see [Write and publ
 ## What visitors get
 
 - Tabs that work with the arrow keys, <kbd>Home</kbd> and <kbd>End</kbd>. When a reader picks a language, the other
-  code examples on the website show the same one. The choice stays in their browser: no cookie, nothing is sent.
+  code examples on the website show the same one. The choice stays in their browser: there is no cookie, and nothing
+  is sent.
 - A **Copy** button that says when the code is copied. From a Shell session, only the commands are copied, not their
   output. Line numbers are never copied.
 - Colours with enough contrast in light and dark mode. Nothing depends on colour alone: highlighted lines have a

@@ -1,19 +1,22 @@
 # Add a table
 
-This guide shows you how to put a table of data on a page, such as opening hours or prices, and how to change its
-rows and columns. Every step works with a keyboard alone and with a screen reader, also without JavaScript.
+**For:** contributors, editors and admins. **You need:** permission to edit the page: **Edit own pages** for your own
+drafts, or **Edit any page** for other pages. To start a page, see
+[Write and publish a page](write-and-publish-a-page.md).
+
+This guide shows you how to put a table of data on a page, such as opening hours or prices. It also shows you how to
+change the table's rows and columns. Every step works with a keyboard alone and with a screen reader, and without
+JavaScript.
 
 !!! note "Which version this guide describes"
 
     Tables come with version 0.6. Earlier versions have no Table block.
 
-You need an account that can edit the page. To start a page, see [Write and publish a page](write-and-publish-a-page.md).
-
 ## When to use a table
 
-Use a table for **data**: things that are compared along rows and columns, such as days and times, or tickets and
-prices. Don't use a table to put text or pictures side by side; use the **Columns** block for that. A list of single
-things is easier to read as a **List** block.
+Use a table for **data**: things you compare along rows and columns, such as days and times, or tickets and prices.
+Don't use a table to put text or pictures side by side: use the **Columns** block for that. A list of single things
+is easier to read as a **List** block.
 
 ## Add the table
 
@@ -48,9 +51,14 @@ things is easier to read as a **List** block.
 
 ## Before you publish
 
-A table can be saved unfinished, as a draft, but it can't be published until it has a caption, every column has a
-heading, every row has its heading (when row headings are on), and every link has text. The publish checks link to
-each problem. See the [blocks reference](../reference/blocks.md#table) for every check.
+You can save an unfinished table in a draft. But the page can't be published until:
+
+- the table has a caption
+- every column has a heading
+- every row has its heading, when row headings are on
+- every link has text.
+
+The publish checks link to each problem. See the [blocks reference](../reference/blocks.md#table) for every check.
 
 ## What visitors get
 

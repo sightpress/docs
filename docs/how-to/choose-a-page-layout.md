@@ -1,11 +1,15 @@
 # Choose a page layout
 
+**For:** contributors, editors and admins. **You need:** permission to edit the page: **Edit own pages** for your own
+drafts, or **Edit any page** for other pages.
+
 A **layout** decides how a page's content is arranged. You choose one for each page. Your words and blocks stay the
 same when you change it.
 
-1. In the admin menu, choose **Pages**, then open a page, or choose to add a new one.
+1. In the admin menu, choose **Pages**, then open a page, or choose **Start a new page**.
 2. Find **Layout** and choose one.
-3. Save the page, then open it to check how it reads.
+3. Choose **Save page**. You should see "Saved", followed by the page's title.
+4. Open the page on the website to check how it reads.
 
 | Layout | What it does | Good for |
 | --- | --- | --- |
