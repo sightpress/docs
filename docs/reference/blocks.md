@@ -1,5 +1,8 @@
 # Blocks
 
+**For:** editors, contributors and admins who write pages, and developers who add kinds of block. **You need:**
+nothing else to read this page. To add blocks to a page, the **Create pages** or **Edit own pages** permission.
+
 A page's content is a list of **blocks**, shown one after another. Each kind of block holds one kind of content, such
 as a heading, some text or a picture. SightPress comes with 26 kinds. Add-on modules can add more.
 
@@ -472,4 +475,6 @@ where a paragraph or list item ended). The editor shows it in a smaller text are
 ```
 
 Core's own kinds are named `heading`, `rich_text`, `image`, `gallery`, `video`, `audio`, `file_download`,
-`call_to_action`, `columns` and `contact_form`.
+`call_to_action`, `columns`, `contact_form`, `embed`, `page_list`, `sign_language_video`, `table`, `quote`, `list`,
+`callout`, `accordion`, `faq`, `divider`, `spacer`, `hero`, `button_group`, `contact_details`, `social_links` and
+`code`.

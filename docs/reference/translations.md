@@ -1,7 +1,10 @@
 # Translations reference
 
-How SightPress keeps and finds the texts of its interface, for developers, module and theme authors and translators who
-use Git. To review or translate, see [Translate SightPress](../how-to/translate-sightpress.md).
+**For:** developers, module and theme authors, and translators who use Git. **You need:** a copy of the code with
+Git, and the command line. To review or translate without Git, see
+[Translate SightPress](../how-to/translate-sightpress.md) instead.
+
+This page explains how SightPress keeps and finds the texts of its interface.
 
 ## Files
 

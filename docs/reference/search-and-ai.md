@@ -1,5 +1,8 @@
 # Search and AI visibility
 
+**For:** admins and editors who want their pages found. **You need:** the **Manage site settings** permission for
+the website's settings, and **Edit own pages** or **Edit any page** for each page's settings.
+
 Every public page of a SightPress website is ready for search engines and for AI search engines and assistants, with
 nothing to set up. This page explains what SightPress does for each page, and the settings that change it.
 

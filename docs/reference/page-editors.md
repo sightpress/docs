@@ -1,5 +1,8 @@
 # Page editors reference
 
+**For:** editors, contributors and admins who write pages as one document. **You need:** the **Edit own pages** or
+**Edit any page** permission, and the editor turned on in the site settings (it is on unless an admin turned it off).
+
 Besides the block view, a page can be written as one document in three optional editors: **Markdown**, **HTML** and
 **text only**. This page lists the notation of each, side by side, and the rules they share. For a step-by-step guide,
 see [Edit a page as Markdown](../how-to/edit-a-page-as-markdown.md),

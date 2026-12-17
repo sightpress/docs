@@ -1,5 +1,8 @@
 # Roles and permissions
 
+**For:** everyone who wants to know what a role allows, and admins who decide who can do what. **You need:** nothing
+else to read this page. To change roles, the **Manage roles** permission; to change someone's role, **Manage users**.
+
 Everyone who signs in to a SightPress website has one **role**. A role is a set of **permissions**: each permission
 lets a person do one thing, such as publish pages. Each website keeps its own people and roles, so someone can be an
 editor on one website and a contributor on another.
