@@ -111,8 +111,10 @@ nav = [
     { "Page editors" = "reference/page-editors.md" },
     { "Search and AI visibility" = "reference/search-and-ai.md" },
     { "Command line" = "reference/command-line.md" },
+    { "Environment variables" = "reference/environment-variables.md" },
     { "Theme contract" = "reference/theme-contract.md" },
     { "Module interface" = "reference/module-interface.md" },
+    { "Events and the audit log" = "reference/events.md" },
     { "Tenant configuration" = "reference/tenant-config.md" },
     { "Performance guide" = "reference/performance.md" },
     { "Translations" = "reference/translations.md" },
@@ -178,4 +180,8 @@ toc.permalink_title = "Link to this section"
 pymdownx.details = {}
 pymdownx.highlight.anchor_linenums = false
 pymdownx.superfences = {}
+# The reference tables generated from core's code (includes/reference/, H-5.1), pulled into the reference pages with
+# --8<-- "reference/<table>.md". A missing file fails the build.
+pymdownx.snippets.base_path = ["includes"]
+pymdownx.snippets.check_paths = true
 pymdownx.tasklist.custom_checkbox = false

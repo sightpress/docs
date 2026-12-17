@@ -1,0 +1,84 @@
+# Checks the reference tables in includes/reference/ against core (H-5.1): core's tools/docs-reference.php makes them
+# again from the code and fails when they differ, so a command, setting, environment variable, permission, block
+# type, theme token, event or audit action that changed in core without the docs changing fails here. The tables
+# document the next release, so pull requests and main check core's main branch; before a release, run it by hand
+# against the release tag (core-ref, for example 0.8.0). It also runs every night, to catch a core change.
+#
+# To bring the tables up to date: in core, php tools/docs-reference.php ../docs/includes/reference --skeleton=../skeleton
+name: Reference
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+    inputs:
+      core-ref:
+        description: Branch or tag of core (and the skeleton) to check against, for example 0.8.0
+        required: false
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  drift:
+    name: reference tables match the code
+    runs-on: ubuntu-latest
+    env:
+      CORE_REF: ${{ inputs.core-ref || 'main' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: docs
+
+      # Core finds module-interface, theme-interface and theme-default through its path repositories (../<name>).
+      - uses: actions/checkout@v7
+        with:
+          repository: sightpress/core
+          ref: ${{ env.CORE_REF }}
+          path: core
+      - uses: actions/checkout@v7
+        with:
+          repository: sightpress/module-interface
+          path: module-interface
+      - uses: actions/checkout@v7
+        with:
+          repository: sightpress/theme-interface
+          path: theme-interface
+      - uses: actions/checkout@v7
+        with:
+          repository: sightpress/theme-default
+          path: theme-default
+      - uses: actions/checkout@v7
+        with:
+          repository: sightpress/skeleton
+          ref: ${{ env.CORE_REF }}
+          path: skeleton
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: gd, intl, sodium, exif, fileinfo, pdo_sqlite
+          ini-values: date.timezone=UTC, memory_limit=512M
+          coverage: none
+          tools: composer:v2
+
+      - name: Install core
+        working-directory: core
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Check the tables against the code
+        working-directory: core
+        run: |
+          if [ ! -f tools/docs-reference.php ]; then
+            echo "Core $CORE_REF has no tools/docs-reference.php: nothing to check against." >&2
+            exit 1
+          fi
+          php tools/docs-reference.php ../docs/includes/reference --skeleton=../skeleton --check

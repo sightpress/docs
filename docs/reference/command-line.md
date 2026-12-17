@@ -346,3 +346,11 @@ Empties the cache folder. Run it after installing or removing a theme or a modul
 A SQLite file and its folder are created when missing. On the other engines the database must exist, unless you add
 `--create-db` to `site:create` and the database user is allowed to create databases. To start a database server on
 your computer, see [Start a database server](../how-to/start-a-database.md).
+
+## Every command
+
+Every command of `bin/sightpress`, by the part of SightPress it belongs to, with each argument and option. Commands
+of optional features are there even while the feature is off on a website. These tables are made from the code of this version of SightPress, so they list every command and option. If the text above and a table disagree, the table is right.
+Modules you install can add commands of their own: `bin/sightpress list` shows them all.
+
+--8<-- "reference/commands.md"

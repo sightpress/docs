@@ -5,7 +5,8 @@ Every key is optional: a missing key gets the default shown here. SightPress che
 a value it can't use stops it with a message that names the key and says what it should be.
 
 Keys and passwords never go in this file. They come from environment variables (in the `skeleton` folder, from
-`.env`), which are listed at the end.
+`.env`), listed in [Environment variables](environment-variables.md). Every key, with its default, is in the tables of
+[Every key](#every-key) at the end.
 
 ## Where things are
 
@@ -128,17 +129,7 @@ See [Choose how long data is kept](../how-to/choose-how-long-data-is-kept.md) an
 
 ## Environment variables
 
-| Variable | What it is |
-| --- | --- |
-| `APP_ENV` | `production`, `staging`, `test` or `dev`. |
-| `APP_SECRET` | The secret that encrypts database addresses and keys. Keep it safe: without it they can't be read. |
-| `APP_DEBUG` | Show error details. Never in production. |
-| `MAILER_DSN` | How emails are sent, for example `smtp://mail.example.org:25`. Without it no email is sent. |
-| `ASSISTANT_API_KEY` | The key of `assistant.provider`. |
-| `SMS_API_KEY` | The key of `sms.provider`. |
-| `CACHE_REDIS_DSN` | The Redis server of `cache.store` = `redis`, written like `SESSION_REDIS_DSN`. Without it the cache uses the sessions' Redis server. |
-| `SESSION_REDIS_DSN` | The Redis server of `session.store` = `redis`: `redis://host:6379`, `rediss://user:password@host:6380/1` (with TLS) or `unix:///path/to/redis.sock`. Needs PHP's redis extension. |
-| `PRIVACY_ERASURE_KEY` | The key of the list of deleted accounts: at least 32 random characters, kept with the keys of your backups. Without it, it comes from `APP_SECRET`. |
+Keys and passwords come from environment variables: see [Environment variables](environment-variables.md).
 
 ## An example
 
@@ -155,3 +146,9 @@ return [
     'two_step' => 'optional',
 ];
 ```
+
+## Every key
+
+Every key of `config/tenant.php`, with its default and the values it takes. These tables are made from the code of this version of SightPress, so they list every key and its default. If the text above and a table disagree, the table is right.
+
+--8<-- "reference/tenant-config.md"

@@ -12,8 +12,6 @@ declare(strict_types=1);
 use SightPress\Theme\LayoutDefinition;
 use SightPress\Theme\Template\RequiredTemplates;
 use SightPress\Theme\Template\TemplateApi;
-use SightPress\Theme\Token\ChartTokens;
-use SightPress\Theme\Token\TokenGroup;
 
 $package = rtrim($argv[1] ?? '../theme-interface', '/');
 require $package . '/vendor/autoload.php';
@@ -53,11 +51,9 @@ foreach ($schema['properties'] as $key => $property) {
     $out .= sprintf("| %s | %s | %s |\n", $code($key), in_array($key, $required, true) ? 'Yes' : 'No', $cell((string) ($property['description'] ?? $described[$key] ?? '')));
 }
 
-$out .= "\n## Token groups\n\nEach group becomes CSS custom properties with this prefix.\n\n| Group | Prefix |\n| --- | --- |\n";
-foreach (TokenGroup::cases() as $group) {
-    $out .= sprintf("| %s | %s |\n", $code($group->value), $code('--' . $group->cssPrefix() . '-'));
-}
-$out .= sprintf("\nCharts use the colours %s.\n", implode(', ', array_map($code, ChartTokens::COLORS)));
+// The tokens themselves are listed by core's tools/docs-reference.php (H-5.1), with the default theme's values.
+$out .= "\n## Design tokens\n\nEvery colour becomes a CSS custom property `--color-<name>`, and each other group one with its prefix. ";
+$out .= "These tables are made from the theme contract and the default theme.\n\n--8<-- \"reference/theme-tokens.md\"\n";
 
 $out .= "\n## Layouts\n\n| Id | Name | Required | What it is |\n| --- | --- | --- | --- |\n";
 $layouts = [];

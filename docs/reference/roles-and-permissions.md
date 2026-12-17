@@ -104,11 +104,10 @@ that someone has can't be deleted. Step by step: [Create a custom role](../how-t
 
 ## For developers
 
-Permission names, for modules and the command line: `admin.access`, `page.create`, `page.edit.own`, `page.edit.any`,
-`page.submit`, `page.publish`, `page.archive`, `page.delete`, `media.upload`, `media.publish`, `menu.manage`,
-`user.invite`, `user.manage`, `role.manage`, `settings.manage`, `module.manage`, `theme.apply`, `audit.view`,
-`analytics.view`, `analytics.manage`, `assistant.use`, `assistant.manage`, `sms.manage`, `privacy.manage` and
-`security.manage`.
+Every permission, with the name modules and the command line use, the built-in roles that have it on a new website
+and the module that adds it. These tables are made from the code of this version of SightPress, so they list every permission. If the text above and a table disagree, the table is right.
+
+--8<-- "reference/permissions.md"
 
 - A role that has any permission also has `admin.access`.
 - A module adds permissions with `$registrar->permissions()->add(...)`. They are copied into every website and given
