@@ -51,6 +51,7 @@ has one admin: the person named when it was created (see [Create a website](../h
 | Manage text messages | See the text messages the site sent and its monthly budget, and send a test message ([how](../how-to/text-message-notifications.md)). Only while text messages are on. | yes | no | no | no |
 | Manage privacy | Choose how long data is kept, review the Privacy Policy, and answer people's data requests ([how](../how-to/answer-a-data-request.md)). | yes | no | no | no |
 | Manage security | Turn two-step confirmation on or off for the site ([how](../how-to/confirm-important-changes.md)). | yes | no | no | no |
+| Manage performance | See how pages are kept ready and clear the page cache ([how](../how-to/clear-the-page-cache.md)). | yes | no | no | no |
 
 **Archive pages** and **Delete pages** also cover restoring pages and taking them out of the trash: see
 [Put a page in the trash and get it back](../how-to/put-a-page-in-the-trash.md). Admins change what each role allows

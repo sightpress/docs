@@ -315,7 +315,7 @@ site:theme:apply <site> <theme>
 ```
 
 Applies an installed theme to a website. The theme must be allowed (`themes.allowed` in `config/tenant.php`) and pass
-the checks of `theme:validate`. The website's activity log records the change.
+the checks of `theme:validate`. The website's audit log records the change.
 
 ### theme:publish-assets
 
