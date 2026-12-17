@@ -1,7 +1,9 @@
 # How-to guides
 
-Each guide shows you how to do one thing with SightPress, in short, numbered steps. They assume you have already
-followed [Getting started](../getting-started.md), so SightPress is downloaded and runs on your computer. The guides
+**For:** everyone who uses SightPress, from editors to whoever runs the server. **You need:** SightPress running, as in
+[Getting started](../getting-started.md), or an account on a SightPress website. Each guide says exactly what it needs.
+
+Each guide shows you how to do one thing with SightPress, in short, numbered steps. The guides
 are grouped by what you are doing.
 
 - [Plan your website](plan-a-site.md): choose the right options and content for what you need, before you start.

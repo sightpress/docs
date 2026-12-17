@@ -1,6 +1,6 @@
 # Features
 
-**For:** admins who turn features on or off and set them up.
+**For:** admins who turn features on or off and set them up. **You need:** the **Manage features** permission. Each guide says what else it needs.
 
 Optional features, modules, and keeping a website fast.
 

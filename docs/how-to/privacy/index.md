@@ -1,6 +1,6 @@
 # Privacy
 
-**For:** everyone who has an account, and admins who answer people's requests about their data.
+**For:** everyone who has an account, and admins who answer people's requests about their data. **You need:** to be signed in. The admin guides need the **Manage privacy** permission.
 
 Your data, other people's data, and how long it is kept. These guides aren't legal advice.
 

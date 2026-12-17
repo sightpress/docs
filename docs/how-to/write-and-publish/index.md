@@ -1,6 +1,6 @@
 # Write and publish
 
-**For:** editors, contributors and admins who write pages.
+**For:** editors, contributors and admins who write pages. **You need:** the **Create pages** and **Edit own pages** permissions. To publish, you also need **Publish pages**.
 
 Write pages, publish them and look after them over time.
 

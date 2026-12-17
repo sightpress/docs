@@ -1,6 +1,6 @@
 # Look and layout
 
-**For:** admins who choose how a website looks, and editors who choose a page's layout.
+**For:** admins who choose how a website looks, and editors who choose a page's layout. **You need:** the **Apply themes** permission to change the theme, or permission to edit the page to choose its layout.
 
 Themes and page layouts.
 

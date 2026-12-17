@@ -1,6 +1,6 @@
 # Files and media
 
-**For:** editors who add pictures, video, sound and documents, and whoever runs the server.
+**For:** editors who add pictures, video, sound and documents, and whoever runs the server. **You need:** the **Upload media** permission, or access to the server's command line for the server guides.
 
 Add pictures, video, sound and documents, and choose their size limits and where they are kept.
 

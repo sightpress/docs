@@ -1,6 +1,6 @@
 # Languages
 
-**For:** admins of websites in more than one language, and everyone who chooses the language of the admin panel.
+**For:** admins of websites in more than one language, and everyone who chooses the language of the admin panel. **You need:** the **Manage site settings** permission to add a language. Choosing your own language only needs an account.
 
 Websites in several languages, and the language of your own screens.
 

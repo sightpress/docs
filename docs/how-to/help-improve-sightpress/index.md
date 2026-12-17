@@ -1,6 +1,6 @@
 # Help improve SightPress
 
-**For:** anyone who wants to help: you don't need to be a developer.
+**For:** anyone who wants to help: you don't need to be a developer. **You need:** an email address or a GitHub account to send what you find.
 
 Ways to help make SightPress better. Everyone who takes part follows our [Code of Conduct](https://github.com/sightpress/docs/blob/main/CODE_OF_CONDUCT.md).
 

@@ -1,6 +1,6 @@
 # People and sign-in
 
-**For:** admins who decide who can do what, and everyone who signs in.
+**For:** admins who decide who can do what, and everyone who signs in. **You need:** an account. The admin guides say which permission they need, such as **Manage roles**.
 
 Accounts, roles, signing in and the codes we send.
 
