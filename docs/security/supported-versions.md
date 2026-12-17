@@ -1,14 +1,17 @@
 # Supported versions and fixes
 
-SightPress is before version 1.0. Security fixes go into the **latest release of each package** only. Please update to
+**For:** whoever runs the server, and anyone who reports a security problem. **You need:** nothing: nobody needs to
+sign in.
+
+SightPress hasn't reached version 1.0 yet. Security fixes go into the **latest release of each package** only. Please update to
 it before you report a problem, and keep your installation on it.
 
 ## How the packages are versioned
 
 - **`core`, `skeleton` and `docs` release together**, with the same version: 0.6, then 0.7, and so on. A patch release
   of one of them, such as docs 0.6.1, doesn't always come with one of the others.
-- **`module-interface` and `theme-interface` are versioned on their own**, with strict semantic versioning, so their
-  numbers differ from core's.
+- **`module-interface` and `theme-interface` are versioned on their own**, with strict semantic versioning (the
+  version number says whether a change can break your code), so their numbers differ from core's.
 - **`theme-default`, `module-template` and `theme-template` are versioned on their own** too.
 
 ## Supported versions
@@ -26,9 +29,8 @@ it before you report a problem, and keep your installation on it.
 | Any older version | | | No: update to the latest release |
 
 Version 0.7 of `core`, `skeleton` and `docs` came out on 12 December 2026, so 0.6 gets no more fixes. Core 0.7.1
-came out on 14 December 2026, with docs 0.7.2, and core 0.7.2 and skeleton 0.7.1 on 15 December 2026, with docs
-0.7.3. This page is updated with every release, and from 1.0 on it will say
-for how long each version gets fixes.
+came out on 14 December 2026, with docs 0.7.2. Core 0.7.2 and skeleton 0.7.1 came out on 15 December 2026, with docs
+0.7.3. This page is updated with every release. From 1.0 on, it will say for how long each version gets fixes.
 
 ## How a fix is released
 

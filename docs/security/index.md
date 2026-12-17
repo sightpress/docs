@@ -1,7 +1,10 @@
 # Security
 
-This section explains how SightPress keeps websites and the people who use them safe, what it does for you, and what
-you must do yourself. It is for:
+**For:** whoever runs the server, module and theme authors, and security researchers. **You need:** nothing: nobody
+needs to sign in to read this section.
+
+This section explains how SightPress keeps websites and the people who use them safe. It says what SightPress does for
+you, and what you must do yourself. It is for:
 
 - **operators**: whoever installs SightPress on a server and looks after it;
 - **module and theme authors**: what SightPress checks for you, and what stays your job;
@@ -48,28 +51,29 @@ SightPress trusts each kind of person or service only with what it needs.
 
 ## Where the boundaries are
 
-1. **Each request belongs to one website.** SightPress finds the website from the address that was asked for. An
+1. **Each request belongs to one website.** SightPress finds the website from the web address that was asked for. An
    address it doesn't know gets "not found". Every website has its own database, storage and sign-ins.
 2. **Websites on one installation stay apart.** Signed values, such as the links to files and the contact form's
    token, include the website they were made for, and work for no other.
-3. **Modules use the contract only.** A module adds routes, blocks, tables and listeners through the module
-   contract. SightPress checks each route's permission itself, and a module that is off answers "not found". A
-   module that fails to load is skipped, and the websites keep working. A module only gets the services it may use,
-   but that guards against mistakes, not against a module written to do harm: a module is trusted code.
+3. **Modules use the contract only.** The module contract is the agreed set of ways a module can plug into
+   SightPress. Through it, a module adds routes (web addresses it answers), blocks, tables and listeners. SightPress
+   checks each route's permission itself, and a module that is off answers "not found". A module that fails to load
+   is skipped, and the websites keep working. A module only gets the services it may use. That guards against
+   mistakes, but not against a module written to do harm: a module is trusted code.
 4. **Themes are checked before use.** A theme can't load anything from another server, and SightPress hands it
    text that is already made safe.
 5. **Files leave through signed links.** Files that aren't public are only sent with a link that is signed for that
    file and that website, and that stops working after a while.
-6. **Requests to other servers go through one guarded door.** SightPress only calls the servers that a feature the
-   website uses has declared. A module's server must be on the public internet; only the operator's own services,
-   such as storage, may be on a private network.
+6. **Requests to other servers go through one guarded door.** SightPress only calls servers that a feature of the
+   website has declared. A module's server must be on the public internet. Only the operator's own services, such as
+   storage, may be on a private network.
 
 ## What is on for every website
 
 You don't need to set any of these up:
 
-- **Strict browser rules on every page.** Each response tells the browser what the page may load, that it must not be
-  shown inside another website and, over HTTPS, to keep using HTTPS.
+- **Strict browser rules on every page.** Each page tells the browser what it may load, and that it must not be
+  shown inside another website. Over HTTPS, it also tells the browser to keep using HTTPS.
 - **Visitors who only read get no cookie.** Signed-in people get a cookie that scripts can't read, which is renewed
   when they sign in and removed when they sign out.
 - **Forms only work on their own website**, and only for a while after they were opened.
@@ -78,8 +82,9 @@ You don't need to set any of these up:
   spot.
 - **Limits on guessing.** Too many tries at a password or a code, and too many forms or text messages, are refused
   for a while. A code stops working after five wrong tries. From 0.7, tries are counted per account and per internet
-  address, and every web server shares the counts, so neither many addresses trying one account nor one address
-  trying many accounts gets far. A website also stops sending text messages for the day at a daily cap.
+  address, and every web server shares the counts. So an attacker gets nowhere by trying one account from many
+  addresses, or many accounts from one address. A website also stops sending text messages for the day once it
+  reaches a daily limit.
 - **Text is cleaned before it is shown.** Rich text is cleaned when it is saved, everything else is escaped when a
   page is made, and a page is only shown to the people allowed to see it.
 - **Uploads are checked by what they contain**, not by their name. Pictures are drawn again, and files that could
@@ -92,9 +97,9 @@ You don't need to set any of these up:
 
 ## How SightPress is checked
 
-- **Every change is checked before it is merged.** Automatic checks look for packages with a known security problem
-  and for places where something a visitor typed could reach a page, a database query, a file path or a request to
-  another server.
+- **Every change is checked before it is added to SightPress.** Automatic checks look for packages with a known
+  security problem. They also look for places where something a visitor typed could reach a page, a database query, a
+  file path or a request to another server.
 - **The code is reviewed area by area**: websites and how they stay apart; sign-in and accounts; who may do what;
   content; files and uploads; themes and modules; the assistant, text messages, search, analytics, the contact form
   and email; privacy tools; and what the operator sets up.

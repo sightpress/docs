@@ -1,8 +1,10 @@
 # Scope for security testing
 
-This page says what anyone who tests the security of SightPress may test, and how: a security researcher, a tester
-an organisation hires, or anyone who reports a problem through our [security policy](report-a-vulnerability.md). It
-is the scope we would give an external penetration test, too.
+**For:** security researchers, hired testers and anyone who reports a problem through our
+[security policy](report-a-vulnerability.md). **You need:** an installation of SightPress of your own to test on.
+
+This page says what you may test in SightPress, and how. It is also the scope we would give an outside penetration
+test (a test where someone is paid to try to break in).
 
 ## In scope
 
