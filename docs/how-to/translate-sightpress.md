@@ -53,8 +53,8 @@ When texts change or new ones are added, they need a review again.
    Each text is a `<source>`, and its translation is the `<target>` next to it.
 3. Read each translation. Correct what needs correcting. When a translation is right, change `state="translated"` to
    `state="final"` on the `<segment>` around it. That is how a review is recorded.
-4. Each language has a list of the words it uses for things in SightPress, the
-   [glossary](https://github.com/sightpress/core/tree/main/resources/translations/glossary). Keep to it, so the same
+4. Some languages (German, French and Italian so far) have a list of the words they use for things in SightPress,
+   the [glossary](https://github.com/sightpress/core/tree/main/resources/translations/glossary). Keep to it, so the same
    thing always has the same name.
 5. Send the file back (see [Send your work](#send-your-work)).
 

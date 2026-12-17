@@ -12,7 +12,8 @@ others.
 While a website has one language, visitors and editors see nothing about languages:
 
 - the pages have no language list, and tell search engines about no other language;
-- the editor has no **Translations** panel, no **Translate** or **Copy from another language** actions, and no
+- the editor has no **Translations** panel, no **Translate into …** or **Start the … translation**
+  actions, and no
   language columns or filters in lists of pages, older versions, redirects, menus and search results;
 - the analytics have no languages report.
 

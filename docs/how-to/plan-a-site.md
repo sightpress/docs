@@ -239,9 +239,9 @@ Start with the default theme. You can install other themes and change the colour
 | --- | --- |
 | **Home page** | The first page, with a large introduction. |
 | **Standard page** | Most pages. |
-| **Landing** | A single campaign or call to action. |
-| **Sidebar** | A section with several related pages. |
-| **Full width** | Wide galleries and tables. |
+| **Landing page** | A single campaign or call to action. |
+| **Page with a side column** | A section with several related pages. |
+| **Wide page** | Wide galleries and tables. |
 
 See [Choose a page layout](choose-a-page-layout.md) and [Install and change a theme](install-and-change-a-theme.md).
 

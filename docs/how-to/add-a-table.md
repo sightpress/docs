@@ -38,8 +38,8 @@ things is easier to read as a **List** block.
 - Each row has **Move up**, **Move down** and **Remove** buttons in its last cell. Each column has **Move left**,
   **Move right** and **Remove** in its group. Moving a column moves its heading and its cell in every row together.
 - After each button you hear or see what changed, for example "Moved column Opens right. It is now column 3 of 3."
-- **Removing a row or column that has text asks first**, and quotes the text. Choose **Remove** to remove it, or
-  **Keep** to go back.
+- **Removing a row or column that has text asks first**, and quotes the text. The buttons name what they
+  act on: choose **Remove row 2** to remove it, or **Keep row 2** to go back.
 - A table has 1 to 12 columns and 1 to 100 rows.
 
 !!! warning "The buttons don't save"

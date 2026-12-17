@@ -22,7 +22,8 @@ Texts are short and in your language. They never contain the page's title or any
 link: sign in to the website yourself to see what happened.
 
 Texts are sent within a minute or two. If your organisation's monthly budget for texts is used up, notifications stop
-until next month, but emails keep coming.
+until next month. Each website can also send only so many texts a day (200 message parts unless your organisation
+changed it); after that, texts stop until midnight UTC. Emails keep coming either way.
 
 ## Stop them
 

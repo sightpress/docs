@@ -10,7 +10,10 @@ Mailpit instead, so you can read it without anything leaving your computer. This
 SightPress sends e-mail when:
 
 - someone forgets their password and asks for a code;
+- someone signs up, or changes their email address, and gets a code to confirm it;
 - someone is invited to help with a website;
+- a copy of someone's data is ready to download;
+- a website has sent all the text messages it may send today;
 - a page is sent for review: every editor and admin is told;
 - a visitor sends a message with a contact form.
 

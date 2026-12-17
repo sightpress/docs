@@ -14,8 +14,8 @@ does, type `docker compose logs -f scheduler` in the `skeleton` folder.
 
 ## Publish a page at a set time
 
-1. Write the page and take it through review until it is **Approved** (see
-   [Write and publish a page](write-and-publish-a-page.md)). Only an approved page can be published on schedule.
+1. Write the page (see [Write and publish a page](write-and-publish-a-page.md)). You can set the time before or after
+   the page is **Approved**: it is published at that time, or as soon as it is approved if that is later.
 2. In the page editor, go to the **Schedule** section. It says "Nothing is scheduled." and shows **your time zone**
    above the fields. Change your time zone on *My account* if it is wrong.
 3. In **Publish at**, choose the day and time.

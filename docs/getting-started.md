@@ -244,7 +244,7 @@ your account are kept.
 :   SightPress was not restarted after you added the secret key. Stop it with <kbd>Ctrl</kbd>+<kbd>C</kbd> and
     start it again with `docker compose up`.
 
-**"This code doesn't work" on the setup page**
+**"That email address and code don’t match, or the code no longer works" on the setup page**
 :   Check the e-mail address and the six digits. A setup code works once, for 7 days. To get a new one, see
     [Create a website](how-to/create-a-site.md#give-someone-a-new-setup-code).
 

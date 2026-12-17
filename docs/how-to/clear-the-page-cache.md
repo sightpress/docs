@@ -56,7 +56,7 @@ while each page is made again on its next visit. The **Audit log** records who c
 - **In your browser:** reload the page. Browsers always check with the website whether a page has changed, so a
   reload is enough.
 - **Through a CDN** (a network that delivers your website from near each visitor): if whoever runs your installation
-  set one up, it may show a page up to a minute or so old. The *Performance* screen says how long. Wait that long, then
+  set one up, it may show a page that is up to an hour old, depending on the setting. The *Performance* screen says how long. Wait that long, then
   reload.
 
 ## For whoever runs SightPress

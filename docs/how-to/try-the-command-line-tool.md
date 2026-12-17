@@ -12,7 +12,7 @@ SightPress has a command line tool for tasks such as creating a website. This gu
     ```
 
 3. You should see a list of commands, each with one line about what it does, such as
-   `site:create   Creates a site: its database, its first admin and its roles.`
+   `site:create   Creates a site: its database, its first admin and its roles. Asks for anything required that is missing.`
 
 ## List your websites
 

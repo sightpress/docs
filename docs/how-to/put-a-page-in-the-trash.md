@@ -28,7 +28,7 @@ without a page above it.
 
 1. Choose **Pages** in the admin menu.
 2. In the **State** filter, choose **In the trash**, then choose **Show pages**. You should see only the pages in the trash.
-3. Open the page and choose **Take out of the trash**. You should see "Restored as a draft. Publish it again when it
+3. Open the page and choose **Take out of the trash**. You should see "Taken out of the trash as a draft. Publish it again when it
    is ready."
 
 A page comes out of the trash as a draft, and only when the page above it isn't in the trash.

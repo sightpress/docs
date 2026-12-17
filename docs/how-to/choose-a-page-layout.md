@@ -11,9 +11,9 @@ same when you change it.
 | --- | --- | --- |
 | **Home page** | The title and summary as a large introduction. | The first page of the website. |
 | **Standard page** | One comfortable reading column. | Most pages. |
-| **Landing** | A wide introduction band, then content in full-width sections. | A single campaign or call to action. |
-| **Sidebar** | Content with a side column of related links and notes. It lists the pages in the same section. | A section with several related pages. |
-| **Full width** | Content across the whole page width. | Wide galleries and tables. |
+| **Landing page** | A wide introduction band, then content in full-width sections. | A single campaign or call to action. |
+| **Page with a side column** | Content with a side column of related links and notes. It lists the pages in the same section. | A section with several related pages. |
+| **Wide page** | Content across the whole page width. | Wide galleries and tables. |
 
 On narrow screens and when zoomed in, every layout becomes one column, so nothing needs sideways scrolling.
 

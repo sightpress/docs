@@ -77,7 +77,7 @@ The admin panel keeps its own colours whatever you choose.
 
 ## Choose a layout for each page
 
-Themes offer layouts such as **Landing**, **Sidebar** and **Full width**. See
+Themes offer layouts such as **Landing page**, **Page with a side column** and **Wide page**. See
 [Choose a page layout](choose-a-page-layout.md).
 
 ## Pictures of each theme

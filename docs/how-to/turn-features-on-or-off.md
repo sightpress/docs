@@ -9,10 +9,11 @@ You need to be an **admin** of the website. Editors, contributors and members do
 
 !!! note "Optional features in this version"
 
-    This version of SightPress has three optional features of its own: **Site search** (see
-    [Search your website](search-your-website.md)), **Analytics** (see
+    This version of SightPress has four optional features of its own: **Site search** (see
+    [Search your website](search-your-website.md)) and **Analytics** (see
     [See who visits your website](see-who-visits-your-website.md)), both on for new websites, and the
-    **AI assistant** (see [Use the AI assistant](use-the-ai-assistant.md)), off for new websites. Features installed
+    **AI assistant** (see [Use the AI assistant](use-the-ai-assistant.md)) and **Text messages** (see
+    [Set up text messages](set-up-text-messages.md)), both off for new websites. Features installed
     as extra packages (modules) show up on the screen too: see [Add a module](add-a-module.md).
 
 ## See the features of a website

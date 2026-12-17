@@ -66,7 +66,7 @@ If something is wrong, the command says what, and creates nothing.
 | `--db-host`, `--db-port`, `--db-name`, `--db-user`, `--db-password` | For the other engines: the server, its port, the database, and the user name and password. Without them, `localhost`, the engine's usual port, `sightpress_` and the short name, `sightpress` and no password. | `--db-host=db --db-user=library` |
 | `--db` | Instead of the parts above: the whole database address in one go. | `sqlite:////app/sites/library.sqlite` |
 | `--owner-type` | Who runs the website: `organization` or `person`, in capitals or not. The ready-made pages say "we" for an organisation and "I" for a person. | `person` |
-| `--locale` | The website's main language. Capital letters don't matter, and `_` works as well as `-`. | `en-GB`, `pt_br`, `fr-FR` |
+| `--locale` | The website's languages, separated by commas, the main language first. Capital letters don't matter, and `_` works as well as `-`. | `en-GB`, `pt_br`, `en-GB,pt-PT,es` |
 | `--name` | The name visitors see. Optional: without it, the short name is used. | `"Riverside Library"` |
 | `--admin-email`, `--admin-first-name`, `--admin-last-name` | The first admin of the website. | `ada@example.org` |
 | `--timezone` | Optional. The time zone for dates on the website. | `Europe/London` |
@@ -86,14 +86,19 @@ Every new website starts ready to use:
 - a logo, an icon and a picture for sharing on social media, made from the website's name;
 - the roles admin, editor, contributor and member (see [Roles and permissions](../reference/roles-and-permissions.md)).
 
-The ready-made pages are in English, whatever the website's language. Change or translate them in the admin panel.
+The ready-made pages are in the website's main language when it is British English, European Portuguese, Spanish,
+French, German or Italian. For any other language they are in British English, and the command says so. Change or
+translate them in the admin panel.
 
 ## Try SightPress with demo content
 
 Add `--with-demo-content` to the command to fill the new website with examples:
 
-- five files in the media library: a picture, a short video with captions, a sound recording and a PDF;
+- five files in the media library: a picture, a short video, its captions, a sound recording and a PDF;
 - a page called "Every kind of block" at `/every-block`, with one block of every kind, and a page under it;
+- a page for members only, a page in each of the other layouts, and a page in the trash;
+- a redirect from `/visit` to `/every-block`, and entries in the main and footer menus;
+- on a website with more than one language, translations of these pages;
 - three more people, each waiting for their setup code: Bea Okafor (editor), Cleo Martins (contributor) and Max
   Müller (member).
 

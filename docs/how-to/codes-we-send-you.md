@@ -11,6 +11,8 @@ asks you to click a link, it is not from us. Don't click it.
 You get a code by e-mail when:
 
 - you **forgot your password** and asked for a new one: the code works for 15 minutes;
+- you **signed up** for an account: the code that confirms your email address works for 15 minutes;
+- you **changed your email address**: the code sent to the new address works for 15 minutes;
 - someone **invited you** to help with a website: the invitation code works for 7 days.
 
 On websites with [text messages](set-up-text-messages.md), you get a code **by text message** when:

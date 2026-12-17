@@ -72,7 +72,7 @@ previews** after a change. [Search and AI visibility](../reference/search-and-ai
 
 Under the form, SightPress checks the saved page:
 
-- **Problems that stop publishing**, for example a picture without alt text, a video without captions or a heading
+- **Fix before publishing**, for example a picture without alt text, a video without captions or a heading
   that skips a level. A page with these can't be published until they are fixed.
 - **Suggestions**, for example "Add a description for search engines". The page can be published with these.
 
