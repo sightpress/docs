@@ -1,8 +1,15 @@
 # Fix upload size limits
 
-How large a file you can upload depends on two things: what the website accepts for each kind of file, and what the
-server accepts in one go. This guide explains the warning admins see when the server's settings are too low, and
-how to change them.
+**For:** admins who see a warning about upload limits, and whoever runs the server. **You need:** the **Upload media**
+permission to see the limits in **Media**. To change the limits, you need access to the server's command line and
+its `.env` file.
+
+How large a file you can upload depends on two things:
+
+- what the website accepts for each kind of file;
+- what the server accepts in one go.
+
+This guide explains the warning admins see when the server's settings are too low, and how to change them.
 
 ## What you see
 
@@ -10,7 +17,7 @@ how to change them.
   you can upload: pictures 20 MB, documents 50 MB, audio files 200 MB and videos 1 GB." Large files are
   [sent in parts](upload-large-files.md). Without JavaScript the lower server limit applies, and the hint says so.
 - If you choose a file that is too large, the browser refuses it before sending it. The reason appears under the
-  field, which gets focus, so screen readers read it out.
+  field. The field gets focus, so screen readers read the reason out.
 - If something too large is sent anyway, you see a page called **This is too large to send**. It says how much the
   server accepts and has a **Go back to the form** link.
 - Admins see a warning called **Your server’s settings stop some uploads** on the dashboard and in **Media**. Each
@@ -64,10 +71,9 @@ value to fix.
 
 ## On a hosting provider's server
 
-If someone else runs your server, send them the warning's text. It names the settings, for example
-`upload_max_filesize`, `post_max_size` or the web server's limit (`client_max_body_size` for nginx), and the value
-each needs. Ask them to tell you when it is done, then open the dashboard again: the warning is gone once the
-settings are right.
+If someone else runs your server, send them the warning's text. It names the settings and the value each needs. For
+example: `upload_max_filesize`, `post_max_size` or the web server's limit (`client_max_body_size` for nginx). Ask
+them to tell you when it is done, then open the dashboard again. Once the settings are right, the warning is gone.
 
 ## Choose how large each website's files can be
 

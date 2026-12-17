@@ -1,5 +1,9 @@
 # Get notifications by text
 
+**For:** editors and admins who review pages. **You need:** the **Publish pages** permission, a mobile number on your
+account, and text messages set up on the website by whoever runs the server (see
+[Set up text messages](set-up-text-messages.md)). The admin part needs the **Manage text messages** permission.
+
 Some notifications that a website sends by email can also come by text message, if you choose. The email always comes
 too.
 
@@ -18,11 +22,12 @@ too.
 
 > Riverside Library: a page is waiting for your review. Sign in to the admin panel to see it.
 
-Texts are short and in your language. They never contain the page's title or anything else from the page, and never a
-link: sign in to the website yourself to see what happened.
+Texts are short and in your language. They never contain the page's title or anything else from the page. They never
+contain a link: sign in to the website yourself to see what happened.
 
 Texts are sent within a minute or two. If your organisation's monthly budget for texts is used up, notifications stop
-until next month, but emails keep coming.
+until next month. Each website can also send only so many texts a day: 200 message parts, unless your organisation
+changed it. After that, texts stop until midnight UTC. Emails keep coming either way.
 
 ## Stop them
 
@@ -31,5 +36,5 @@ them again.
 
 ## For admins
 
-**Site settings → Text messages** shows how much of the month's budget is used and the latest messages, with numbers
-partly hidden and without their text. **Send a test message** checks that texts arrive.
+**Site settings → Text messages** shows how much of the month's budget is used. It also shows the latest messages,
+with numbers partly hidden and without their text. **Send a test message** checks that texts arrive.

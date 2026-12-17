@@ -1,5 +1,8 @@
 # Command line reference
 
+**For:** whoever runs the server. **You need:** access to the server's command line, or SightPress running on your
+computer as in [Getting started](../getting-started.md).
+
 SightPress has a command line tool, `bin/sightpress`, for the tasks that are done once per website or by whoever runs
 the installation: creating websites, turning them on and off, and moving them. Everyday work, such as writing pages
 and inviting people, happens in each website's admin panel.
@@ -312,7 +315,7 @@ site:theme:apply <site> <theme>
 ```
 
 Applies an installed theme to a website. The theme must be allowed (`themes.allowed` in `config/tenant.php`) and pass
-the checks of `theme:validate`. The website's activity log records the change.
+the checks of `theme:validate`. The website's audit log records the change.
 
 ### theme:publish-assets
 

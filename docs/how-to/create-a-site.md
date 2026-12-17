@@ -1,11 +1,11 @@
 # Create a website
 
+**For:** whoever runs the server. **You need:** access to the server's command line, and SightPress running with a
+secret key: follow [Getting started](../getting-started.md) up to step 6.
+
 One SightPress installation can run many websites. Each website has its own pages, people, files and settings,
 kept in its own database. This guide shows you how to create a website with the command line tool, and what each
 part of the command means.
-
-Before you start, follow [Getting started](../getting-started.md) up to step 6, so that SightPress runs and has a
-secret key.
 
 ## Create the website, answering questions
 
@@ -21,11 +21,11 @@ The easiest way is to let the command ask you everything, one question at a time
 3. Answer each question and press Enter. Each question says what to type. When it ends with "Press Enter for"
    and a value, pressing Enter without typing takes that value. When it lists choices, such as "Type person or
    organization", type one of them; capital letters don't matter.
-4. For the database, the command first asks which engine to use. Press Enter for **SQLite**: it keeps the
-   website in one file and needs nothing else. Press Enter again to keep the file in the `sites` folder. If you
-   choose MySQL, MariaDB or PostgreSQL instead, the command asks for the server, port, database name, user name and
-   password one by one, each with a usual value you can keep with Enter. The password isn't shown as you type it,
-   and you type it twice so a typing mistake is caught.
+4. For the database, the command first asks which engine to use. The engine is the kind of database. Press Enter for
+   **SQLite**: it keeps the website in one file and needs nothing else. Press Enter again to keep the file in the
+   `sites` folder. If you choose MySQL, MariaDB or PostgreSQL instead, the command asks for the server, port,
+   database name, user name and password, one by one. Each has a usual value you can keep with Enter. The password
+   isn't shown as you type it. You type it twice, so that a typing mistake is caught.
 5. For the main language, type a code such as `en-GB` or `pt-BR`. Capital letters don't matter and you can use
    `_` instead of `-`. The command says the language in words, for example "That is Brazilian Portuguese (pt-BR).
    Is that right?". Type `yes` or press Enter if it is, or `no` to type it again.
@@ -66,7 +66,7 @@ If something is wrong, the command says what, and creates nothing.
 | `--db-host`, `--db-port`, `--db-name`, `--db-user`, `--db-password` | For the other engines: the server, its port, the database, and the user name and password. Without them, `localhost`, the engine's usual port, `sightpress_` and the short name, `sightpress` and no password. | `--db-host=db --db-user=library` |
 | `--db` | Instead of the parts above: the whole database address in one go. | `sqlite:////app/sites/library.sqlite` |
 | `--owner-type` | Who runs the website: `organization` or `person`, in capitals or not. The ready-made pages say "we" for an organisation and "I" for a person. | `person` |
-| `--locale` | The website's main language. Capital letters don't matter, and `_` works as well as `-`. | `en-GB`, `pt_br`, `fr-FR` |
+| `--locale` | The website's languages, separated by commas, the main language first. Capital letters don't matter, and `_` works as well as `-`. | `en-GB`, `pt_br`, `en-GB,pt-PT,es` |
 | `--name` | The name visitors see. Optional: without it, the short name is used. | `"Riverside Library"` |
 | `--admin-email`, `--admin-first-name`, `--admin-last-name` | The first admin of the website. | `ada@example.org` |
 | `--timezone` | Optional. The time zone for dates on the website. | `Europe/London` |
@@ -86,14 +86,19 @@ Every new website starts ready to use:
 - a logo, an icon and a picture for sharing on social media, made from the website's name;
 - the roles admin, editor, contributor and member (see [Roles and permissions](../reference/roles-and-permissions.md)).
 
-The ready-made pages are in English, whatever the website's language. Change or translate them in the admin panel.
+The ready-made pages are in the website's main language when it is British English, European Portuguese, Spanish,
+French, German or Italian. For any other language they are in British English, and the command says so. Change or
+translate them in the admin panel.
 
 ## Try SightPress with demo content
 
 Add `--with-demo-content` to the command to fill the new website with examples:
 
-- five files in the media library: a picture, a short video with captions, a sound recording and a PDF;
+- five files in the media library: a picture, a short video, its captions, a sound recording and a PDF;
 - a page called "Every kind of block" at `/every-block`, with one block of every kind, and a page under it;
+- a page for members only, a page in each of the other layouts, and a page in the trash;
+- a redirect from `/visit` to `/every-block`, and entries in the main and footer menus;
+- on a website with more than one language, translations of these pages;
 - three more people, each waiting for their setup code: Bea Okafor (editor), Cleo Martins (contributor) and Max
   Müller (member).
 

@@ -1,5 +1,7 @@
 # Report a problem
 
+**For:** anyone who uses SightPress. **You need:** an email address, or a GitHub account.
+
 If something in SightPress doesn't work, shows an error, or stops you from doing something with your keyboard,
 screen reader, zoom or colour settings, please tell us. You don't need to know which part of SightPress is at fault.
 
@@ -20,18 +22,20 @@ Accessibility barriers are always treated as bugs, never as feature requests.
 
 1. Write an email to <contribute@sightpress.org>, in any format that suits you: text, a voice recording or a
    document. Write in your own words; imperfect English is welcome.
-2. A maintainer replies within 5 working days, adds the report to GitHub for you, and tells you what happens next.
+2. A maintainer (one of the people who look after SightPress) replies within 5 working days. They add the report to
+   GitHub for you, and tell you what happens next.
 
 ## Report it on GitHub
 
 If you have a GitHub account:
 
-1. Go to [open an issue in SightPress core](https://github.com/sightpress/core/issues/new/choose). If the problem is
-   in this documentation, use [the docs issues](https://github.com/sightpress/docs/issues/new/choose) instead; if you
-   aren't sure, use core and we'll move it.
+1. Go to [open an issue in SightPress core](https://github.com/sightpress/core/issues/new/choose). An issue is a
+   report on GitHub. If the problem is in this documentation, use
+   [the docs issues](https://github.com/sightpress/docs/issues/new/choose) instead. If you aren't sure, use core and
+   we'll move it.
 2. Choose **Report a problem**, or **Report an accessibility barrier**. Each form says which fields are required, in
    words.
-3. Fill in the form and choose **Submit new issue**.
+3. Fill in the form and choose **Submit new issue**. You should see your issue, with a number.
 
 A maintainer replies, asks for anything that is missing and labels the issue.
 

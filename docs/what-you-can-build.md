@@ -1,15 +1,17 @@
 # What you can build with SightPress
 
+**For:** anyone deciding whether SightPress fits their needs. **You need:** nothing: nobody needs to sign in.
+
 SightPress is a content management system (CMS): a program that lets you build and run websites without writing code.
-You write pages in an admin panel, and SightPress turns them into a website that everyone can use, including people
-who use a screen reader, a keyboard alone or screen magnification.
+You write pages in an admin panel, and SightPress turns them into a website that everyone can use. That includes
+people who use a screen reader, a keyboard alone or screen magnification.
 
 This page explains what SightPress can do today, then gives you ideas for websites you could build with it.
 
 ## What you can do today
 
-SightPress is still at an early stage, and this page follows the newest documentation. It describes version 0.6.
-SightPress already gives you the following.
+SightPress is still at an early stage. This page describes version 0.7, and SightPress already gives you the
+following.
 
 ### Run many websites from one installation
 
@@ -51,22 +53,26 @@ A page is a list of **blocks**, such as a heading, some text or a picture. There
 | Code | A snippet of code, in one language or in up to ten, which readers choose between with tabs. |
 
 Each block can also have its own look, such as a background, a width or the space around it. SightPress makes sure
-text stays readable on every background. You can also put details such as your phone number in the text of a page,
-and they stay right when you change them: see [Insert site details](how-to/insert-site-details.md).
+text stays readable on every background. You can also put details such as your phone number in the text of a page.
+They stay right when you change them: see [Insert site details](how-to/insert-site-details.md).
+
+If you prefer to type, you can also write a whole page as one document: see
+[Edit a page as Markdown](how-to/edit-a-page-as-markdown.md), [Edit a page as HTML](how-to/edit-a-page-as-html.md)
+and [Edit a page as text only](how-to/edit-a-page-as-text.md).
 
 Every block is described in [Blocks](reference/blocks.md).
 
 ### Publish with confidence
 
-- **Accessibility checks.** Before a page is published, SightPress checks it. A picture with no alternative text, a
-  video with speech but no captions or text that is too faint to read stops the page from being published until it
-  is fixed. Smaller problems, such as a link that says "click here", come up as suggestions.
+- **Accessibility checks.** SightPress checks every page before it is published. Some problems stop the page from
+  being published until they are fixed: a picture with no alternative text, a video with speech but no captions, or
+  text that is too faint to read. Smaller problems, such as a link that says "click here", come up as suggestions.
 - **Review before publishing.** Contributors write pages and send them for review. Editors and admins approve and
   publish them. See [Write and publish a page](how-to/write-and-publish-a-page.md).
 - **Publish at a set time.** Schedule a page to go live, or to come off the website, later. See
   [Schedule a page](how-to/schedule-a-page.md).
-- **Older versions and safe changes.** See what changed in a page word by word and bring back an older version, move
-  or rename a page without breaking links, and get pages back from the trash. See
+- **Older versions and safe changes.** See what changed in a page, word by word, and bring back an older version.
+  Move or rename a page without breaking links, and get pages back from the trash. See
   [Restore an older version](how-to/restore-an-older-version.md),
   [Move or rename a page](how-to/move-or-rename-a-page.md) and
   [Put a page in the trash](how-to/put-a-page-in-the-trash.md).
@@ -138,13 +144,16 @@ also do many tasks with the [command line tool](reference/command-line.md).
   See [Install and change a theme](how-to/install-and-change-a-theme.md).
 - **Large files.** Send big files in parts, and pause or resume them. See
   [Upload large files](how-to/upload-large-files.md).
-- **Cloud storage and a CDN.** Keep a website's files with an S3-compatible service, and deliver public
-  files from near each visitor. See [Keep your files in the cloud](how-to/keep-files-in-the-cloud.md).
+- **Cloud storage and a CDN.** Keep a website's files with a cloud storage service that works like Amazon S3. A CDN
+  (content delivery network) then sends public files from servers near each visitor. See
+  [Keep your files in the cloud](how-to/keep-files-in-the-cloud.md).
+- **Fast pages.** SightPress keeps pages ready for visitors and sends each picture at the right size for the
+  screen, with nothing to set up. See [Keep your website fast](how-to/keep-your-site-fast.md).
 
 ### Add features with modules
 
-Install add-on **modules** made by others, and turn each one on only for the websites that need it. A module that
-is broken or missing never stops your websites. See [Add a module](how-to/add-a-module.md). Developers can build their
+Install add-on **modules** made by others, and turn each one on only for the websites that need it. If a module is
+broken or missing, your websites keep working. See [Add a module](how-to/add-a-module.md). Developers can build their
 own: see [Create a module](tutorials/create-a-module.md).
 
 ## Ideas for websites

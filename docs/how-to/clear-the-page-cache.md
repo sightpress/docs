@@ -1,10 +1,12 @@
 # Clear the page cache
 
-SightPress keeps each public page of your website ready after its first visit, so the next visitors get it at once
-instead of waiting for it to be made again. This is called the **page cache**. This guide explains when pages update by
-themselves, and how to clear the page cache in the rare case you need to.
+**For:** admins, and whoever runs the server. **You need:** the **Manage performance** permission, which admins have.
+Editors, contributors and members don't see the *Performance* screen. The command line part needs access to the
+server's command line.
 
-You need to be an **admin** of the website. Editors, contributors and members don't see the *Performance* screen.
+SightPress keeps each public page of your website ready after its first visit. The next visitors get it at once,
+instead of waiting for it to be made again. This is called the **page cache**. This guide explains when pages update
+by themselves, and how to clear the page cache in the rare case you need to.
 
 !!! note "You normally never need this"
 
@@ -22,12 +24,16 @@ A kept page is made again at once when you, or anyone working on the website:
 - change the theme or its colours, add or remove a language, or turn a feature on or off;
 - add or remove a redirect, or replace or delete a file in the media library.
 
-Even if nothing changes, each page is made again at least once an hour (whoever runs your SightPress installation can
-change this).
+Even if nothing changes, each page is made again at least once an hour. Whoever runs the server can change this.
 
-Some pages are never kept, so they are always made fresh: pages of a members-only website or page, search results,
-drafts and previews, and any page for someone who is signed in. When you are signed in, you always see the newest
-version of every page.
+Some pages are never kept, so they are always made fresh:
+
+- pages of a members-only website or page;
+- search results;
+- drafts and previews;
+- any page for someone who is signed in.
+
+When you are signed in, you always see the newest version of every page.
 
 ## See whether the page cache is on
 
@@ -36,12 +42,12 @@ version of every page.
 3. Under the heading **Page cache**, you should see either **It is on.** or **It is off.**, followed by what that means
    for your website.
 
-If it is off, every page is made again for each visit. Only whoever runs your SightPress installation can turn it on.
+If it is off, every page is made again for each visit. Only whoever runs the server can turn it on.
 
 ## Clear the page cache
 
-Clear it only after a change made outside the website, for example when a file was changed on the server and a page
-still shows the old version.
+Clear it only after a change made outside the website. For example, a file was changed on the server and a page still
+shows the old version.
 
 1. Go to **Site settings**, then **Performance**, as above.
 2. Under the heading **Clear the page cache**, choose the **Clear the page cache** button.
@@ -55,9 +61,9 @@ while each page is made again on its next visit. The **Audit log** records who c
 
 - **In your browser:** reload the page. Browsers always check with the website whether a page has changed, so a
   reload is enough.
-- **Through a CDN** (a network that delivers your website from near each visitor): if whoever runs your installation
-  set one up, it may show a page up to a minute or so old. The *Performance* screen says how long. Wait that long, then
-  reload.
+- **Through a CDN** (a network that delivers your website from servers near each visitor): whoever runs the server
+  may have set one up. It may show a page that is up to an hour old, depending on the setting. The *Performance*
+  screen says how long. Wait that long, then reload.
 
 ## For whoever runs SightPress
 

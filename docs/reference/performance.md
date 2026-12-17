@@ -1,5 +1,8 @@
 # Performance guide
 
+**For:** whoever runs the server, and theme authors. **You need:** access to the server's command line and its
+configuration files. For the second part, a theme of your own (see [Create a theme](../tutorials/create-a-theme.md)).
+
 SightPress is fast without any setup: a single server with SQLite and files is a supported, fast way to run it. This
 guide explains what SightPress keeps ready and when it updates it, the few settings there are, and what to change when
 you run several servers or a CDN. The second part is for theme authors.

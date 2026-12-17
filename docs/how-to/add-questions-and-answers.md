@@ -1,14 +1,16 @@
 # Add questions and answers
 
-This guide shows you how to put frequently asked questions on a page, and how to hide details that few people need
-under a title they can open. Every step works with a keyboard alone and with a screen reader, also without
+**For:** contributors, editors and admins. **You need:** permission to edit the page: **Edit own pages** for your own
+drafts, or **Edit any page** for other pages. To start a page, see
+[Write and publish a page](write-and-publish-a-page.md).
+
+This guide shows you how to put frequently asked questions on a page. It also shows you how to hide details that few
+people need under a title they can open. Every step works with a keyboard alone and with a screen reader, and without
 JavaScript.
 
 !!! note "Which version this guide describes"
 
     The Questions and answers and Accordion blocks come with version 0.6.
-
-You need an account that can edit the page. To start a page, see [Write and publish a page](write-and-publish-a-page.md).
 
 ## Questions and answers, or an accordion?
 
@@ -37,8 +39,8 @@ Both work the same way in the editor. This guide uses Questions and answers.
 
 ## What visitors get
 
-- Each question is a title that opens its answer with <kbd>Enter</kbd> or <kbd>Space</kbd>. It works without
-  JavaScript, and the browser's find-in-page opens a closed answer that holds the words searched for.
+- Each question is a title. <kbd>Enter</kbd> or <kbd>Space</kbd> opens its answer. This works without JavaScript.
+  When a visitor uses the browser's find-in-page, a closed answer that holds the words they search for opens.
 - The text version of the page (Markdown) and the site search have every question and answer, open.
 - Before you publish, the checks stop a link with no text and suggest clearer link text.
 

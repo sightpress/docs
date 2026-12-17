@@ -1,8 +1,11 @@
 # Privacy and GDPR for website owners
 
-If you run a website, you are usually the **controller**: you decide why and how people's data is used, and you answer for
-it. This guide explains the ideas, what SightPress does for you and what is left to you. It is about the UK GDPR, the EU
-GDPR and the Swiss data protection law, which are much alike.
+**For:** website owners and admins who are responsible for people's data. **You need:** nothing to read this page. To
+change the privacy settings it mentions, you need the **Manage privacy** permission.
+
+If you run a website, you are usually the **controller**. That means you decide why and how people's data is used, and
+you answer for it. This guide explains the ideas, what SightPress does for you and what is left to you. It covers the
+UK GDPR, the EU GDPR and the Swiss data protection law, which are much alike.
 
 !!! note "Not legal advice"
     This page explains how SightPress works and what the rules are about, in plain words. It isn't legal advice. Ask
@@ -28,14 +31,15 @@ GDPR and the Swiss data protection law, which are much alike.
 - **Answer requests** within a month: see [Answer a data request](../how-to/answer-a-data-request.md).
 - **Keep it safe.** Give people the smallest role they need, and turn on
   [two-step confirmation](../how-to/confirm-important-changes.md) if a wrong change would do harm.
-- **Choose companies carefully**, and have a data processing agreement with each one, the one that hosts your website too.
-- **Report serious breaches** to the supervisory authority within 72 hours of knowing. Agree with whoever runs your server
-  who does it: see the [operator guide](for-operators.md#if-there-is-a-breach).
+- **Choose companies carefully.** Have a data processing agreement with each one, including the one that hosts your
+  website.
+- **Report serious breaches** to the supervisory authority (the official body for data protection) within 72 hours of
+  knowing. Agree with whoever runs your server who does it: see the [operator guide](for-operators.md#if-there-is-a-breach).
 
 ## A lawful basis for each thing
 
-The law asks for a reason to use personal data. SightPress suggests one for each kind; **you decide**, on the record of
-processing.
+The law asks for a reason to use personal data, called a lawful basis. SightPress suggests one for each kind of data.
+**You decide**, on the record of processing.
 
 | What | Suggested lawful basis | Think about |
 | --- | --- | --- |
@@ -50,14 +54,15 @@ processing.
 
 ## What the generated policy covers
 
-It covers what the **website** keeps, who gets it, cookies, people's rights and where to complain. It doesn't know what you do
-anywhere else. [Review your Privacy Policy](../how-to/review-your-privacy-policy.md#what-you-must-add-yourself) lists what to
+It covers what the **website** keeps, who gets it, cookies, people's rights and where to complain. It doesn't know what
+you do anywhere else. [Review your Privacy Policy](../how-to/review-your-privacy-policy.md#what-you-must-add-yourself) lists what to
 add.
 
 ## Data that leaves the UK and Europe
 
-Services such as a text message provider, an AI service or file storage may handle data elsewhere. The policy and the record
-name the countries the service states, and say when that is outside the UK, the European Economic Area and Switzerland.
+Services such as a text message provider, an AI service or file storage may handle data in other countries. The policy
+and the record name the countries each service gives. They say when that is outside the UK, the European Economic Area
+and Switzerland.
 
 Before you turn such a service on, read its data processing agreement. Choose a UK or EU region where you can. If you don't
 need the service, leave it off: nothing is sent while it is off.

@@ -1,11 +1,14 @@
 # Create a module
 
+**For:** developers who want to add a feature to SightPress. **You need:** some experience with PHP and the command
+line, and the tools listed below.
+
 In this tutorial you make a SightPress module of your own: **Events**. Each event gets a page on the website, with
 structured data search engines understand and a Markdown version for AI readers. Admins add events on an Events
 screen, editors can put an event card on any page, and events appear in the sitemap, in `llms.txt` and in site search.
 You start from the module template, write the module, test it, install it on a website and publish it.
 
-You need some experience with PHP and the command line, and:
+You need these tools:
 
 - PHP 8.5 and Composer 2;
 - a SightPress project to try the module in (see [Getting started](../getting-started.md)).

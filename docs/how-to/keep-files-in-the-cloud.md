@@ -1,10 +1,13 @@
 # Keep your files in the cloud
 
-By default, a website keeps its pictures, videos and other files on your server. You can move them to **cloud
-storage** instead, and let a **CDN** (content delivery network) deliver public files from near each visitor. Both are
-optional. Nothing is sent to another company unless you set it up.
+**For:** whoever runs the server. **You need:** access to the server's command line, and an account with a cloud
+storage provider such as AWS or Cloudflare.
 
-This is done by whoever runs your SightPress installation, with the command line tool. Start each command with
+By default, a website keeps its pictures, videos and other files on your server. You can move them to **cloud
+storage** instead. You can also let a **CDN** (content delivery network) deliver public files from servers near each
+visitor. Both are optional. Nothing is sent to another company unless you set it up.
+
+You do this with the command line tool. Start each command with
 `docker compose run --rm --no-deps php`, as in [Try the command line tool](try-the-command-line-tool.md). The examples
 use a website called `demo`.
 
@@ -19,8 +22,9 @@ use a website called `demo`.
 
 SightPress works with any S3-compatible service, such as AWS S3, Cloudflare R2, DigitalOcean Spaces or MinIO.
 
-SightPress can create what you need at **AWS** or **Cloudflare**. For another service, create a private bucket in its
-control panel and go to [Connect the bucket](#connect-the-bucket).
+A **bucket** is a storage space for files at the provider. SightPress can create what you need at **AWS** or
+**Cloudflare**. For another service, create a private bucket in its control panel and go to
+[Connect the bucket](#connect-the-bucket).
 
 ## Create the bucket and CDN
 
@@ -37,9 +41,14 @@ control panel and go to [Connect the bucket](#connect-the-bucket).
     You should see each item that will be created and its location.
 3. Run the same command without `--dry-run` to create them. It is safe to run it twice.
 
-**What is created.** At AWS: a private bucket, a CloudFront CDN that alone can read it, permission for browsers to
-upload to it from your website, and rules that clear unfinished uploads. At Cloudflare: an R2 bucket with the same
-upload permission and rules, and a public address if you use `--domain`.
+**What is created.** At AWS:
+
+- a private bucket;
+- a CloudFront CDN, the only thing that can read the bucket;
+- permission for browsers to upload to the bucket from your website;
+- rules that clear unfinished uploads.
+
+At Cloudflare: an R2 bucket with the same upload permission and rules, and a public address if you use `--domain`.
 
 **Where it is created.** The location follows the website's time zone:
 
@@ -51,9 +60,9 @@ upload permission and rules, and a public address if you use `--domain`.
 
 Creating these doesn't change your website yet.
 
-To let the website's admins do this under **Site settings**, then **File storage**, set
-`SIGHTPRESS_PROVISION_FROM_ADMIN=1` and the provider's keys in the web server's environment. They can then create
-things that cost money in that account, so only do this if you trust them with it.
+You can let the website's admins do this under **Site settings**, then **File storage**. Set
+`SIGHTPRESS_PROVISION_FROM_ADMIN=1` and the provider's keys in the web server's environment. Admins can then create
+things that cost money in that account. Only do this if you trust them with it.
 
 ## Connect the bucket
 
@@ -74,9 +83,9 @@ things that cost money in that account, so only do this if you trust them with i
 bin/sightpress site:storage:migrate demo
 ```
 
-SightPress copies each file, checks it arrived intact, and then switches the website. If it stops, run it again and it
-goes on from where it was. Your local copies stay until you are sure. To delete them after the check, run the command
-again with `--delete-source`. This can't be undone.
+SightPress copies each file and checks that it arrived intact. Then it switches the website to the bucket. If the
+command stops, run it again: it carries on from where it was. Your local copies stay until you are sure. To delete
+them after the check, run the command again with `--delete-source`. This can't be undone.
 
 Open the website and check that its pictures and files appear.
 
@@ -93,14 +102,14 @@ Open the website and check that its pictures and files appear.
 
 To stop using it, run `bin/sightpress site:storage:cdn demo --remove`.
 
-Private files stay protected. Unpublished files and every file of a members-only website use signed addresses that
-stop working after a short time. After you unpublish a file or make a website members-only, a copy on the CDN can last
-up to five minutes.
+Private files stay protected. Unpublished files, and every file of a members-only website, use signed addresses: links
+that stop working after a short time. After you unpublish a file or make a website members-only, a copy on the CDN
+can last up to five minutes.
 
 ## Check it
 
-Website admins can see where files are kept under **Site settings**, then **File storage**: the provider, the bucket,
-the region and the CDN address. Keys are never shown.
+Website admins with the **Manage site settings** permission can see where files are kept. Under **Site settings**, then
+**File storage**, they see the provider, the bucket, the region and the CDN address. Keys are never shown.
 
 ## If something goes wrong
 

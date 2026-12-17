@@ -1,8 +1,10 @@
 # Answer a data request
 
+**For:** admins. **You need:** the **Manage users** or the **Manage privacy** permission. Some steps use the
+command line, which needs access to the server.
+
 People can ask to see, correct, copy or delete what your website keeps about them. Under UK and EU law you usually have
-**one month** to answer. This guide shows the tools. You need to be an **admin**, or have a role that can manage people or
-privacy.
+**one month** to answer. This guide shows the tools.
 
 !!! note "Not legal advice"
     This page explains how SightPress works and what the rules are about, in plain words. It isn't legal advice. Ask
@@ -18,9 +20,10 @@ If someone asks from their account, you know who it is. If they ask by email or 
 People with an account can [download it themselves](download-your-data.md). To do it for them:
 
 1. Choose **People**, then the person.
-2. Choose **Data the site keeps about …**.
+2. Choose **Data the site keeps about …**. You should see the person's **Data** screen.
 3. Choose **Prepare a download of the data of …**. You get an email when it is ready.
-4. Download the ZIP file there, and send it to them in a safe way. Don't send it as an ordinary email attachment.
+4. Download the ZIP file from the same screen, and send it to them in a safe way. Don't send it as an ordinary email
+   attachment.
 
 Whoever runs the server can also type:
 
@@ -30,7 +33,7 @@ bin/sightpress site:user:export riverside ada@example.org --output=ada-data.zip
 
 ## They want something corrected
 
-People change their names, email address and number on **My account**. Text on pages is changed by an editor.
+People change their names, email address and number themselves on **My account**. An editor changes text on pages.
 
 ## They want to be deleted
 
@@ -40,7 +43,8 @@ People can [delete their account](delete-your-account.md) themselves. To do it f
 2. Choose whether it happens after the waiting time or now. **Now can't be undone.**
 3. Tick **Delete the account of …** and choose **Delete this account**.
 
-While an account waits, **Don't delete the account of …** on the same screen stops it. Or on the server:
+While an account waits, **Don't delete the account of …** on the same screen stops it. Whoever runs the server can
+also type:
 
 ```sh
 bin/sightpress site:user:erase riverside ada@example.org          # after the waiting time
@@ -55,5 +59,5 @@ SightPress, so look there. Also look at page texts, files in the media library, 
 
 ## Answer
 
-Say what you did, or why you didn't: some requests can be refused, but you must say why and that they can complain. Keep a
-note of the request and the date. The **Audit log** shows each download and deletion.
+Tell the person what you did. Some requests can be refused, but then you must say why, and that they can complain.
+Keep a note of the request and the date. The **Audit log** shows each download and deletion.

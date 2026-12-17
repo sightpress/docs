@@ -1,5 +1,9 @@
 # Review the interface
 
+**For:** sighted people who want to help. **You need:** a web browser, SightPress running as in
+[Getting started](../getting-started.md) or a SightPress website you can sign in to, and an email address or a
+GitHub account to send your review.
+
 SightPress is led by blind people. Sighted reviewers help us check what is hard to check without sight. You don't
 need to know anything about design or code: if something looks wrong to you, it probably is.
 

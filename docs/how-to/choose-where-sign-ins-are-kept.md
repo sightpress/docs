@@ -1,14 +1,13 @@
 # Choose where sign-ins are kept
 
+**For:** whoever runs the server. **You need:** access to the server's command line, and a text editor to change
+the `.env` file.
+
 When someone signs in, SightPress remembers it until they sign out or stop using the website for a while. It also
-remembers the short messages shown on the next page (such as "Your password has been changed") and the security
-tokens of the forms they fill in. Together these are called **sessions**. This guide shows you where sessions are
-kept, and how to choose another place.
-
-!!! note "Who this guide is for"
-
-    The person who runs SightPress: you change a setting on the server. People who use the websites see nothing,
-    apart from being signed out once when you change it.
+remembers two other things: the short messages shown on the next page (such as "Your password has been changed"),
+and the security codes of the forms people fill in. Together these are called **sessions**. This guide shows you
+where sessions are kept, and how to choose another place. People who use the websites see nothing, apart from being
+signed out once when you change it.
 
 ## The three places
 
@@ -18,11 +17,12 @@ kept, and how to choose another place.
 | `redis`    | In a Redis server                        | You already run Redis, or your websites are very busy.           |
 | `files`    | In files on the web server               | You have exactly one web server and want nothing in the database. |
 
-With more than one web server (for example behind a load balancer), use `database` or `redis`. With `files`, each
-server only knows its own files, so people are signed out whenever another server answers.
+With more than one web server (for example behind a load balancer, which shares visitors between servers), use
+`database` or `redis`. With `files`, each server only knows its own files. People are then signed out whenever
+another server answers.
 
-Whichever you choose, SightPress never keeps the session codes from the browser's cookie as they are, only a scrambled
-form of them (a hash), so someone who reads the database or Redis can't use them to sign in.
+Whichever you choose, SightPress never keeps the session codes from the browser's cookie as they are. It keeps only a
+scrambled form of them (a hash). Someone who reads the database or Redis can't use them to sign in.
 
 ## See where sessions are kept now
 
@@ -86,8 +86,8 @@ If SightPress can't reach Redis, pages show an error and `system:check` says
 (`docker compose --profile redis ps`) and that `SESSION_REDIS_DSN` is right.
 
 With your own Redis server, use its address, for example `redis://cache.example.org:6379`. For a password, write
-`redis://:your-password@cache.example.org:6379`; for an encrypted connection, start with `rediss://`. PHP on your
-server needs its redis extension: the skeleton's Docker image already has it.
+`redis://:your-password@cache.example.org:6379`. For an encrypted connection, start with `rediss://`. PHP on your
+server needs its redis extension. The skeleton's Docker image already has it.
 
 ## How long someone stays signed in
 

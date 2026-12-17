@@ -1,7 +1,8 @@
 # Choose how long data is kept
 
-SightPress deletes old personal data by itself. You choose how long some kinds are kept. You need to be an **admin**, or
-have a role with **Manage privacy**.
+**For:** admins. **You need:** the **Manage privacy** permission.
+
+SightPress deletes old personal data by itself. You choose how long some kinds are kept.
 
 !!! note "Not legal advice"
     This page explains how SightPress works and what the rules are about, in plain words. It isn't legal advice. Ask
@@ -9,12 +10,12 @@ have a role with **Manage privacy**.
 
 ## Change it
 
-1. In the admin menu, open **Site settings**, then **Privacy**.
+1. In the admin menu, open **Site settings**, then **Privacy**. You should see the privacy settings.
 2. Under **How long personal data is kept**, choose a time for each kind. "(suggested)" marks the starting point.
 3. Choose **Save**. You should see "How long personal data is kept has been saved."
 
-Older records are deleted within a day. This can't be undone. Your Privacy Policy states these times, so the dashboard
-asks you to [review it](review-your-privacy-policy.md).
+Older records are deleted within a day. This can't be undone. Your Privacy Policy states these times, so the
+dashboard then asks you to [review it](review-your-privacy-policy.md).
 
 ## What you can choose
 
@@ -34,5 +35,6 @@ Keep things only as long as you have a reason to, and be ready to say what the r
 ## If something goes wrong
 
 **Old records don't go**
-:   They are deleted by the scheduled jobs. Ask whoever runs the server whether `bin/sightpress schedule:run` runs every
-    minute. They can also delete them now with `bin/sightpress site:privacy:purge riverside`.
+:   The scheduled jobs delete them: tasks that SightPress runs by itself on the server. Ask whoever runs the server
+    whether `bin/sightpress schedule:run` runs every minute. They can also delete them now with
+    `bin/sightpress site:privacy:purge riverside`.

@@ -1,10 +1,10 @@
 # Move or rename a page without breaking links
 
-When a published page gets a new address, or moves somewhere else on the website, SightPress remembers its old
-address. Anyone who follows an old link or bookmark is taken to the new address, and search engines are told that the
-page has moved for good. You don't need to do anything for this to happen.
+**For:** editors and admins. **You need:** the **Edit any page** permission. It also opens the **Redirects** screen.
 
-You need to be an **editor** or **admin**.
+When a published page gets a new address, or moves somewhere else on the website, SightPress remembers its old
+address. Anyone who follows an old link or bookmark is taken to the new address. Search engines are told that the
+page has moved for good. This is called a **redirect**. You don't need to do anything for it to happen.
 
 ## Give a page a new address
 
@@ -26,11 +26,11 @@ In the page editor, the **Place in the site** section has these buttons:
 - **Move under the page before it** puts the page one level down, under the page just above it.
 - **Move out to the level above** puts the page one level up.
 - **Move to**: choose **The top level of the site** or a page in the list, then choose **Move the page**. The list
-  only has the pages at the top level. To move the page under another one, first type part of that page's title
-  under **Find where to move it** and choose **Find pages**: **Move to** then lists up to 20 pages that match.
+  only shows pages at the top level. To move the page under a lower page, first type part of that page's title in
+  **Find where to move it** and choose **Find pages**. **Move to** then lists up to 20 pages that match.
 
-After each move, a message says where the page is now, and focus stays in the section. Pages under it move with it,
-and every old address leads to the new one.
+After each move, a message says where the page is now, and focus stays in the section. Pages under it move with it.
+Every old address leads to the new one.
 
 ## See and change the redirects
 
@@ -38,9 +38,9 @@ and every old address leads to the new one.
    **Old address**, its **Language** and where it **Leads to**. A page that was deleted for good shows "Gone: the
    page was deleted".
 2. To stop an old address leading anywhere, choose **Remove the redirect from** followed by that address.
-3. To add your own, for example for a page from an old website, fill in **Old address** (such as `/old-news`) and
-   **New address** (such as `/news`) under **Add a redirect**, then choose **Add redirect**. The new address must be
-   in the same language.
+3. To add your own, for example for a page from an old website, go to **Add a redirect**. Fill in **Old address**
+   (such as `/old-news`) and **New address** (such as `/news`), then choose **Add redirect**. The new address must
+   be in the same language.
 
 A few rules keep this tidy:
 

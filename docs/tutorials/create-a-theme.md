@@ -1,11 +1,13 @@
 # Create a theme
 
-In this tutorial you make a SightPress theme of your own, "Harbour". You start from the theme template, change its
-colours, override a template, add a layout, check and preview it, install it on a website, and publish it. You need
-some experience with the command line, PHP and CSS. The template already has everything a theme needs, and the checks
-tell you in words when something isn't right.
+**For:** developers and designers who want to make a theme. **You need:** some experience with the command line, PHP
+and CSS, and the tools listed below.
 
-You need:
+In this tutorial you make a SightPress theme of your own, "Harbour". You start from the theme template, change its
+colours, override a template, add a layout, check and preview it, install it on a website, and publish it. The
+template already has everything a theme needs, and the checks tell you in words when something isn't right.
+
+You need these tools:
 
 - PHP 8.5 and Composer 2;
 - a SightPress project to try the theme in (see [Getting started](../getting-started.md));

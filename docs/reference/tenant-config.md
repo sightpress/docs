@@ -1,6 +1,10 @@
 # Tenant configuration reference
 
-`config/tenant.php` holds the settings for **every website** of a SightPress installation. It returns a PHP array.
+**For:** whoever runs the server. **You need:** access to the server's command line, to edit the project's files and
+its `.env` file.
+
+`config/tenant.php` holds the settings for **every website** of a SightPress installation. (A *tenant* is one of the
+websites an installation runs.) It returns a PHP array.
 Every key is optional: a missing key gets the default shown here. SightPress checks the file each time it starts, and
 a value it can't use stops it with a message that names the key and says what it should be.
 

@@ -1,29 +1,34 @@
 # Turn features on or off
 
-Some parts of SightPress are optional **features**, for example site search or visitor statistics. Each website has
-its own: an admin can turn a feature off for one website and keep it on for the others. Turning a feature off hides
-everything it adds, on the website and in the admin panel, and **keeps its data**, so turning it on again brings it
-back as it was.
+**For:** admins, and whoever runs the server. **You need:** the **Manage features** permission, which admins have.
+Editors, contributors and members don't see the *Features* screen. The command line part needs access to the
+server's command line.
 
-You need to be an **admin** of the website. Editors, contributors and members don't see the *Features* screen.
+Some parts of SightPress are optional **features**, for example site search or visitor statistics. Each website has
+its own. An admin can turn a feature off for one website and keep it on for the others. Turning a feature off hides
+everything it adds, on the website and in the admin panel. It **keeps the feature's data**, so turning it on again
+brings it back as it was.
 
 !!! note "Optional features in this version"
 
-    This version of SightPress has three optional features of its own: **Site search** (see
-    [Search your website](search-your-website.md)), **Analytics** (see
-    [See who visits your website](see-who-visits-your-website.md)), both on for new websites, and the
-    **AI assistant** (see [Use the AI assistant](use-the-ai-assistant.md)), off for new websites. Features installed
-    as extra packages (modules) show up on the screen too: see [Add a module](add-a-module.md).
+    This version of SightPress has four optional features of its own:
+
+    - **Site search**, on for new websites: see [Search your website](search-your-website.md);
+    - **Analytics**, on for new websites: see [See who visits your website](see-who-visits-your-website.md);
+    - the **AI assistant**, off for new websites: see [Use the AI assistant](use-the-ai-assistant.md);
+    - **Text messages**, off for new websites: see [Set up text messages](set-up-text-messages.md).
+
+    Features installed as extra packages (modules) show up on the screen too: see [Add a module](add-a-module.md).
 
 ## See the features of a website
 
 1. Sign in to the admin panel of the website, for example `http://localhost:8080/admin`.
 2. In the admin menu, choose **Features**.
-3. You should see one section for each optional feature, with its name as a heading, what it does, its **Status**
-   ("On" or "Off") and what happens when it is off.
+3. You should see one section for each optional feature. Each has the feature's name as a heading, what it does, its
+   **Status** ("On" or "Off") and what happens when it is off.
 
-A feature that says **"set by your organisation"** was chosen for every website by whoever runs your SightPress
-installation. It has no button, and it can't be changed from the website.
+Some features say **"set by your organisation"**. Whoever runs the server chose them for every website. They have no
+button, and you can't change them from the website.
 
 ## Turn a feature off
 
@@ -31,11 +36,11 @@ installation. It has no button, and it can't be changed from the website.
    **Turn off Events**.
 2. A page asks you to confirm and says what will happen. Choose **Turn off …** again to go ahead, or
    **Keep … on** to go back without changing anything.
-3. You are back on the *Features* screen, at the feature's heading. A message at the top says that it is off and that
-   its data is kept. Screen readers read the message out.
+3. You are back on the *Features* screen, at the feature's heading. A message at the top says that the feature is off
+   and that its data is kept. Screen readers read the message out.
 4. Check: the pages the feature added now answer "not found", and its screens have left the admin menu.
 
-If another feature needs this one, SightPress refuses and names that feature: turn that one off first.
+If another feature needs this one, SightPress refuses and names that other feature. Turn that one off first.
 
 ## Turn a feature on
 
@@ -58,8 +63,8 @@ Every change on this screen is written to the website's **Audit log**, with who 
 
 ## With the command line tool
 
-The same can be done in a terminal, in the `skeleton` folder. Replace `demo` with the short name of your website and
-`acme.events` with the feature's id, which the first command shows.
+Whoever runs the server can do the same in a terminal, in the `skeleton` folder. Replace `demo` with the short name
+of your website, and `acme.events` with the feature's id. The first command shows the ids.
 
 1. List the features of a website and whether each one is on:
 
@@ -89,4 +94,4 @@ In `config/tenant.php`, the `modules` section changes the features of **every** 
 - `defaults` says which features new websites start with, for example `'defaults' => ['analytics' => false]`.
   Websites that already exist keep what they have.
 - `locked` turns a feature on or off for every website, for example `'locked' => ['analytics' => false]`. Admins then
-  see "set by your organisation" and can't change it, and neither can the command line tool.
+  see "set by your organisation" and can't change it. The command line tool can't change it either.

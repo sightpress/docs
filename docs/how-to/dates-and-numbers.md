@@ -1,7 +1,9 @@
 # How dates and numbers follow the language
 
+**For:** everyone who writes pages or uses the admin panel. **You need:** nothing. There is nothing to set up.
+
 This guide explains how SightPress writes dates, times and numbers, and why prices always show their own currency.
-There is nothing to set up: it follows the languages you already chose.
+It follows the languages you already chose.
 
 !!! note "Which version this guide describes"
 
@@ -9,8 +11,15 @@ There is nothing to set up: it follows the languages you already chose.
 
 ## One rule: the language the person chose
 
-Month and day names, the order of day, month and year, the 12- or 24-hour clock, the first day of the week, and the
-separators in numbers all come from one language:
+One language decides all of these:
+
+- month and day names;
+- the order of day, month and year;
+- the 12- or 24-hour clock;
+- the first day of the week;
+- the separators in numbers.
+
+Which language it is depends on where the date or number appears:
 
 | Where | Which language |
 | --- | --- |
@@ -18,8 +27,8 @@ separators in numbers all come from one language:
 | The admin panel, your account screens, and the emails and texts sent to you | Your own admin language. See [Choose your language and region](choose-your-language-and-region.md). |
 | Files for computers: downloads of data, sitemaps, the information for search engines | Always the international form, such as `2026-11-27`. |
 
-When there is no choice, because the website has one language or the installation offers one admin language, the
-main language is used.
+Sometimes there is no choice, because the website has one language or the installation offers one admin language.
+Then the main language is used.
 
 For example, the same day is written `27 November 2026` in British English, `November 27, 2026` in American English
 and `27. November 2026` in German. The number one thousand two hundred and thirty-four point five is `1,234.5` in
@@ -32,6 +41,6 @@ A date or time field uses your browser's own date picker. The hint next to it sh
 
 ## Prices always show their own currency
 
-A price is shown in the way of its own currency, whichever language the page is in: `£12.50` is `£12.50` on an English
-page and on a German one, and a price in euros is `12,50 €` everywhere. SightPress never changes a price from one
+A price is written the way its own currency is written, whatever the language of the page. `£12.50` is `£12.50` on an
+English page and on a German one. A price in euros is `12,50 €` everywhere. SightPress never changes a price from one
 currency to another, and a website has no default currency.

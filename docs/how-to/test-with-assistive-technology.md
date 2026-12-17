@@ -1,5 +1,9 @@
 # Test with assistive technology
 
+**For:** people who use assistive technology every day and want to help. **You need:** SightPress running on your
+own computer as in [Getting started](../getting-started.md), and an email address or a GitHub account to send what
+you found.
+
 If you use a screen reader, a magnifier, a braille display, voice control or switch access, you can tell us how
 SightPress works with it before each release. Your experience matters more than any automatic test.
 
