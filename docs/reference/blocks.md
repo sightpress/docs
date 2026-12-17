@@ -471,5 +471,13 @@ where a paragraph or list item ended). The editor shows it in a smaller text are
 }
 ```
 
-Core's own kinds are named `heading`, `rich_text`, `image`, `gallery`, `video`, `audio`, `file_download`,
-`call_to_action`, `columns` and `contact_form`.
+### Every block type
+
+Every kind of block a new website has, with the name modules and the page's code use, its fields and the looks an
+editor can choose. These tables are made from the code of this version of SightPress, so they list every block type and field. If the text above and a table disagree, the table is right.
+
+--8<-- "reference/blocks.md"
+
+### Every look
+
+--8<-- "reference/block-looks.md"

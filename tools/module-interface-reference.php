@@ -158,17 +158,10 @@ one (the fifth argument).
 
 MD;
 
+// The events are listed by core's tools/docs-reference.php (H-5.1), with their fields' descriptions.
 $out .= "\n## Events\n\nA module listens to an event with `\$registrar->subscribers()`. Events are in `SightPress\\Module\\Event`; ";
-$out .= "values that core keeps as enums travel as strings.\n\n| Event | When | Fields |\n| --- | --- | --- |\n";
-foreach ($areas['Event'] ?? [] as $name) {
-    $class = new ReflectionClass($name);
-    $fields = array_map(static function (ReflectionProperty $property): string {
-        $type = $property->getType();
-
-        return sprintf('`%s` (%s)', $property->getName(), $type === null ? 'mixed' : (string) $type);
-    }, $class->getProperties(ReflectionProperty::IS_PUBLIC));
-    $out .= sprintf("| `%s` | %s | %s |\n", $class->getShortName(), $cell($summary($class->getDocComment())), implode(', ', $fields));
-}
+$out .= "values that core keeps as enums travel as strings. Every event, when it fires and its fields are listed in ";
+$out .= "[Events and the audit log](events.md).\n";
 
 $out .= "\n## Every part of the contract\n\nBy area (namespace under `SightPress\\Module`).\n";
 foreach ($areas as $area => $classes) {

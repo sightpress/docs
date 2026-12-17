@@ -24,19 +24,11 @@ module.
 | `contrast` | No | Colour pairs core checks in every colour mode: text needs 4.5:1, interface colours 3:1 (WCAG 2.2 AA). |
 | `chart` | No | Which of the theme's colours the data series of a chart use, in order; without it they use chart-1 to chart-4. Core checks each series colour for 3:1 and chart-text for 4.5:1 on background and surface in every colour mode. |
 
-## Token groups
+## Design tokens
 
-Each group becomes CSS custom properties with this prefix.
+Every colour becomes a CSS custom property `--color-<name>`, and each other group one with its prefix. These tables are made from the theme contract and the default theme.
 
-| Group | Prefix |
-| --- | --- |
-| `typography` | `--font-` |
-| `spacing` | `--space-` |
-| `radius` | `--radius-` |
-| `focus` | `--focus-` |
-| `hero` | `--hero-` |
-
-Charts use the colours `chart-1`, `chart-2`, `chart-3`, `chart-4`, `chart-grid`, `chart-text`.
+--8<-- "reference/theme-tokens.md"
 
 ## Layouts
 

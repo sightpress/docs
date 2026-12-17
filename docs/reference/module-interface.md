@@ -90,40 +90,7 @@ one (the fifth argument).
 
 ## Events
 
-A module listens to an event with `$registrar->subscribers()`. Events are in `SightPress\Module\Event`; values that core keeps as enums travel as strings.
-
-| Event | When | Fields |
-| --- | --- | --- |
-| `AccountChanged` | Details of an account changed (by the person or by an admin). | `fields` (array), `userId` (int), `changedBy` (?int) |
-| `AccountRegistered` | Someone signed up and confirmed their email address. | `userId` (int), `role` (string), `refusedRole` (?string) |
-| `AnalyticsDataDeleted` | The site's visit statistics were deleted. | `actorId` (?int) |
-| `AssistantUsed` | The AI assistant answered (or failed to answer) a request. | `actorId` (?int), `task` (string), `provider` (string), `model` (string), `inputTokens` (int), `outputTokens` (int), `outcome` (string) |
-| `LocaleRemoved` | A language was removed from the site. | `locale` (string), `actorId` (?int) |
-| `MediaChanged` | Details of a media item changed. | `fields` (array), `mediaId` (int), `changedBy` (?int) |
-| `MediaDeleted` | A media item and its files were deleted. | `mediaId` (int), `originalName` (string), `deletedBy` (?int) |
-| `MediaUploaded` | A file was added to the media library. | `mediaId` (int), `key` (string), `kind` (string), `uploadedBy` (?int) |
-| `MenuChanged` | An entry of one of the site's menus was added, removed, moved or changed. | `menu` (string), `change` (string), `itemId` (int), `pageId` (?int), `url` (?string), `actorId` (?int) |
-| `PageCachePurged` | Pages were dropped from the site's page cache (since 0.7): by tag, or the whole site. | `tags` (array), `wholeSite` (bool), `actorId` (?int) |
-| `PageCloned` | A page was copied as a new draft. | `pageId` (int), `sourceId` (int), `clonedBy` (?int) |
-| `PageCreated` | A page was started, in its first language. | `locale` (string), `pageId` (int), `authorId` (?int) |
-| `PageMoved` | A page was moved to another place in the page tree (its address may have changed with it). | `pageId` (int), `fromParentId` (?int), `toParentId` (?int), `position` (int), `revision` (int), `movedBy` (?int) |
-| `PagePurged` | Pages were deleted for good (emptied from the trash). | `pageIds` (array), `pageId` (int), `title` (string), `purgedBy` (?int) |
-| `PageSaved` | A page's text in one language was saved as a new revision. | `locale` (string), `pageId` (int), `revision` (int), `savedBy` (?int) |
-| `PageScheduled` | A page's publishing schedule was set, changed or cleared. | `publishAt` (?DateTimeImmutable), `unpublishAt` (?DateTimeImmutable), `pageId` (int), `actorId` (?int) |
-| `PageTransitioned` | A page went through a workflow step: sent for review, approved, published, unpublished, archived, put in the trash … Part of the stable event list (1.0 API). | `pageId` (int), `transition` (string), `from` (string), `to` (string), `actorId` (?int), `comment` (?string) |
-| `RedirectChanged` | A redirect (or a "gone" answer) was added or removed. | `locale` (string), `change` (string), `from` (string), `to` (?string), `actorId` (?int) |
-| `RevisionRestored` | An older revision of a page's text was restored as a new revision. | `locale` (string), `pageId` (int), `restored` (int), `revision` (int), `restoredBy` (?int) |
-| `RoleChanged` | Someone's role on the site changed. | `userId` (int), `changedBy` (?int), `from` (?string), `to` (string) |
-| `ScheduledStepFailed` | `schedule:run` couldn't publish or unpublish a page at its scheduled time. | `pageId` (int), `transition` (string), `reason` (string), `scheduledBy` (?int) |
-| `SettingsChanged` | Site settings were saved. | `keys` (array), `actorId` (?int) |
-| `SiteModuleChanged` | A module was turned on or off for the site, or its data was deleted. | `moduleId` (string), `name` (string), `change` (string), `actorId` (?int) |
-| `ThemeApplied` | The site switched to another theme. | `themeId` (string), `name` (string), `previous` (?string), `actorId` (?int) |
-| `ThemeColoursChanged` | The site's own colours for its theme changed. | `colours` (array), `themeId` (string), `name` (string), `actorId` (?int) |
-| `TranslationPublished` | A translation of a published page was published, or made a draft again. | `locale` (string), `pageId` (int), `published` (bool), `revision` (int), `actorId` (?int) |
-| `UserDataExported` | A copy of an account's data was made (*Download your data*, or `site:user:export`). | `userId` (int), `requestedBy` (?int) |
-| `UserErased` | An account was erased: its data is gone and the id now belongs to the *Former user* tombstone. | `userId` (int), `requestedBy` (?int) |
-| `UserErasureCancelled` | A scheduled erasure was cancelled before it happened: the person signed in during the grace period, or an admin cancelled it. | `userId` (int), `cancelledBy` (?int) |
-| `UserErasureScheduled` | An account asked to be deleted, or an admin deleted it: it is deactivated now and erased after the grace period, unless the person signs in before then. | `erasesAt` (DateTimeImmutable), `userId` (int), `requestedBy` (?int) |
+A module listens to an event with `$registrar->subscribers()`. Events are in `SightPress\Module\Event`; values that core keeps as enums travel as strings. Every event, when it fires and its fields are listed in [Events and the audit log](events.md).
 
 ## Every part of the contract
 
